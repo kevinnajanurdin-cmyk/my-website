@@ -20,6 +20,14 @@
   @media (max-width: 560px) { .an figure.panel { padding: 20px 18px !important; } }
 </style>
 <style>
+  /* blue / ivory panels (sparing) */
+  .an figure.panel { padding: clamp(22px, 3.4vw, 44px) clamp(20px, 3.4vw, 44px) !important; border-top: 0 !important; }
+  .an figure.panel-sky { background: #a8cfe5; --bg: #a8cfe5; --line: rgba(23,31,47,.16); }
+  .an figure.panel-sand { background: #ece7de; --bg: #ece7de; --line: rgba(23,31,47,.14); }
+  .an figure.panel-sky figcaption, .an figure.panel-sky .an-k, .an .essay-body figure.panel-sky p.an-k { color: var(--ink-soft); }
+  @media (max-width: 560px) { .an figure.panel { padding: 20px 18px !important; } }
+</style>
+<style>
   /* ── SpaceX: article-specific ── */
 
   .an .essay-body figure.cx-mass, .an .essay-body figure.cx-tam { margin: clamp(40px, 6vh, 60px) 0; }
@@ -874,16 +882,7 @@
 
         <p>SpaceX is the only owner across all three scarce physical capacity – orbit, bandwidth, and compute. The company frames its long-term opportunity around a very large addressable market, estimating a quantifiable TAM at approximately $28.5tn, including $370bn in Space, $1.6tn in Connectivity, and $26.5tn in AI. Importantly, these markets reinforce one another. Launch enables satellites. Satellites enable global bandwidth. Bandwidth supports compute distribution. Distributed compute creates the next major infrastructure layer, AI.</p>
 
-        <figure class="cx-tam" data-jn-reveal aria-label="SpaceX estimates a quantifiable addressable market of approximately $28.5 trillion: $370 billion in Space, $1.6 trillion in Connectivity and $26.5 trillion in AI, drawn to scale.">
-          <div class="cx-tamhead"><b><small class="kick">Approximately</small>$28.5tn</b><span>quantifiable addressable market, as SpaceX estimates it</span></div>
-          <div class="cx-tbar" aria-hidden="true"><i class="s" style="--l:0.00%;--w:1.30%;--d:0.00s"></i><i class="c" style="--l:1.30%;--w:5.62%;--d:0.25s"></i><i class="a" style="--l:6.92%;--w:93.08%;--d:0.50s"></i><em class="in-a">AI <b>$26.5tn</b></em></div>
-          <div class="cx-tlab" aria-hidden="true">
-            <span class="l2" style="--x:0.65%"><span>Space <b>$370bn</b></span></span>
-            <span class="l1" style="--x:4.11%"><span>Connectivity <b>$1.6tn</b></span></span>
-          </div>
-          <div class="cx-chain" aria-label="Launch enables satellites, satellites enable bandwidth, bandwidth supports compute, compute creates AI."><span style="--i:0">Launch</span><svg class="cx-arr" viewBox="0 0 28 10" aria-hidden="true"><line x1="1" y1="5" x2="25" y2="5"/><path d="M20 1 L26 5 L20 9"/></svg><span style="--i:1">Satellites</span><svg class="cx-arr" viewBox="0 0 28 10" aria-hidden="true"><line x1="1" y1="5" x2="25" y2="5"/><path d="M20 1 L26 5 L20 9"/></svg><span style="--i:2">Bandwidth</span><svg class="cx-arr" viewBox="0 0 28 10" aria-hidden="true"><line x1="1" y1="5" x2="25" y2="5"/><path d="M20 1 L26 5 L20 9"/></svg><span style="--i:3">Compute</span><svg class="cx-arr" viewBox="0 0 28 10" aria-hidden="true"><line x1="1" y1="5" x2="25" y2="5"/><path d="M20 1 L26 5 L20 9"/></svg><span style="--i:4">AI</span></div>
-          <figcaption>The three markets drawn to scale. Each layer enables the next.</figcaption>
-        </figure>
+        
 
         <p>SpaceX’s AI strategy is therefore an extension of the same playbook. AI growth is increasingly constrained by power, chips, and data centre construction. SpaceX’s “from shovels to tokens” approach attacks these bottlenecks directly by controlling physical infrastructure from power generation through to compute deployment. The Anthropic and Google agreement, under which SpaceX will provide access to COLOSSUS and COLOSSUS II capacity for $2.1bn per month through 2029, demonstrates that compute infrastructure is already monetisable at scale.</p>
 

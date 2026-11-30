@@ -20,6 +20,14 @@
   @media (max-width: 560px) { .an figure.panel { padding: 20px 18px !important; } }
 </style>
 <style>
+  /* blue / ivory panels (sparing) */
+  .an figure.panel { padding: clamp(22px, 3.4vw, 44px) clamp(20px, 3.4vw, 44px) !important; border-top: 0 !important; }
+  .an figure.panel-sky { background: #a8cfe5; --bg: #a8cfe5; --line: rgba(23,31,47,.16); }
+  .an figure.panel-sand { background: #ece7de; --bg: #ece7de; --line: rgba(23,31,47,.14); }
+  .an figure.panel-sky figcaption, .an figure.panel-sky .an-k, .an .essay-body figure.panel-sky p.an-k { color: var(--ink-soft); }
+  @media (max-width: 560px) { .an figure.panel { padding: 20px 18px !important; } }
+</style>
+<style>
   /* ── Contemporary Amperex Technology Co (CATL): article-specific ── */
 
   .an .essay-body figure.ct-share, .an .essay-body figure.ct-prof { margin: clamp(40px, 6vh, 60px) 0; }
@@ -747,16 +755,7 @@
 
         <p>CATL is the global standard-setter for EV and energy-storage battery systems. Headquartered in Ningde, China, the company supplies more than one-third of the global EV and energy-storage battery market and has maintained this leadership for eight consecutive years. Its products power over 17 million vehicles and more than 1,700 grid-scale storage installations worldwide.</p>
 
-        <figure class="ct-share panel panel-sand" data-jn-reveal aria-label="CATL supplies more than one-third of the global EV and energy-storage battery market, has led for eight consecutive years, and powers more than 17 million vehicles and more than 1,700 grid-scale storage installations.">
-          <p class="an-k">Share of the global EV and energy-storage battery market</p>
-          <div class="ct-thirds" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
-          <div class="ct-tlab" aria-hidden="true"><span class="a">CATL: more than one-third</span><span>Rest of the market</span></div>
-          <div class="cx-stats">
-            <div><b><small class="kick">More than</small>17 million</b><span>vehicles powered</span></div>
-            <div><b><small class="kick">More than</small>1,700</b><span>grid-scale storage installations</span></div>
-            <div><b><small class="kick">Market leader</small>8 years</b><span>in a row</span></div>
-          </div>
-        </figure>
+        
 
         <h2>Secular Growth</h2>
 
@@ -770,7 +769,7 @@
 
         <p>CATL deploys the industry’s largest R&amp;D budget by a margin. In addition, we believe CATL has one of the best ‘output per R&amp;D $ spent’ versus its key competitors.</p>
 
-        <figure class="essay-figure ct-chart" data-jn-reveal aria-labelledby="ct-c1">
+        <figure class="essay-figure ct-chart panel panel-sand" data-jn-reveal aria-labelledby="ct-c1">
           <p class="an-title" id="ct-c1">CATL’s R&amp;D Spend Dwarfs Competitors*</p>
           <p class="an-k ct-unit">Research and development expenses (USD m)</p>
           <svg class="ct-rd ct-d" viewBox="0 0 780 340" role="img" aria-label="Line chart of research and development expenses, 2020 to 2024, in US dollars. CATL starts below Korean peers combined in 2020, then has the highest spend from 2021 onward, ahead of Chinese peers combined and well above Korean peers combined.">

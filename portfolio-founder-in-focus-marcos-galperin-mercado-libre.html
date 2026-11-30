@@ -20,6 +20,14 @@
   @media (max-width: 560px) { .an figure.panel { padding: 20px 18px !important; } }
 </style>
 <style>
+  /* blue / ivory panels (sparing) */
+  .an figure.panel { padding: clamp(22px, 3.4vw, 44px) clamp(20px, 3.4vw, 44px) !important; border-top: 0 !important; }
+  .an figure.panel-sky { background: #a8cfe5; --bg: #a8cfe5; --line: rgba(23,31,47,.16); }
+  .an figure.panel-sand { background: #ece7de; --bg: #ece7de; --line: rgba(23,31,47,.14); }
+  .an figure.panel-sky figcaption, .an figure.panel-sky .an-k, .an .essay-body figure.panel-sky p.an-k { color: var(--ink-soft); }
+  @media (max-width: 560px) { .an figure.panel { padding: 20px 18px !important; } }
+</style>
+<style>
   /* ── Marcos Galperin, Mercado Libre: article-specific ── */
 
   /* ── Founder timeline: hairline axis, nodes alternate above / below ── */
@@ -754,14 +762,7 @@
 
         <p>His resilience was tested during the dot-com crash when venture capital evaporated. While others folded, Marcos acted decisively – cutting costs, shutting down non-essential operations, and concentrating resources on core markets like Brazil, Argentina, and Mexico. A strategic alliance with eBay in 2001, which included a 19.5% stake, brought much-needed capital, credibility, and technical expertise. These moves ensured Mercado Libre not only survived but laid the foundation for long-term dominance.</p>
 
-        <figure class="fif-tl" data-jn-reveal aria-label="Timeline: selling stamps at age ten; starting Mercado Libre in 1999 during his Stanford MBA; surviving the dot-com crash by cutting costs and focusing on Brazil, Argentina and Mexico; a 2001 eBay alliance including a 19.5% stake; later Mercado Pago and Mercado Envios; today 18 countries and more than 107 million active customers.">
-          <p class="an-k">From stamps to Latin America’s digital powerhouse</p>
-          
-          <ol class="fif-track"><li class="ln" aria-hidden="true"></li>
-            <li class="fif-n up al" style="--x:0.00%;--i:0"><i class="dot"></i><i class="stem"></i><span class="t"><b class="y">Age 10</b><span class="d">Selling stamps to collectors</span></span></li><li class="fif-n dn" style="--x:20.00%;--i:1"><i class="dot"></i><i class="stem"></i><span class="t"><b class="y">1999</b><span class="d">Starts Mercado Libre while completing his Stanford MBA</span></span></li><li class="fif-n up" style="--x:40.00%;--i:2"><i class="dot"></i><i class="stem"></i><span class="t"><b class="y">Dot-com crash</b><span class="d">Cuts costs; focuses on Brazil, Argentina and Mexico</span></span></li><li class="fif-n dn" style="--x:60.00%;--i:3"><i class="dot"></i><i class="stem"></i><span class="t"><b class="y">2001</b><span class="d">Alliance with eBay, including a 19.5% stake</span></span></li><li class="fif-n up" style="--x:80.00%;--i:4"><i class="dot"></i><i class="stem"></i><span class="t"><b class="y">Later</b><span class="d">Mercado Pago for payments; Mercado Envios for logistics</span></span></li><li class="fif-n dn ar acc" style="--x:100.00%;--i:5"><i class="dot"></i><i class="stem"></i><span class="t"><b class="y">Today</b><span class="d">18 countries; more than 107 million active customers</span></span></li>
-          </ol>
-          <figcaption>Milestones in order; the spacing is not to scale.</figcaption>
-        </figure>
+        
 
         <h2>Strategic Patience and Customer Obsession</h2>
 

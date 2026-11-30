@@ -20,6 +20,14 @@
   @media (max-width: 560px) { .an figure.panel { padding: 20px 18px !important; } }
 </style>
 <style>
+  /* blue / ivory panels (sparing) */
+  .an figure.panel { padding: clamp(22px, 3.4vw, 44px) clamp(20px, 3.4vw, 44px) !important; border-top: 0 !important; }
+  .an figure.panel-sky { background: #a8cfe5; --bg: #a8cfe5; --line: rgba(23,31,47,.16); }
+  .an figure.panel-sand { background: #ece7de; --bg: #ece7de; --line: rgba(23,31,47,.14); }
+  .an figure.panel-sky figcaption, .an figure.panel-sky .an-k, .an .essay-body figure.panel-sky p.an-k { color: var(--ink-soft); }
+  @media (max-width: 560px) { .an figure.panel { padding: 20px 18px !important; } }
+</style>
+<style>
   /* ── Lumine Group: article-specific ── */
 
   .an .essay-body figure.lu-rec { margin: clamp(36px, 5vh, 52px) 0; }
@@ -730,17 +738,7 @@
 
         <h2>Resilient Business Model</h2>
 
-        <p>Lumine derives 73% of its revenue from recurring sources, up from 57% in 2020, reflecting a disciplined M&amp;A strategy focused on mission-critical, subscription-based models.</p>
-
-        <figure class="an-talent lu-rec" data-jn-reveal aria-label="Share of revenue from recurring sources: 57% in 2020, 73% today.">
-          <div class="an-ret">
-            <p class="an-k">Share of revenue from recurring sources</p>
-            <div class="an-row alt"><span class="n">2020</span><span class="trk"><i style="--w:57%"></i></span><span class="v">57%</span></div>
-            <div class="an-row"><span class="n">Today</span><span class="trk"><i style="--w:73%"></i></span><span class="v">73%</span></div>
-          </div>
-        </figure>
-
-        <p>Post-acquisition, the ‘Lumine playbook’ enhances economics, prioritising recurring revenues and cash conversion, increasing reinvestment capacity. Combined with minimal leverage (&lt;2× EBITDA) and robust margins (projected EBIT of 34.5% in 2025), the company maintains a durable and scalable model built for long-term growth.</p>
+        <p>Lumine derives 73% of its revenue from recurring sources, up from 57% in 2020, reflecting a disciplined M&amp;A strategy focused on mission-critical, subscription-based models. Post-acquisition, the ‘Lumine playbook’ enhances economics, prioritising recurring revenues and cash conversion, increasing reinvestment capacity. Combined with minimal leverage (&lt;2× EBITDA) and robust margins (projected EBIT of 34.5% in 2025), the company maintains a durable and scalable model built for long-term growth.</p>
 
         <figure class="essay-figure lu-eng panel panel-sand" data-jn-reveal aria-labelledby="lu-c1">
           <p class="an-title" id="lu-c1">Lumine’s Growth Engine: Disciplined M&amp;A in a Vast Market</p>
