@@ -138,7 +138,8 @@
     .fc-picto > div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); margin-top: 24px; padding-top: 24px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .js .fc-col .bar i, .js .fc-row .trk i, .js .fc-col .v, .js .fc-grid i { transform: none; opacity: 1; transition: none; }
+    .js .fc-col .bar i, .js .fc-row .trk i, .js .fc-grid i { transform: none; opacity: 1; transition: none; }
+    .js .fc-col .v { opacity: 1; transition: none; }  /* keep its centring transform */
   }
 
 </style>
@@ -796,12 +797,12 @@
 
         <p>These were not marginal developments, in fact, steam and textiles accounted for roughly 28% of GDP growth in their era, railways 17%, steel and electrification 14%, oil 16%, and semiconductors 14%.</p>
 
-        <figure class="fc-themes panel panel-sand" data-jn-reveal aria-label="Share of GDP growth in its era: steam and textiles 28%, railways 17%, steel and electrification 14%, oil 16%, semiconductors 14%.">
+        <figure class="fc-themes panel panel-sand" data-jn-reveal aria-label="Share of GDP growth in its era: steam and textiles 28%, railways 17%, oil 16%, steel and electrification 14%, semiconductors 14%.">
           <p class="an-k">Share of GDP growth in its era, roughly</p>
-          <div class="fc-cols"><div class="fc-col" style="--h:100.00%;--i:0"><div class="bar"><i></i><b class="v">28%</b></div></div><div class="fc-col" style="--h:60.71%;--i:1"><div class="bar"><i></i><b class="v">17%</b></div></div><div class="fc-col" style="--h:50.00%;--i:2"><div class="bar"><i></i><b class="v">14%</b></div></div><div class="fc-col" style="--h:57.14%;--i:3"><div class="bar"><i></i><b class="v">16%</b></div></div><div class="fc-col" style="--h:50.00%;--i:4"><div class="bar"><i></i><b class="v">14%</b></div></div></div>
-          <div class="fc-labs"><div class="fc-lab"><span class="t">Steam &amp; textiles</span><span class=f>Arkwright</span></div><div class="fc-lab"><span class="t">Railways</span></div><div class="fc-lab"><span class="t">Steel &amp; electrification</span><span class=f>Carnegie, Edison</span></div><div class="fc-lab"><span class="t">Oil</span><span class=f>Rockefeller</span></div><div class="fc-lab"><span class="t">Semiconductors</span><span class=f>Moore</span></div></div>
-          <div class="fc-rows"><div class="fc-row" style="--w:100.00%;--i:0"><div class="lab"><span class="t">Steam &amp; textiles</span><span class=f>Arkwright</span></div><div class="trk"><i></i></div><b class="v">28%</b></div><div class="fc-row" style="--w:60.71%;--i:1"><div class="lab"><span class="t">Railways</span></div><div class="trk"><i></i></div><b class="v">17%</b></div><div class="fc-row" style="--w:50.00%;--i:2"><div class="lab"><span class="t">Steel &amp; electrification</span><span class=f>Carnegie, Edison</span></div><div class="trk"><i></i></div><b class="v">14%</b></div><div class="fc-row" style="--w:57.14%;--i:3"><div class="lab"><span class="t">Oil</span><span class=f>Rockefeller</span></div><div class="trk"><i></i></div><b class="v">16%</b></div><div class="fc-row" style="--w:50.00%;--i:4"><div class="lab"><span class="t">Semiconductors</span><span class=f>Moore</span></div><div class="trk"><i></i></div><b class="v">14%</b></div></div>
-          <figcaption>Each foundational theme&rsquo;s share of GDP growth in its era, drawn to scale, with the founders named in the text alongside their theme.</figcaption>
+          <div class="fc-cols"><div class="fc-col" style="--h:100.00%;--i:0"><div class="bar"><i></i><b class="v">28%</b></div></div><div class="fc-col" style="--h:60.71%;--i:1"><div class="bar"><i></i><b class="v">17%</b></div></div><div class="fc-col" style="--h:57.14%;--i:2"><div class="bar"><i></i><b class="v">16%</b></div></div><div class="fc-col" style="--h:50.00%;--i:3"><div class="bar"><i></i><b class="v">14%</b></div></div><div class="fc-col" style="--h:50.00%;--i:4"><div class="bar"><i></i><b class="v">14%</b></div></div></div>
+          <div class="fc-labs"><div class="fc-lab"><span class="t">Steam &amp; textiles</span></div><div class="fc-lab"><span class="t">Railways</span></div><div class="fc-lab"><span class="t">Oil</span></div><div class="fc-lab"><span class="t">Steel &amp; electrification</span></div><div class="fc-lab"><span class="t">Semiconductors</span></div></div>
+          <div class="fc-rows"><div class="fc-row" style="--w:100.00%;--i:0"><div class="lab"><span class="t">Steam &amp; textiles</span></div><div class="trk"><i></i></div><b class="v">28%</b></div><div class="fc-row" style="--w:60.71%;--i:1"><div class="lab"><span class="t">Railways</span></div><div class="trk"><i></i></div><b class="v">17%</b></div><div class="fc-row" style="--w:57.14%;--i:2"><div class="lab"><span class="t">Oil</span></div><div class="trk"><i></i></div><b class="v">16%</b></div><div class="fc-row" style="--w:50.00%;--i:3"><div class="lab"><span class="t">Steel &amp; electrification</span></div><div class="trk"><i></i></div><b class="v">14%</b></div><div class="fc-row" style="--w:50.00%;--i:4"><div class="lab"><span class="t">Semiconductors</span></div><div class="trk"><i></i></div><b class="v">14%</b></div></div>
+          <figcaption>Each foundational theme&rsquo;s share of GDP growth in its era, drawn to scale, largest first.</figcaption>
         </figure>
 
         <p>It is not simply that these were important industries. It is that, across radically different periods, economic growth repeatedly concentrated around a small number of foundational themes, and the leading founders around those themes captured disproportionately extraordinary value.</p>
@@ -814,7 +815,19 @@
 
         <p>Of the 50 US-listed companies that have generated the most shareholder wealth since 1926, 31 were founder-led at some point during their public lives. Ranked by annualised returns, 17 of the top 20 were founder-led.</p>
 
-        
+        <figure class="fc-picto" data-jn-reveal aria-label="31 of the 50 US-listed companies that generated the most shareholder wealth since 1926 were founder-led; 17 of the top 20 by annualised returns were founder-led.">
+          <div>
+            <b>31<small> of 50</small></b>
+            <div class="fc-grid "><i class="f" style="--i:0"></i><i class="f" style="--i:1"></i><i class="f" style="--i:2"></i><i class="f" style="--i:3"></i><i class="f" style="--i:4"></i><i class="f" style="--i:5"></i><i class="f" style="--i:6"></i><i class="f" style="--i:7"></i><i class="f" style="--i:8"></i><i class="f" style="--i:9"></i><i class="f" style="--i:10"></i><i class="f" style="--i:11"></i><i class="f" style="--i:12"></i><i class="f" style="--i:13"></i><i class="f" style="--i:14"></i><i class="f" style="--i:15"></i><i class="f" style="--i:16"></i><i class="f" style="--i:17"></i><i class="f" style="--i:18"></i><i class="f" style="--i:19"></i><i class="f" style="--i:20"></i><i class="f" style="--i:21"></i><i class="f" style="--i:22"></i><i class="f" style="--i:23"></i><i class="f" style="--i:24"></i><i class="f" style="--i:25"></i><i class="f" style="--i:26"></i><i class="f" style="--i:27"></i><i class="f" style="--i:28"></i><i class="f" style="--i:29"></i><i class="f" style="--i:30"></i><i class="" style="--i:31"></i><i class="" style="--i:32"></i><i class="" style="--i:33"></i><i class="" style="--i:34"></i><i class="" style="--i:35"></i><i class="" style="--i:36"></i><i class="" style="--i:37"></i><i class="" style="--i:38"></i><i class="" style="--i:39"></i><i class="" style="--i:40"></i><i class="" style="--i:41"></i><i class="" style="--i:42"></i><i class="" style="--i:43"></i><i class="" style="--i:44"></i><i class="" style="--i:45"></i><i class="" style="--i:46"></i><i class="" style="--i:47"></i><i class="" style="--i:48"></i><i class="" style="--i:49"></i></div>
+            <span>of the 50 US-listed companies that have generated the most shareholder wealth since 1926 were founder-led at some point during their public lives</span>
+          </div>
+          <div>
+            <b class="acc">17<small> of 20</small></b>
+            <div class="fc-grid acc"><i class="f" style="--i:0"></i><i class="f" style="--i:1"></i><i class="f" style="--i:2"></i><i class="f" style="--i:3"></i><i class="f" style="--i:4"></i><i class="f" style="--i:5"></i><i class="f" style="--i:6"></i><i class="f" style="--i:7"></i><i class="f" style="--i:8"></i><i class="f" style="--i:9"></i><i class="f" style="--i:10"></i><i class="f" style="--i:11"></i><i class="f" style="--i:12"></i><i class="f" style="--i:13"></i><i class="f" style="--i:14"></i><i class="f" style="--i:15"></i><i class="f" style="--i:16"></i><i class="" style="--i:17"></i><i class="" style="--i:18"></i><i class="" style="--i:19"></i></div>
+            <span>of the top 20, ranked by annualised returns, were founder-led</span>
+          </div>
+          <figcaption>One square per company; filled squares are founder-led.</figcaption>
+        </figure>
 
         <p>It includes familiar names such as Steve Jobs (Apple), Bill Gates (Microsoft), Jeff Bezos (Amazon), Mark Zuckerberg (Meta), and Larry Ellison (Oracle), but also founders from much earlier eras and very different sectors, including Sam Walton (Walmart), Walt Disney (Disney), and Bernie Marcus (Home Depot).</p>
 
