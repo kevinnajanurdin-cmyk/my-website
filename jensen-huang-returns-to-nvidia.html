@@ -656,7 +656,7 @@
     var check = function () {
       var vh = window.innerHeight || document.documentElement.clientHeight;
       els = els.filter(function (e) {
-        if (e.getBoundingClientRect().top < vh * (parseFloat(e.getAttribute('data-jn-at')) || 0.82)) { e.classList.add('in'); return false; }
+        if (e.getBoundingClientRect().top < vh * (parseFloat(e.getAttribute('data-jn-at')) || 0.6)) { e.classList.add('in'); return false; }
         return true;
       });
       if (!els.length) { window.removeEventListener('scroll', check); window.removeEventListener('resize', check); }

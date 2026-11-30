@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Investing Through Volatility &mdash; Ziller Funds Management</title>
+  <meta name="description" content="Volatility is inevitable for concentrated growth investors, but our founders have bounced back from each period of adversity, and dislocations can become opportunities." />
+  <link rel="icon" type="image/svg+xml" href="assets/ziller-mark.svg">
+  <link rel="preload" as="font" type="font/ttf" href="assets/fonts/riccione-extralight.ttf" crossorigin>
+  <link rel="preload" as="font" type="font/ttf" href="assets/fonts/riccione-extralight-italic.ttf" crossorigin>
+  <link rel="preload" as="font" type="font/ttf" href="assets/fonts/manrope-variable.ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css" />
+  <script>document.documentElement.classList.add('js');</script>
+<style>
+  /* blue / ivory panels (sparing) */
+  .an figure.panel { padding: clamp(22px, 3.4vw, 44px) clamp(20px, 3.4vw, 44px) !important; border-top: 0 !important; }
+  .an figure.panel-sky { background: #a8cfe5; --bg: #a8cfe5; --line: rgba(23,31,47,.16); }
+  .an figure.panel-sand { background: #ece7de; --bg: #ece7de; --line: rgba(23,31,47,.14); }
+  .an figure.panel-sky figcaption, .an figure.panel-sky .an-k, .an .essay-body figure.panel-sky p.an-k { color: var(--ink-soft); }
+  @media (max-width: 560px) { .an figure.panel { padding: 20px 18px !important; } }
+</style>
+<style>
+  /* blue / ivory panels (sparing) */
+  .an figure.panel { padding: clamp(22px, 3.4vw, 44px) clamp(20px, 3.4vw, 44px) !important; border-top: 0 !important; }
+  .an figure.panel-sky { background: #a8cfe5; --bg: #a8cfe5; --line: rgba(23,31,47,.16); }
+  .an figure.panel-sand { background: #ece7de; --bg: #ece7de; --line: rgba(23,31,47,.14); }
+  .an figure.panel-sky figcaption, .an figure.panel-sky .an-k, .an .essay-body figure.panel-sky p.an-k { color: var(--ink-soft); }
+  @media (max-width: 560px) { .an figure.panel { padding: 20px 18px !important; } }
+</style>
+<style>
+  /* ── Investing Through Volatility: article-specific ── */
+
+  .tk figure figcaption { text-align: left; }
+  .an .essay-body figure.tk-fig, .an .essay-body figure.tk-ten { margin: clamp(40px, 6vh, 60px) 0; }
+  .tk-fig, .tk-ten { border-top: 1px solid var(--ink); padding-top: 20px; }
+  .an .essay-body .tk-fig p.an-title { font-weight: 600; font-size: 16px; line-height: 1.4; color: var(--ink); margin: 0 0 6px; }
+
+  /* ── tenure ruler ── */
+  .tk-ten { --vw: 150px; }
+  .tk-tr { margin: 0 0 22px; }
+  .tk-tr .n { display: block; font-size: 14px; line-height: 1.4; color: var(--ink-soft); margin-bottom: 8px; }
+  .tk-tr .ln { display: flex; align-items: center; gap: 14px; }
+  .tk-tr .ln i { flex: none; display: block; height: 12px; width: calc((100% - var(--vw)) * var(--f)); background: #a8cfe5; }
+  .tk-tr.hi .ln i { background: #3e5a73; }
+  .tk-tr .ln i.rng { width: calc((100% - var(--vw)) * var(--g)); background: #3e5a73; opacity: .4; margin-left: -14px; }
+  .tk-tr .v { font-family: var(--serif); font-size: clamp(26px, 3vw, 34px); line-height: 1; color: var(--ink); white-space: nowrap; }
+  .tk-tr .v small { display: block; font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--accent-deep); margin-bottom: 4px; }
+  .tk-tr .v em { font-style: normal; font-family: var(--sans); font-size: 13px; color: var(--ink-mute); }
+  .tk-ruler { position: relative; height: 30px; margin-right: var(--vw); border-top: 1px solid var(--ink); margin-top: 4px; }
+  .tk-ruler .t { position: absolute; top: 0; left: calc(var(--x) * 100%); width: 0; height: 5px; border-left: 1px solid rgba(23,31,47,.35); font-size: 11.5px; color: var(--ink-mute); }
+  .tk-ruler .t.maj { height: 9px; border-left-color: var(--ink); }
+  .tk-ruler .t b { position: absolute; top: 12px; left: 0; transform: translateX(-50%); font-weight: 400; line-height: 1; white-space: nowrap; }
+  .js .tk-tr .ln i { transform: scaleX(0); transform-origin: left; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+  .js .tk-tr .v { opacity: 0; transition: opacity .6s ease; }
+  .js .tk-ten.in .tk-tr .ln i { transform: none; }
+  .js .tk-ten.in .tk-tr .v { opacity: 1; transition-delay: .9s; }
+  .js .tk-ten.in .tk-tr + .tk-tr .ln i { transition-delay: .2s; }
+  .js .tk-ten.in .tk-tr + .tk-tr .v { transition-delay: 1.2s; }
+
+  /* ── index line chart ── */
+  .tk-ix { display: block; width: 100%; height: auto; max-width: none; overflow: visible; margin: 14px 0 0; }
+  .tk-ix-m { display: none; }
+  @media (max-width: 560px) { .tk-ix-d { display: none; } .tk-ix-m { display: block; } }
+  .tk-ix .axis { stroke: var(--ink); stroke-width: 1; }
+  .tk-ix .tick { stroke: rgba(23,31,47,.35); stroke-width: 1; }
+  .tk-ix .tick.maj { stroke: var(--ink); }
+  .tk-ix .yr { font-family: var(--sans); font-size: 14px; fill: var(--ink-mute); }
+  .tk-ix-m .yr { font-size: 15px; }
+  .tk-line { fill: none; stroke: #3e5a73; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+  .tk-mk line { stroke: var(--terracotta-on-light); stroke-width: 1; }
+  .tk-mk .dot { fill: var(--terracotta-on-light); }
+  .tk-mk .ring { fill: var(--bg); stroke: var(--terracotta-on-light); stroke-width: 1.2; }
+  .tk-mk text { font-family: var(--sans); font-size: 11.5px; font-weight: 700; fill: var(--terracotta-on-light); }
+  .tk-mk { transition: opacity .25s ease; }
+  .js .tk-fig .tk-line { stroke-dasharray: 1000; stroke-dashoffset: 1000; }
+  .js .tk-fig.in .tk-line { animation: jn-draw 2.2s cubic-bezier(.45,.05,.25,1) forwards; }
+  .js .tk-fig .tk-mk { opacity: 0; }
+  .js .tk-fig.in .tk-mk { animation: tk-fade .5s ease forwards; animation-delay: calc(1.2s + var(--d)); }
+  @keyframes tk-fade { to { opacity: 1; } }
+  .tk-fig.hov .tk-mk:not(.on) { opacity: .25 !important; }
+
+  @media (max-width: 640px) {
+    .tk-ten { --vw: 112px; }
+    .tk-tr .v { font-size: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .js .tk-tr .ln i, .js .tk-tr .v { transform: none; opacity: 1; transition: none; }
+    .js .tk-fig .tk-line { stroke-dasharray: none; stroke-dashoffset: 0; animation: none; }
+    .js .tk-fig .tk-mk { opacity: 1; animation: none; }
+  }
+
+  .an .essay-body p.tk-note { font-size: 13px; line-height: 1.6; color: var(--ink-mute); margin-top: 8px; }
+  .itv-chart .tk-ix { margin-top: 4px; }
+  .an .essay-body .itv-chart p.itv-kk { margin: 26px 0 6px; }
+  .itv-key { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: clamp(28px, 4vw, 48px); }
+  .itv-key li { break-inside: avoid; display: grid; grid-template-columns: 26px 1fr auto; gap: 6px 10px; align-items: center; padding: 9px 0 10px; border-bottom: 1px solid var(--line); margin: 0; transition: opacity .25s ease; }
+  .itv-key .no { width: 21px; height: 21px; border: 1.2px solid var(--terracotta-on-light); border-radius: 50%; font-size: 11.5px; font-weight: 700; color: var(--terracotta-on-light); display: flex; align-items: center; justify-content: center; line-height: 1; }
+  .itv-key .nm { font-size: 13.5px; line-height: 1.35; color: var(--ink-soft); }
+  .itv-key .v { font-family: var(--serif); font-weight: 400; font-size: 20px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .itv-key .trk { grid-column: 2 / 4; position: relative; height: 5px; }
+  .itv-key .trk i { position: absolute; left: 0; top: 0; bottom: 0; width: var(--w); background: var(--terracotta-on-light); }
+  .itv-chart.hov .itv-key li:not(.on) { opacity: .35; }
+  .js .itv-key .trk i { transform: scaleX(0); transform-origin: left; transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+  .js .itv-chart.in .itv-key .trk i { transform: none; transition-delay: calc(1.4s + var(--d)); }
+  @media (max-width: 560px) { .itv-key { columns: 1; } }
+
+  /* Nvidia and Palantir */
+  .an .essay-body figure.itv-fr { margin: clamp(40px, 6vh, 60px) 0; }
+  .itv-fr { border-top: 1px solid var(--ink); padding-top: 18px; }
+  .itv-fr .fr-h, .itv-fr .fr-r { display: grid; grid-template-columns: 96px 1fr 1fr; gap: 0 clamp(20px, 3vw, 36px); }
+  .an .essay-body .itv-fr .fr-h p.an-k { margin: 0 0 6px; }
+  .itv-fr .fr-r { padding: 18px 0 22px; border-bottom: 1px solid var(--line); align-items: start; }
+  .itv-fr .nm { font-family: var(--serif); font-style: italic; font-size: 22px; line-height: 1.2; color: var(--ink); padding-top: 24px; }
+  .itv-fr b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 3.8vw, 44px); line-height: 1.05; color: var(--ink); margin-bottom: 12px; }
+  .itv-fr .rise b { color: var(--terracotta-on-light); }
+  .itv-fr .an small.kick, .itv-fr small.kick { margin-bottom: 6px; }
+  .itv-fr .trk { position: relative; height: 14px; border: 1px solid rgba(23,31,47,.35); max-width: 230px; }
+  .itv-fr .trk i { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--k) * 100%); background: #3e5a73; }
+  .itv-fr .sq { display: grid; grid-template-columns: repeat(10, 14px); gap: 4px; }
+  .itv-fr .sq i { display: block; width: 14px; height: 14px; background: var(--terracotta-on-light); }
+  .js .itv-fr .trk i { width: 100%; transition: width 1.1s cubic-bezier(.45,.05,.25,1) .3s; }
+  .js .itv-fr.in .trk i { width: calc(var(--k) * 100%); }
+  .js .itv-fr .sq i { opacity: 0; transition: opacity .3s ease; transition-delay: calc(1.2s + var(--i) * 40ms); }
+  .js .itv-fr.in .sq i { opacity: 1; }
+  @media (max-width: 640px) {
+    .itv-fr .fr-h, .itv-fr .fr-r { grid-template-columns: 1fr 1fr; gap: 0 18px; }
+    .itv-fr .fr-h span { display: none; }
+    .itv-fr .nm { grid-column: 1 / -1; padding: 0 0 10px; font-size: 20px; }
+    .itv-fr b { font-size: 32px; }
+    .itv-fr .sq { grid-template-columns: repeat(10, 12px); gap: 3px; }
+    .itv-fr .sq i { width: 12px; height: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .js .itv-key .trk i { transform: none; transition: none; }
+    .js .itv-fr .trk i { width: calc(var(--k) * 100%); transition: none; }
+    .js .itv-fr .sq i { opacity: 1; transition: none; }
+  }
+
+</style>
+</head>
+<body class="page-investing-through-volatility tk page-essay">
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <a class="topbar-link" href="https://www.linkedin.com/company/ziller-funds-management/" target="_blank" rel="noopener" aria-label="Ziller Funds Management on LinkedIn"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56z"/></svg></a>
+      <a class="topbar-link" href="https://portal.automic.com.au/investor/home" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5 19.4c1.3-3 4-4.6 7-4.6s5.7 1.6 7 4.6"/></svg>Investor Portal</a>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Ziller Funds Management">
+        <svg class="brand-logo" viewBox="0 0 841.89 320.31" aria-hidden="true">
+          <g fill="currentColor">
+            <path d="M181.2,167.42s-6.98,19.22-33.67,19.22h-31.37L192.63,48.94h-99.64l4.45,21.04h1.86s6.98-19.22,33.67-19.22h27.37l-76.47,137.7h103.64l-4.45-21.04h-1.86Z"/>
+            <path d="M258.2,50.76v-1.82h-53.83v1.82h9.29c2.69,0,4.87,2.18,4.87,4.87v126.14c0,2.69-2.18,4.87-4.87,4.87h-9.29v1.82h53.83v-1.82h-9.04c-2.69,0-4.87-2.18-4.87-4.87V55.63c0-2.69,2.18-4.87,4.87-4.87h9.04Z"/>
+            <path d="M271.85,186.64v1.82h109.26l-4.45-21.04h-1.86s-6.98,19.22-33.67,19.22h-26.36V55.63c0-2.69,2.18-4.87,4.87-4.87h9.12v-1.82h-57.26v1.82h9.81c2.69,0,4.87,2.18,4.87,4.87v126.14c0,2.69-2.18,4.87-4.87,4.87h-9.47Z"/>
+            <path d="M392.43,186.64v1.82h109.26l-4.45-21.04h-1.86s-6.98,19.22-33.67,19.22h-26.36V55.63c0-2.69,2.18-4.87,4.87-4.87h9.12v-1.82h-57.26v1.82h9.81c2.69,0,4.87,2.18,4.87,4.87v126.14c0,2.69-2.18,4.87-4.87,4.87h-9.47Z"/>
+            <path d="M620.91,167.42h-1.86s-6.98,19.22-33.67,19.22h-29.81v-73.85h3.28c26.68,0,33.67,19.22,33.67,19.22h1.86l4.45-21.04h-43.26v-60.21h26.37c26.68,0,33.67,19.22,33.67,19.22h1.86l4.45-21.04h-109.26v1.82h9.45c2.69,0,4.87,2.18,4.87,4.87v126.14c0,2.69-2.18,4.87-4.87,4.87h-9.45v1.82h112.7l-4.45-21.04Z"/>
+            <path d="M704.07,122.4h3.44c9.86,0,40.96-6.71,40.96-36.73s-31.1-36.73-40.96-36.73h-69.29v1.82h9.46c2.69,0,4.87,2.18,4.87,4.87v126.14c0,2.69-2.18,4.87-4.87,4.87h-9.46v1.82h57.26v-1.82h-9.46c-2.69,0-4.87-2.18-4.87-4.87v-59.37h15.26c3.72,0,5.81,4.66,5.81,4.66l17.59,61.4h38.22c-5.35-13.01-53.96-66.06-53.96-66.06ZM681.15,120.57V50.76h26.36c7.46,0,14.15,13.02,14.15,34.91s-10.13,34.91-17.59,34.91h-22.92Z"/>
+          </g>
+          <g fill="currentColor">
+            <path d="M87.48,270.97v-23.05h21.27v3.12h-17.65v6.94h16.17v3.09h-16.17v9.9h-3.62Z"/>
+            <path d="M138.98,271.38c-2.77,0-5.05-.42-6.84-1.28-1.79-.85-3.12-2.07-4.01-3.67s-1.32-3.48-1.32-5.65v-12.85h3.66v12.81c0,2.44.73,4.31,2.2,5.6,1.46,1.3,3.57,1.95,6.32,1.95s4.83-.65,6.31-1.95c1.48-1.3,2.21-3.16,2.21-5.6v-12.81h3.66v12.85c0,2.17-.44,4.05-1.33,5.65s-2.22,2.82-4.01,3.67c-1.79.85-4.07,1.28-6.84,1.28Z"/>
+            <path d="M171.52,270.97v-23.05h3.52l14.46,14.66c.25.22.54.52.87.89.34.37.68.73,1.02,1.09s.64.68.89.97h.27c-.02-.42-.04-.96-.05-1.59-.01-.64-.02-1.2-.02-1.69v-14.32h3.52v23.05h-3.35l-14.53-14.79c-.52-.51-1.05-1.07-1.59-1.66-.55-.59-.98-1.07-1.29-1.43h-.24c0,.38,0,.92.02,1.63s.02,1.41.02,2.13v14.12h-3.52Z"/>
+            <path d="M216.67,270.97v-23.05h11.74c2.8,0,5.19.44,7.18,1.32,1.99.88,3.52,2.18,4.6,3.88,1.07,1.7,1.61,3.81,1.61,6.34s-.54,4.61-1.61,6.32c-1.07,1.71-2.61,3-4.6,3.87-1.99.87-4.38,1.31-7.18,1.31h-11.74ZM220.3,267.89h7.99c1.39,0,2.67-.16,3.84-.47,1.17-.31,2.21-.79,3.1-1.44.89-.65,1.59-1.48,2.08-2.5.49-1.02.74-2.23.74-3.64v-.77c0-1.39-.25-2.59-.74-3.61-.49-1.02-1.19-1.86-2.08-2.52-.89-.66-1.93-1.14-3.1-1.44-1.17-.3-2.45-.45-3.84-.45h-7.99v16.84Z"/>
+            <path d="M272.3,271.38c-1.63,0-3.19-.1-4.66-.3-1.47-.2-2.78-.55-3.93-1.06-1.14-.5-2.03-1.22-2.68-2.16-.65-.94-.97-2.15-.97-3.62,0-.11,0-.21.02-.3,0-.09.01-.16.01-.2h3.66c-.02.11-.04.24-.05.39-.01.15-.02.32-.02.52,0,.8.34,1.49,1.02,2.05.68.56,1.67.97,2.95,1.24s2.81.4,4.58.4c.8,0,1.6-.04,2.38-.12.78-.08,1.52-.2,2.21-.37.69-.17,1.31-.39,1.85-.67s.96-.62,1.26-1.02c.3-.4.45-.87.45-1.41,0-.76-.28-1.37-.82-1.83-.55-.46-1.29-.83-2.21-1.11s-1.98-.52-3.15-.7c-1.17-.19-2.38-.38-3.61-.57-1.23-.19-2.43-.44-3.59-.74-1.16-.3-2.21-.69-3.15-1.17-.94-.48-1.68-1.1-2.23-1.86-.55-.76-.82-1.72-.82-2.89,0-.92.22-1.76.67-2.53.45-.77,1.14-1.44,2.06-2.01s2.11-1.01,3.55-1.32c1.44-.31,3.17-.47,5.18-.47s3.79.18,5.18.54c1.4.36,2.52.83,3.36,1.43.84.59,1.45,1.27,1.83,2.03.38.76.57,1.53.57,2.32v.64h-3.59v-.6c0-.6-.28-1.15-.84-1.63s-1.36-.88-2.41-1.19c-1.05-.31-2.31-.47-3.79-.47-1.81,0-3.3.13-4.48.39-1.17.26-2.06.62-2.65,1.09s-.89,1.03-.89,1.68.27,1.18.82,1.59c.55.41,1.29.74,2.23.99.94.25,1.99.47,3.15.65,1.16.19,2.36.39,3.59.59s2.43.45,3.61.74c1.17.29,2.22.69,3.15,1.19.93.5,1.67,1.14,2.21,1.91s.82,1.73.82,2.87c0,1.74-.5,3.14-1.49,4.19-.99,1.05-2.39,1.8-4.17,2.25-1.79.45-3.85.67-6.17.67Z"/>
+            <path d="M327.92,270.97v-23.05h5.54l6.98,14.43c.16.34.35.77.59,1.31s.48,1.1.72,1.68c.24.58.46,1.11.64,1.58h.23c.18-.42.38-.91.6-1.44.22-.54.46-1.08.71-1.63.24-.55.46-1.02.64-1.43l6.98-14.49h5.47v23.05h-3.66v-14.83c0-.4,0-.86.02-1.38,0-.51.02-1.03.03-1.54,0-.51.01-.96.01-1.34h-.23c-.13.31-.29.68-.47,1.11-.18.42-.36.85-.54,1.29-.18.44-.36.82-.54,1.16l-7.45,15.53h-3.59l-7.48-15.53c-.2-.42-.4-.86-.59-1.31-.19-.45-.36-.87-.52-1.26-.16-.39-.29-.72-.4-.99h-.27c.02.36.04.78.05,1.27.01.49.02,1,.02,1.53v16.29h-3.49Z"/>
+            <path d="M375.05,270.97l11.71-23.05h4.23l11.74,23.05h-4.03l-2.75-5.43h-14.36l-2.75,5.43h-3.79ZM383.07,262.52h11.37l-3.39-6.81c-.13-.27-.3-.62-.5-1.06-.2-.44-.41-.89-.62-1.38s-.42-.92-.6-1.31c-.19-.39-.33-.67-.42-.82h-.27c-.22.47-.48,1.01-.75,1.61-.28.6-.54,1.17-.79,1.71-.25.54-.45.95-.61,1.24l-3.42,6.81Z"/>
+            <path d="M420.81,270.97v-23.05h3.52l14.46,14.66c.25.22.54.52.87.89.33.37.68.73,1.02,1.09s.64.68.89.97h.27c-.02-.42-.04-.96-.05-1.59,0-.64-.02-1.2-.02-1.69v-14.32h3.52v23.05h-3.35l-14.53-14.79c-.52-.51-1.04-1.07-1.59-1.66-.55-.59-.98-1.07-1.29-1.43h-.24c0,.38,0,.92.02,1.63.01.7.02,1.41.02,2.13v14.12h-3.52Z"/>
+            <path d="M463.38,270.97l11.71-23.05h4.23l11.74,23.05h-4.03l-2.75-5.43h-14.36l-2.75,5.43h-3.79ZM471.4,262.52h11.37l-3.39-6.81c-.13-.27-.3-.62-.5-1.06-.2-.44-.41-.89-.62-1.38s-.42-.92-.6-1.31c-.19-.39-.33-.67-.42-.82h-.27c-.22.47-.48,1.01-.75,1.61-.28.6-.54,1.17-.79,1.71-.25.54-.45.95-.61,1.24l-3.42,6.81Z"/>
+            <path d="M520.71,271.38c-4.65,0-8.13-.98-10.45-2.95-2.31-1.97-3.47-4.95-3.47-8.96,0-2.62.58-4.81,1.74-6.58,1.16-1.77,2.85-3.1,5.05-4.01s4.82-1.36,7.87-1.36c2.06,0,3.91.17,5.57.5s3.07.85,4.25,1.54c1.17.69,2.07,1.57,2.68,2.62s.92,2.3.92,3.76h-3.56c0-1.07-.27-1.96-.81-2.65-.53-.69-1.26-1.24-2.18-1.63-.92-.39-1.96-.66-3.12-.81-1.16-.14-2.37-.22-3.62-.22-1.52,0-2.95.15-4.28.44s-2.5.77-3.52,1.44c-1.02.67-1.82,1.54-2.4,2.62-.58,1.07-.87,2.37-.87,3.89v.81c0,2.03.44,3.67,1.33,4.91.88,1.24,2.09,2.14,3.64,2.7,1.55.56,3.34.84,5.4.84,2.55,0,4.58-.26,6.11-.77,1.52-.51,2.62-1.25,3.3-2.21.68-.96,1.02-2.07,1.02-3.32v-.47h-10.37v-2.95h13.96v12.41h-2.45l-.43-3.39c-.81.92-1.8,1.66-2.99,2.21-1.19.56-2.49.96-3.91,1.21-1.42.25-2.89.37-4.41.37Z"/>
+            <path d="M555.27,270.97v-23.05h22.68v3.12h-19.06v6.61h17.14v3.09h-17.14v7.15h19.32v3.09h-22.95Z"/>
+            <path d="M597.84,270.97v-23.05h5.53l6.98,14.43c.16.34.35.77.59,1.31.23.54.47,1.1.72,1.68.25.58.46,1.11.64,1.58h.23c.18-.42.38-.91.61-1.44.22-.54.46-1.08.7-1.63s.46-1.02.64-1.43l6.98-14.49h5.47v23.05h-3.65v-14.83c0-.4,0-.86.01-1.38.01-.51.02-1.03.03-1.54.01-.51.02-.96.02-1.34h-.23c-.13.31-.29.68-.47,1.11-.18.42-.36.85-.53,1.29-.18.44-.36.82-.54,1.16l-7.45,15.53h-3.59l-7.48-15.53c-.2-.42-.4-.86-.59-1.31-.19-.45-.36-.87-.52-1.26-.16-.39-.29-.72-.4-.99h-.27c.02.36.04.78.05,1.27,0,.49.02,1,.02,1.53v16.29h-3.49Z"/>
+            <path d="M647.56,270.97v-23.05h22.68v3.12h-19.06v6.61h17.14v3.09h-17.14v7.15h19.32v3.09h-22.95Z"/>
+            <path d="M690.13,270.97v-23.05h3.52l14.46,14.66c.25.22.54.52.87.89.34.37.68.73,1.02,1.09s.64.68.89.97h.27c-.02-.42-.04-.96-.05-1.59-.01-.64-.02-1.2-.02-1.69v-14.32h3.52v23.05h-3.35l-14.53-14.79c-.52-.51-1.05-1.07-1.59-1.66-.55-.59-.98-1.07-1.29-1.43h-.23c0,.38,0,.92.02,1.63,0,.7.02,1.41.02,2.13v14.12h-3.52Z"/>
+            <path d="M743,270.97v-19.83h-10.4v-3.22h24.49v3.22h-10.43v19.83h-3.66Z"/>
+          </g>
+        </svg>
+      </a>
+      <nav class="primary-nav" aria-label="Primary">
+        <a href="fund.html">Fund</a>
+        <a href="approach.html">Approach</a>
+        <a href="team.html">Team</a>
+        <a href="insights.html">Insights</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="header-cta">
+        <a href="invest.html" class="btn btn-outline">Invest Now</a>
+      </div>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <!-- Auto-hiding menu bar: slides away on a deliberate downward scroll,
+         returns on the first upward nudge, and never hides near the top of the
+         page or while the mobile menu (which hangs off the header) is open.
+         Inline INSIDE the header on every page ON PURPOSE: build-theme.ps1
+         cuts WP's header.php from index.html at the first closing header tag
+         (so do NOT write that tag literally in this comment — the build found
+         it in an earlier wording of this very sentence and cut the file short,
+         mid-comment), and the sub-page templates are self-contained with their
+         own header markup — so each page's copy is its only copy, statically
+         and on WordPress. -->
+    <script>
+    (function () {
+      var header = document.querySelector(".site-header");
+      if (!header) return;
+      var lastY = window.pageYOffset || 0;
+      var acc = 0; // signed scroll accumulator; resets when direction flips
+      window.addEventListener("scroll", function () {
+        var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var d = y - lastY;
+        lastY = y;
+        if (document.body.classList.contains("nav-open")) {
+          header.classList.remove("nav-hidden"); acc = 0; return;
+        }
+        if (y <= 90) { header.classList.remove("nav-hidden"); acc = 0; return; }
+        if (d > 0) {        // downward: hide only after ~140px of intent
+          acc = Math.max(0, acc) + d;
+          if (acc > 140) header.classList.add("nav-hidden");
+        } else if (d < 0) { // upward: any real nudge brings it back
+          acc = Math.min(0, acc) + d;
+          if (acc < -8) header.classList.remove("nav-hidden");
+        }
+      }, { passive: true });
+    })();
+    </script>
+  </header>
+
+  
+<style>
+  /* ─── Standalone article: Investing Through Volatility ───
+     Built on the house essay template (.essay-*: 820px column, italic serif
+     title and section heads, 17-19px body), with its own charts layered in.
+     Self-contained: page-/single-post-investing-through-volatility.php on WP.
+     Figure styles are scoped under .jn so nothing leaks into the rest of the site. */
+  .jn { --jn-panel: #ece7de; --jn-panel-2: #f3efe8; --jn-navy: #3e5a73; }
+  .jn sup { font-size: .6em; line-height: 0; margin-left: .1em; font-weight: 500; }
+  .jn sup a { color: var(--accent-deep); text-decoration: none; }
+  .jn sup a:hover { color: var(--terracotta-on-light); }
+  .jn .essay-body p strong { color: var(--ink); font-weight: 600; }
+  .jn .essay-body h3 { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: clamp(19px, 2vw, 22px); line-height: 1.3; letter-spacing: normal; margin: 0 0 10px; color: var(--ink); }
+  .jn .essay-body p.jn-lede { font-size: clamp(19px, 1.8vw, 22px); line-height: 1.7; color: var(--ink); }
+  .jn .essay-body p.jn-label { font-size: 11px; font-weight: 600; letter-spacing: var(--track-label); text-transform: uppercase; line-height: 1.5; color: var(--accent-deep); margin: 0 0 14px; }
+  .jn .essay-body p.jn-caveat { font-size: 13px; line-height: 1.6; color: var(--ink-mute); margin: 0 0 26px; }
+  .jn .jn-fig { margin: clamp(36px, 5vh, 56px) 0; }
+
+  /* Key points, under the opening paragraph */
+  .jn .jn-takeaways { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 8px 0 0; }
+  .jn .jn-takeaways > div { padding: 24px 24px 26px 0; }
+  .jn .jn-takeaways > div + div { padding-left: 24px; border-left: 1px solid var(--line); }
+  .jn .jn-takeaways b { display: block; font-family: var(--serif); font-style: italic; font-weight: 500; font-size: clamp(19px, 2vw, 22px); line-height: 1.3; margin: 0 0 6px; color: var(--ink); }
+  .jn .jn-takeaways span { display: block; font-size: 15px; line-height: 1.55; color: var(--ink-soft); }
+
+  /* Notes */
+  .jn .jn-notes { margin: clamp(56px, 8vh, 80px) 0 0; padding-top: 24px; border-top: 1px solid var(--line); }
+  .jn .jn-notes ol { margin: 0; padding: 0 0 0 1.4em; }
+  .jn .jn-notes li { font-size: 13px; line-height: 1.6; color: var(--ink-mute); margin: 0 0 .6em; padding-left: .2em; }
+  .jn .jn-notes li:target { background: #fff3ee; }
+  .jn .jn-notes a { color: var(--accent-deep); }
+  /* Closing legal lines: set exactly like the source notes, aligned with their text */
+  .jn .essay-body .jn-notes p.jn-legal, .jn .essay-body .jn-notes p.jn-ppi { font-size: 13px; line-height: 1.6; font-weight: 400; font-style: normal; color: var(--ink-mute); margin: 0 0 .6em; padding-left: 25px; }
+  .jn .essay-body .jn-notes p.jn-legal { margin-top: 0; }
+  .jn .jn-disclaimer { margin-top: 1.6em; }
+  .jn .jn-notes ol { padding-left: 22px; }
+  .jn .jn-notes li { padding-left: 3px; }
+
+  /* Share price chart */
+  .jn .jn-chart { background: var(--jn-panel); padding: clamp(24px, 3.4vw, 48px); }
+  .jn .jn-chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 24px; margin: 0 0 6px; }
+  .jn .jn-chart-head .jn-label { margin: 0; }
+  .jn .jn-chart-head span { font-size: 12.5px; color: var(--ink-mute); }
+  .jn .jn-chart svg { display: block; width: 100%; height: auto; max-width: none; overflow: visible; margin: 18px 0 0; }
+  .jn .jn-chart .grid line { stroke: rgba(23,31,47,.12); stroke-width: 1; }
+  .jn .jn-chart .axis { stroke: var(--ink); stroke-width: 1.25; }
+  .jn .jn-chart text { font-family: var(--sans); font-size: 14px; fill: var(--ink-mute); }
+  .jn .jn-chart .ref { stroke: var(--terracotta-on-light); stroke-width: 1; stroke-dasharray: 3 4; }
+  .jn .jn-chart .ref-t { fill: var(--terracotta-on-light); font-size: 13px; font-weight: 600; letter-spacing: .04em; }
+  .jn .jn-area { fill: url(#jnFade); }
+  .jn .jn-svg-m .jn-area { fill: url(#jnFadeM); }
+  .jn .jn-line { fill: none; stroke: var(--jn-navy); stroke-width: 2.75; stroke-linejoin: round; stroke-linecap: round; }
+  .jn .jn-mk circle { fill: var(--ink); stroke: var(--jn-panel); stroke-width: 3; transition: r .25s ease, fill .25s ease; }
+  .jn .jn-mk text { fill: #fff; font-size: 12.5px; font-weight: 700; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+  .jn .jn-mk.on circle { fill: var(--terracotta-on-light); }
+  .js .jn .jn-chart .jn-line { stroke-dasharray: 1400; stroke-dashoffset: 1400; }
+  .js .jn .jn-chart .jn-svg-m .jn-line { stroke-dasharray: 700; stroke-dashoffset: 700; }
+  .js .jn .jn-chart .jn-area { opacity: 0; transition: opacity 1s ease 1.2s; }
+  .js .jn .jn-chart .jn-mk { opacity: 0; transition: opacity .45s ease; }
+  .js .jn .jn-chart.in .jn-line { animation: jn-draw 1.9s cubic-bezier(.45,.05,.25,1) forwards; }
+  .js .jn .jn-chart.in .jn-area, .js .jn .jn-chart.in .jn-mk { opacity: 1; }
+  .js .jn .jn-chart.in .jn-mk:nth-of-type(2) { transition-delay: .55s; }
+  .js .jn .jn-chart.in .jn-mk:nth-of-type(3) { transition-delay: .85s; }
+  .js .jn .jn-chart.in .jn-mk:nth-of-type(4) { transition-delay: 1.15s; }
+  .js .jn .jn-chart.in .jn-mk:nth-of-type(5) { transition-delay: 1.5s; }
+  .js .jn .jn-chart.in .jn-mk:nth-of-type(6) { transition-delay: 1.85s; }
+  @keyframes jn-draw { to { stroke-dashoffset: 0; } }
+  .jn .jn-chart .jn-svg-m { display: none; }
+  .jn .jn-events { list-style: none; margin: 26px 0 0; padding: 0; border-top: 1px solid rgba(23,31,47,.14); }
+  .jn .jn-events li { display: grid; grid-template-columns: 24px 70px 1fr; gap: 0 16px; align-items: start; padding: 13px 12px; font-size: .97rem; line-height: 1.55; color: var(--ink-soft); border-bottom: 1px solid rgba(23,31,47,.08); transition: background .25s ease; }
+  .jn .jn-events li.ours { background: rgba(255,255,255,.72); }
+  .jn .jn-events li.on { background: #fff; }
+  .jn .jn-events .n { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 12px; font-weight: 700; transition: background .25s ease; }
+  .jn .jn-events li.on .n { background: var(--terracotta-on-light); }
+  .jn .jn-events b { font-weight: 600; color: var(--ink); }
+  .jn .jn-events em { font-style: normal; font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--terracotta-on-light); margin-left: 8px; white-space: nowrap; }
+
+  /* Returns figure */
+  .jn .jn-returns { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); background: var(--jn-panel); }
+  .jn .jn-returns > div { padding: clamp(26px, 3.4vw, 46px); }
+  .jn .jn-returns > div + div { background: var(--jn-panel-2); }
+  .jn .jn-returns svg { display: block; width: 100%; height: auto; max-width: none; overflow: visible; }
+  .jn .jn-returns text { font-family: var(--sans); }
+  .jn .jn-returns .v { font-family: var(--serif); font-size: 36px; fill: var(--ink); text-anchor: middle; }
+  .jn .jn-returns .v.in { fill: #fff; }
+  .js .jn .jn-returns .v { opacity: 0; transition: opacity .6s ease .9s; }
+  .js .jn .jn-returns.in .v { opacity: 1; }
+  .jn .jn-returns .x { font-size: 13.5px; fill: var(--ink-mute); text-anchor: middle; }
+  .jn .jn-returns .idx { stroke: var(--terracotta-on-light); stroke-width: 1.25; stroke-dasharray: 4 5; }
+  .jn .jn-returns .idx-t { font-size: 12px; font-weight: 600; fill: var(--terracotta-on-light); letter-spacing: .03em; }
+  .jn .jn-returns .base { stroke: var(--ink); stroke-width: 1.25; }
+  .jn .jn-bar-r { transform-box: fill-box; transform-origin: bottom; }
+  .js .jn .jn-returns .jn-bar-r { transform: scaleY(0); transition: transform 1.1s cubic-bezier(.2,.7,.2,1); }
+  .js .jn .jn-returns.in .jn-bar-r { transform: none; }
+  .js .jn .jn-returns.in .jn-bar-r.b2 { transition-delay: .18s; }
+  .jn .jn-back h3 { margin-bottom: .2em; }
+  .jn .jn-back .sub { font-size: .92rem !important; color: var(--ink-mute) !important; margin: 0 0 22px !important; }
+  .jn .jn-back dl { margin: 0; display: grid; gap: 18px; }
+  .jn .jn-back dl > div { border-top: 1px solid rgba(23,31,47,.14); padding-top: 16px; }
+  .jn .jn-back dt { font-family: var(--serif); font-size: clamp(40px, 4.2vw, 54px); line-height: 1; color: var(--ink); margin: 0 0 8px; }
+  .jn .jn-back dt .gt { font-family: var(--sans); font-weight: 300; font-size: .7em; margin-right: .06em; vertical-align: .08em; }
+  .jn .jn-back dd { margin: 0; font-size: .95rem; line-height: 1.5; color: var(--ink-soft); }
+
+  /* Process timeline */
+  .jn .jn-steps { list-style: none; margin: clamp(32px, 5vh, 48px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; position: relative; }
+  .jn .jn-steps::before { content: ""; position: absolute; top: 9px; left: 0; right: 0; height: 1px; background: var(--ink); opacity: .35; }
+  .jn .jn-steps li { position: relative; padding: 38px 26px 0 0; }
+  .jn .jn-steps li::before { content: ""; position: absolute; top: 3px; left: 0; width: 13px; height: 13px; border-radius: 50%; background: var(--bg); border: 1.5px solid var(--ink); }
+  .jn .jn-steps li.now::before { background: var(--terracotta-on-light); border-color: var(--terracotta-on-light); }
+  .jn .jn-steps .when { display: block; font-size: 11.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-mute); margin: 0 0 10px; }
+  .jn .jn-steps .state { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 5px 9px; margin: 0 0 14px; background: var(--jn-panel); color: var(--ink); }
+  .jn .jn-steps li.now .state { background: var(--sky); }
+  .jn .jn-steps h3 { font-size: 22px; margin: 0 0 10px; }
+  .jn .jn-steps p { font-size: .97rem; line-height: 1.65; margin: 0; }
+  .jn .jn-aside { display: grid; grid-template-columns: auto 1fr; gap: 0 28px; align-items: start; border-left: 2px solid var(--terracotta-on-light); padding: 4px 0 4px 28px; margin: clamp(44px, 6vh, 64px) 0 0; }
+  .jn .jn-aside .jn-label { grid-column: 1 / -1; color: var(--terracotta-on-light); margin-bottom: 10px; }
+  .jn .jn-aside h3 { grid-column: 1 / -1; }
+  .jn .jn-aside p { grid-column: 1 / -1; margin: 0; }
+
+  /* Governance facts */
+  .jn .jn-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--ink); }
+  .jn .jn-facts > div { padding: 22px 24px 24px 0; }
+  .jn .jn-facts > div + div { padding-left: 24px; border-left: 1px solid var(--line); }
+  .jn .jn-facts strong { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(38px, 4vw, 52px); line-height: 1; color: var(--ink); margin: 0 0 12px; }
+  .jn .jn-facts span { display: block; font-size: .95rem; line-height: 1.5; color: var(--ink-soft); }
+  .jn .jn-facts span b { color: var(--ink); font-weight: 600; }
+
+  /* Team figures */
+  .jn .jn-team { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .jn .jn-team > div { display: grid; grid-template-columns: auto 1fr; gap: 26px; align-items: center; padding: clamp(24px, 3vw, 36px); background: var(--sky); }
+  .jn .jn-team > div.alt { background: var(--jn-panel); }
+  .jn .jn-team svg { display: block; width: clamp(84px, 9vw, 112px); height: auto; max-width: none; }
+  .jn .jn-team strong { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 4.8vw, 62px); line-height: 1; color: var(--ink); margin: 0 0 10px; }
+  .jn .jn-team span { display: block; font-size: .95rem; line-height: 1.5; color: var(--ink); }
+  .jn .jn-team span b { font-weight: 600; }
+  .jn .jn-dots circle { fill: var(--ink); }
+  .jn .jn-dots circle.off { fill: none; stroke: var(--ink); stroke-width: 1; }
+  .js .jn .jn-team .jn-dots circle { opacity: 0; transition: opacity .5s ease; }
+  .js .jn .jn-team.in .jn-dots circle { opacity: 1; }
+  .jn .jn-person { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+  .jn .jn-person.fill { fill: var(--ink); }
+
+
+  /* Inside the 820px column: process steps as a 2 x 2 grid */
+  .jn .jn-steps { grid-template-columns: 1fr 1fr; gap: 36px 40px; }
+  .jn .jn-steps::before { display: none; }
+  .jn .jn-steps li { padding: 0 0 0 26px; border-left: 1px solid rgba(23,31,47,.2); }
+  .jn .jn-steps li::before { top: 2px; left: -7px; }
+  .jn .jn-steps li.now { border-left-color: var(--terracotta-on-light); }
+  .jn .essay-body .jn-steps p { font-size: 15px; line-height: 1.65; margin: 0; }
+  .jn .essay-body .jn-back p.sub { font-size: 14px; line-height: 1.5; color: var(--ink-mute); margin: 0 0 20px; }
+  .jn .jn-aside { display: block; border-left: 2px solid var(--terracotta-on-light); padding: 0 0 0 clamp(24px, 3vw, 36px); margin: 44px 0 0; }
+  .jn .essay-body .jn-aside p.jn-label { color: var(--terracotta-on-light); margin-bottom: 8px; }
+  .jn .essay-body .jn-aside p { margin: 0; }
+  .jn .jn-events li { font-size: 15px; }
+  .jn .jn-team > div { padding: 26px 28px; }
+  @media (prefers-reduced-motion: reduce) {
+    .js .jn .jn-chart .jn-line, .js .jn .jn-chart .jn-svg-m .jn-line { stroke-dasharray: none; stroke-dashoffset: 0; animation: none; }
+    .js .jn .jn-chart .jn-area, .js .jn .jn-chart .jn-mk { opacity: 1; transition: none; }
+    .js .jn .jn-returns .jn-bar-r { transform: none; transition: none; }
+    .js .jn .jn-team .jn-dots circle { opacity: 1; transition: none; }
+  }
+
+  @media (max-width: 860px) {
+    .jn .jn-takeaways, .jn .jn-facts, .jn .jn-returns, .jn .jn-team { grid-template-columns: 1fr; }
+    .jn .jn-takeaways > div, .jn .jn-takeaways > div + div, .jn .jn-facts > div, .jn .jn-facts > div + div { padding: 18px 0; border-left: 0; }
+    .jn .jn-takeaways > div + div, .jn .jn-facts > div + div { border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 560px) {
+    .jn .jn-chart { padding: 22px 16px; }
+    .jn .jn-returns .x { font-size: 21px; }
+    .jn .jn-returns .idx-t { font-size: 18px; }
+    .jn .jn-returns .v { font-size: 44px; }
+    .jn .jn-chart .jn-svg-d { display: none; }
+    .jn .jn-chart .jn-svg-m { display: block; }
+    .jn .jn-events li { grid-template-columns: 24px 1fr; padding: 12px 6px; }
+    .jn .jn-events li > b, .jn .jn-events li > .t { grid-column: 2; }
+    .jn .jn-steps { grid-template-columns: 1fr; }
+    .jn .jn-team > div { grid-template-columns: 1fr; gap: 16px; }
+  }
+
+  /* ── Round 4 (Nov 2026): prominent bar chart, simpler fact strips ── */
+  .jn .jn-bars { background: var(--jn-panel); padding: clamp(26px, 3.6vw, 44px) clamp(22px, 3.6vw, 44px) clamp(22px, 3vw, 34px); }
+  .jn .jn-bars svg { display: block; width: 100%; height: auto; max-width: none; overflow: visible; margin: 8px 0 0; }
+  .jn .jn-bars text { font-family: var(--sans); }
+  .jn .jn-bars .v { font-family: var(--serif); font-size: 52px; text-anchor: middle; }
+  .jn .jn-bars .v.on-navy { fill: #fff; }
+  .jn .jn-bars .v.on-salmon { fill: var(--ink); }
+  .jn .jn-bars .x { font-size: 16px; fill: var(--ink-soft); text-anchor: middle; }
+  .jn .jn-bars .idx { stroke: var(--terracotta-on-light); stroke-width: 1.5; stroke-dasharray: 5 6; }
+  .jn .jn-bars .idx-t { font-size: 15px; font-weight: 600; fill: var(--terracotta-on-light); }
+  .jn .jn-bars .base { stroke: var(--ink); stroke-width: 1.5; }
+  .jn .jn-bar-r { transform-box: fill-box; transform-origin: bottom; }
+  .js .jn .jn-bars .jn-bar-r { transform: scaleY(0); transition: transform 1.1s cubic-bezier(.2,.7,.2,1); }
+  .js .jn .jn-bars.in .jn-bar-r { transform: none; }
+  .js .jn .jn-bars.in .jn-bar-r.b2 { transition-delay: .18s; }
+  .js .jn .jn-bars .v, .js .jn .jn-bars .idx, .js .jn .jn-bars .idx-t { opacity: 0; transition: opacity .6s ease .9s; }
+  .js .jn .jn-bars.in .v, .js .jn .jn-bars.in .idx, .js .jn .jn-bars.in .idx-t { opacity: 1; }
+  .jn .essay-body .jn-bars p.jn-caveat { margin: 14px 0 0; }
+
+  .jn .jn-strip { display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); border-top: 1px solid var(--ink); }
+  .jn .jn-strip > div { padding: 20px 22px 4px 0; }
+  .jn .jn-strip > div + div { padding-left: 22px; border-left: 1px solid var(--line); }
+  .jn .jn-strip b { display: block; font-family: var(--serif); font-style: italic; font-weight: 500; font-size: clamp(19px, 2vw, 22px); line-height: 1.3; color: var(--ink); margin: 0 0 8px; }
+  .jn .jn-strip b.fig { font-style: normal; font-weight: 400; font-size: clamp(30px, 3.2vw, 38px); line-height: 1.1; }
+  .jn .jn-strip span { display: block; font-size: 15px; line-height: 1.6; color: var(--ink-soft); }
+  .jn .essay-body p.jn-caveat.after-strip { margin-top: 18px; }
+
+  .jn .jn-team strong { white-space: nowrap; font-size: clamp(44px, 4.4vw, 56px); }
+  .jn .jn-team > div { grid-template-columns: auto minmax(0, 1fr); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .js .jn .jn-bars .jn-bar-r { transform: none; transition: none; }
+    .js .jn .jn-bars .v, .js .jn .jn-bars .idx, .js .jn .jn-bars .idx-t { opacity: 1; transition: none; }
+  }
+  @media (max-width: 860px) {
+    .jn .jn-strip { grid-template-columns: 1fr; }
+    .jn .jn-strip > div, .jn .jn-strip > div + div { padding: 18px 0 6px; border-left: 0; }
+    .jn .jn-strip > div + div { border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 560px) {
+    .jn .jn-bars .v { font-size: 64px; }
+    .jn .jn-bars .x { font-size: 22px; }
+    .jn .jn-bars .idx-t { font-size: 21px; }
+  }
+
+  /* Team tiles: figure and icon on one row, description beneath at full width */
+  .jn .jn-team > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "num icon" "txt txt"; gap: 14px 20px; align-items: center; }
+  .jn .jn-team > div > div { display: contents; }
+  .jn .jn-team strong { grid-area: num; margin: 0; }
+  .jn .jn-team span { grid-area: txt; }
+  .jn .jn-team svg { grid-area: icon; width: 64px; }
+  .jn .jn-team > div.alt svg { width: 92px; }
+  @media (max-width: 560px) { .jn .jn-team > div { grid-template-columns: minmax(0, 1fr) auto; gap: 12px 16px; } }
+
+  /* Key points in the original note's sky-blue panel */
+  .jn .jn-takeaways { background: var(--sky); border: 0; margin: 8px 0 0; }
+  .jn .jn-takeaways > div { padding: 26px 26px 28px; }
+  .jn .jn-takeaways > div + div { padding-left: 26px; border-left: 1px solid rgba(23,31,47,.12); }
+  .jn .jn-takeaways span { color: var(--ink); }
+  @media (max-width: 860px) {
+    .jn .jn-takeaways > div, .jn .jn-takeaways > div + div { padding: 20px 22px; border-left: 0; }
+    .jn .jn-takeaways > div + div { border-top: 1px solid rgba(23,31,47,.12); }
+  }
+
+  /* Original-note styles: bulleted process list on a rule, two figure tiles */
+  .jn .jn-list { list-style: none; margin: 8px 0 30px; padding: 0 0 0 26px; border-left: 2px solid var(--ink-soft); }
+  .jn .jn-list li { position: relative; margin: 0 0 18px; font-size: clamp(17px, 1.5vw, 19px); line-height: 1.75; color: var(--ink-soft); }
+  .jn .jn-list li:last-child { margin-bottom: 0; }
+  .jn .jn-list li::before { content: ""; position: absolute; left: -33px; top: .62em; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); }
+  .jn .jn-list b { font-weight: 600; color: var(--ink); }
+  .jn .jn-team > div { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "num icon" "txt txt"; gap: 14px 20px; align-items: center; align-content: start; }
+  /* 1 in 3: the three figures rise in one by one, then the first fills in */
+  .js .jn .jn-team .jn-person { opacity: 0; transform: translateY(10px); transform-box: fill-box; transition: opacity .5s ease, transform .7s cubic-bezier(.2,.7,.2,1), fill .6s ease; }
+  .js .jn .jn-team .jn-person.fill { fill: transparent; }
+  .js .jn .jn-team.in .jn-person { opacity: 1; transform: none; }
+  .js .jn .jn-team.in .jn-person:nth-child(1) { transition-delay: .25s, .25s, 1.25s; fill: var(--ink); }
+  .js .jn .jn-team.in .jn-person:nth-child(2) { transition-delay: .45s; }
+  .js .jn .jn-team.in .jn-person:nth-child(3) { transition-delay: .65s; }
+  @media (prefers-reduced-motion: reduce) {
+    .js .jn .jn-team .jn-person { opacity: 1; transform: none; transition: none; }
+    .js .jn .jn-team .jn-person.fill { fill: var(--ink); }
+  }
+  /* Governance strip: closing line sits at the foot of the first panel */
+  .jn .jn-gov > div:first-child { display: flex; flex-direction: column; }
+  .jn .jn-gov .jn-welcome { margin-top: 0; padding-top: 1.6em; color: var(--ink); font-weight: 500; }
+
+  /* -- Entrance + hover layer -- */
+  .jn .jn-strip b .num, .jn .jn-team strong .num { display: inline; font: inherit; color: inherit; margin: 0; white-space: nowrap; }
+  /* Panels and strips: cells rise in one after another */
+  .js .jn .jn-takeaways > div, .js .jn .jn-strip > div, .js .jn .jn-steps > li {
+    opacity: 0; transform: translateY(14px);
+    transition: opacity .6s ease, transform .8s cubic-bezier(.2,.7,.2,1), border-color .3s ease; }
+  .js .jn .jn-takeaways.in > div, .js .jn .jn-strip.in > div, .js .jn .jn-steps.in > li { opacity: 1; transform: none; }
+  .js .jn .jn-takeaways.in > :nth-child(2), .js .jn .jn-strip.in > :nth-child(2), .js .jn .jn-steps.in > :nth-child(2) { transition-delay: .12s, .12s, 0s; }
+  .js .jn .jn-takeaways.in > :nth-child(3), .js .jn .jn-strip.in > :nth-child(3), .js .jn .jn-steps.in > :nth-child(3) { transition-delay: .24s, .24s, 0s; }
+  .js .jn .jn-takeaways.in > :nth-child(4), .js .jn .jn-strip.in > :nth-child(4), .js .jn .jn-steps.in > :nth-child(4) { transition-delay: .36s, .36s, 0s; }
+  /* Strip top rule draws across */
+  .jn .jn-strip { position: relative; }
+  .js .jn .jn-strip { border-top-color: transparent; }
+  .js .jn .jn-strip::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform 1s cubic-bezier(.65,0,.35,1); }
+  .js .jn .jn-strip.in::before { transform: none; }
+  /* Timeline: each node pops as its step arrives; hovering a step inks its chip */
+  .js .jn .jn-steps > li::before { transform: scale(0); transition: transform .45s cubic-bezier(.3,1.6,.5,1) .2s; }
+  .js .jn .jn-steps.in > li::before { transform: none; }
+  .js .jn .jn-steps.in > li:nth-child(2)::before { transition-delay: .32s; }
+  .js .jn .jn-steps.in > li:nth-child(3)::before { transition-delay: .44s; }
+  .js .jn .jn-steps.in > li:nth-child(4)::before { transition-delay: .56s; }
+  .jn .jn-steps > li .state { transition: background .3s ease, color .3s ease; }
+  .jn .jn-steps > li:hover .state { background: var(--ink); color: #fff; }
+  .jn .jn-steps > li:not(.now):hover { border-left-color: var(--ink); }
+  /* Tesla aside: the rule grows, then the text settles in */
+  .jn .jn-aside { position: relative; }
+  .js .jn .jn-aside { border-left-color: transparent; }
+  .js .jn .jn-aside::before { content: ""; position: absolute; left: -2px; top: 0; bottom: 0; width: 2px; background: var(--terracotta-on-light); transform: scaleY(0); transform-origin: top; transition: transform .9s cubic-bezier(.65,0,.35,1); }
+  .js .jn .jn-aside.in::before { transform: none; }
+  .js .jn .jn-aside > * { opacity: 0; transform: translateX(-8px); transition: opacity .6s ease .35s, transform .8s cubic-bezier(.2,.7,.2,1) .35s; }
+  .js .jn .jn-aside.in > * { opacity: 1; transform: none; }
+  /* Bars: values count up with the bars; hovering one quietens the other */
+  .js .jn .jn-bars .v { transition-delay: .25s; }
+  .js .jn .jn-bars .jn-bar-r { transition: transform 1.1s cubic-bezier(.2,.7,.2,1), opacity .3s ease; }
+  .jn .jn-bars svg.hov .jn-bar-r:not(.hot) { opacity: .35; }
+  /* Team tiles: gentle lift on hover */
+  /* Share price: crosshair read-out follows the pointer */
+  .jn .jn-chart svg { touch-action: pan-y; }
+  .jn .jn-hit { fill: transparent; cursor: crosshair; }
+  .jn .jn-xh { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 3 4; opacity: .55; }
+  .jn .jn-xd { fill: #fff; stroke: var(--ink); stroke-width: 2; }
+  .jn .jn-ro { pointer-events: none; opacity: 0; transition: opacity .18s ease; }
+  .jn svg.ro-on .jn-ro { opacity: 1; }
+  .jn .jn-tip rect { fill: var(--ink); }
+  .jn .jn-tip text { fill: #fff; font-family: var(--sans); font-size: 14px; dominant-baseline: central; text-anchor: start; }
+  .jn .jn-tip text tspan.p { font-weight: 700; }
+  .jn .jn-svg-m .jn-tip text { font-size: 15px; }
+  @media (prefers-reduced-motion: reduce) {
+    .js .jn .jn-takeaways > div, .js .jn .jn-strip > div, .js .jn .jn-steps > li, .js .jn .jn-aside > * { opacity: 1; transform: none; transition: none; }
+    .js .jn .jn-strip::before, .js .jn .jn-aside::before, .js .jn .jn-steps > li::before { transform: none; transition: none; }
+  }
+
+</style>
+
+<style>
+  /* ── Anthropic article: no hero, so the title block opens the page ── */
+  .page-essay-nohero .essay-back-wrap { position: static !important; padding-top: clamp(96px, 12vh, 128px) !important; }
+  .page-essay-nohero .essay-header { box-shadow: none !important; padding-top: clamp(18px, 3vh, 32px) !important; }
+  /* Revenue per $ of compute: grouped bars + line on a right axis */
+  .an .an-chart { background: none; padding: 0; }
+  .an .essay-body p.an-title { font-weight: 600; font-size: 16px; line-height: 1.4; color: var(--ink); margin: 0 0 10px; }
+  .an .essay-body .an-chart p.jn-label { margin-bottom: 10px; }
+  .an .an-legend { list-style: none; margin: 0 0 6px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 13px; color: var(--ink-soft); }
+  .an .an-legend li { display: flex; align-items: center; gap: 8px; margin: 0; }
+  .an .an-legend i { display: inline-block; width: 12px; height: 12px; }
+  .an .an-legend i.rev { background: #3e5a73; }
+  .an .an-legend i.cmp { background: #a8cfe5; }
+  .an .an-legend i.ln { width: 20px; height: 2px; background: var(--terracotta-on-light); position: relative; }
+  .an .an-legend i.ln::after { content: ""; position: absolute; left: 6px; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--terracotta-on-light); }
+  .an .an-svg { display: block; width: 100%; height: auto; max-width: none; overflow: visible; margin: 12px 0 0; touch-action: pan-y; }
+  .an .an-svg-m { display: none; }
+  @media (max-width: 560px) { .an .an-svg-d { display: none; } .an .an-svg-m { display: block; } }
+  .an .an-svg .grid line { stroke: rgba(23,31,47,.12); stroke-width: 1; }
+  .an .an-svg .axis { stroke: var(--ink); stroke-width: 1.25; }
+  .an .an-svg text { font-family: var(--sans); font-size: 15px; fill: var(--ink-mute); }
+  .an .an-svg text.x { fill: var(--ink-soft); }
+  .an .an-bar.rev { fill: #3e5a73; }
+  .an .an-bar.cmp { fill: #a8cfe5; }
+  .an .an-bar { transform-box: fill-box; transform-origin: bottom; transition: opacity .25s ease; }
+  .an .an-line { fill: none; stroke: var(--terracotta-on-light); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+  .an .an-pt circle { fill: var(--terracotta-on-light); stroke: var(--bg); stroke-width: 2.5; }
+  .an .an-pt .an-pl { fill: var(--terracotta-on-light); font-weight: 700; font-size: 15px; }
+  .an .an-svg-m text { font-size: 16px; }
+  .an .an-svg-m .an-pt .an-pl { font-size: 15px; }
+  .an .an-hit { fill: transparent; cursor: default; }
+  .an .an-svg.hov .an-q:not(.on) .an-bar { opacity: .35; }
+  .an .an-tip { pointer-events: none; }
+  .an .an-tip rect { fill: var(--ink); }
+  .an .an-tip text { fill: #fff; font-size: 13px; dominant-baseline: central; }
+  .an .an-tip text .b { font-weight: 700; }
+  .an .essay-body .an-chart p.an-src { margin: 14px 0 0; }
+  /* entrance: bars rise in sequence, the line draws, the ratio labels arrive */
+  .js .an .an-chart .an-bar { transform: scaleY(0); transition: transform .9s cubic-bezier(.2,.7,.2,1), opacity .25s ease; }
+  .js .an .an-chart.in .an-bar { transform: none; }
+  .js .an .an-chart.in .an-q:nth-of-type(2) .an-bar { transition-delay: .08s, 0s; }
+  .js .an .an-chart.in .an-q:nth-of-type(3) .an-bar { transition-delay: .16s, 0s; }
+  .js .an .an-chart.in .an-q:nth-of-type(4) .an-bar { transition-delay: .24s, 0s; }
+  .js .an .an-chart.in .an-q:nth-of-type(5) .an-bar { transition-delay: .32s, 0s; }
+  .js .an .an-chart.in .an-q:nth-of-type(6) .an-bar { transition-delay: .40s, 0s; }
+  .js .an .an-chart .an-line { stroke-dasharray: 900; stroke-dashoffset: 900; }
+  .js .an .an-chart.in .an-line { animation: jn-draw 1.6s cubic-bezier(.45,.05,.25,1) .5s forwards; }
+  .js .an .an-chart .an-pt { opacity: 0; transition: opacity .4s ease; }
+  .js .an .an-chart.in .an-pt { opacity: 1; transition-delay: calc(var(--d) + .5s); }
+  @media (prefers-reduced-motion: reduce) {
+    .js .an .an-chart .an-bar { transform: none; transition: none; }
+    .js .an .an-chart .an-line { stroke-dasharray: none; stroke-dashoffset: 0; animation: none; }
+    .js .an .an-chart .an-pt { opacity: 1; transition: none; }
+  }
+  /* ── Hairline editorial graphics ── */
+  .an .an-portrait { }
+  .an .an-hero { display: block; width: min(560px, 86vw, calc(100vh - 230px)); height: auto; max-width: none; margin: 0 auto; overflow: visible; }
+  .an .an-hero .rings circle { fill: none; stroke: rgba(23,31,47,.10); stroke-width: 1; stroke-dasharray: 2 5; }
+  .an .an-hero .spokes line { stroke: rgba(23,31,47,.08); stroke-width: 1; }
+  .an .an-hero .spiral { fill: none; stroke: var(--ink); stroke-width: 1.15; stroke-linecap: round; }
+  .an .an-hero .nodes circle { fill: var(--ink); opacity: .82; }
+  .an .an-hero .nodes circle.acc { fill: var(--terracotta-on-light); }
+  .js .an .an-hero .nodes circle { opacity: 0; animation: an-pop .6s ease forwards; animation-delay: calc(.3s + var(--i) * 4ms); }
+  .js .an .an-hero .rings, .js .an .an-hero .spokes { opacity: 0; animation: an-fade 1.6s ease 1.2s forwards; }
+  @keyframes an-pop { to { opacity: .82; } }
+  @keyframes an-fade { to { opacity: 1; } }
+
+  .an .essay-body figure.an-traj, .an .essay-body figure.an-talent, .an .essay-body figure.an-cycle, .an .essay-body figure.an-pair { margin: clamp(40px, 6vh, 60px) 0; }
+  .an figure figcaption { font-size: 13px; line-height: 1.6; color: var(--ink-mute); margin-top: 14px; }
+
+  /* revenue, drawn to scale */
+  .an .an-rev { display: grid; grid-template-columns: 1fr 76px 1fr 76px 1fr; align-items: end; border-bottom: 1px solid var(--ink); padding-top: 8px; }
+  .an .an-rb { display: flex; flex-direction: column; align-items: center; }
+  .an .an-rb .v { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 3.4vw, 40px); line-height: 1; color: var(--ink); white-space: nowrap; }
+  .an .an-rb .bar { position: relative; width: min(120px, 70%); height: 250px; }
+  .an .an-rb .bar i { position: absolute; left: 0; right: 0; bottom: 0; height: var(--h); background: #3e5a73; }
+  .an .an-rb .lbl { position: absolute; left: 50%; bottom: calc(var(--h) + 12px); transform: translateX(-50%); text-align: center; white-space: nowrap; }
+  .an .an-rev { padding-top: 76px; }
+  .an .an-rb.last .v { color: var(--terracotta-on-light); }
+  .an .an-rb.last .bar i { background: var(--terracotta-on-light); }
+  .an .an-rb .k { margin-bottom: 6px; }
+  .an .an-traj .k { display: block; font-size: 11px; font-weight: 600; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--accent-deep); }
+  .an .an-traj .k em { font-style: normal; font-weight: 500; letter-spacing: .02em; text-transform: none; color: var(--ink-mute); }
+  .an .an-traj .an-rev + figcaption { margin-top: 12px; }
+  .an .an-rb { padding-bottom: 0; }
+  .an .an-rb .k { margin-top: 0; }
+  .an .an-traj .an-rev { position: relative; }
+  .an .an-traj { --kh: 46px; }
+  .an .an-traj .an-rev { margin-bottom: 0; }
+  .an .an-traj .an-rbk { display: none; }
+  .an .an-step { align-self: end; margin-bottom: 92px; text-align: center; }
+  .an .an-step.s2 { margin-bottom: 196px; }
+  .an .an-step svg { display: block; width: 60px; height: 26px; margin: 0 auto 2px; overflow: visible; }
+  .an .an-step path { fill: none; stroke: var(--ink-mute); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+  .an .an-step b { display: block; font-family: var(--serif); font-weight: 400; font-size: 22px; line-height: 1.1; color: var(--ink); }
+  .an .an-step span { display: block; font-size: 11.5px; line-height: 1.3; color: var(--ink-mute); }
+  .js .an .an-rb .bar i { transform: scaleY(0); transform-origin: bottom; transition: transform 1.1s cubic-bezier(.2,.7,.2,1); }
+  .js .an .an-rb .lbl { opacity: 0; transition: opacity .6s ease .7s; }
+  .js .an .an-traj.in .an-rb .lbl { opacity: 1; }
+  .js .an .an-traj.in .an-rb .bar i { transform: none; }
+  .js .an .an-traj.in .an-rb:nth-child(3) .bar i { transition-delay: .25s; }
+  .js .an .an-traj.in .an-rb:nth-child(5) .bar i { transition-delay: .5s; }
+  .js .an .an-step { opacity: 0; transition: opacity .6s ease; }
+  .js .an .an-traj.in .an-step { opacity: 1; transition-delay: 1s; }
+
+  /* talent */
+  .an .an-talent { display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--ink); padding-top: 22px; }
+  .an .an-talent > div + div { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 24px; }
+  .an .an-ret .an-row { grid-template-columns: 100px 1fr 64px; }
+  .an .essay-body p.an-k { font-size: 11px; font-weight: 600; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--accent-deep); margin: 0 0 18px; line-height: 1.5; }
+  .an .an-row { display: grid; grid-template-columns: 82px 1fr 56px; align-items: center; gap: 12px; margin: 0 0 18px; font-size: 15px; }
+  .an .an-row .n { color: var(--ink); }
+  .an .an-row .v { font-family: var(--serif); font-size: 26px; color: var(--ink); text-align: right; white-space: nowrap; }
+  .an .an-row .trk { position: relative; height: 10px; border-bottom: 1px solid var(--line); }
+  .an .an-row .trk i { position: absolute; left: 0; top: 0; height: 10px; width: var(--w); background: var(--ink); }
+  .an .an-row.alt .trk i { background: #a8cfe5; }
+  .an .an-row.alt .n, .an .an-row.alt .v { color: var(--ink-mute); }
+  .js .an .an-row .trk i { transform: scaleX(0); transform-origin: left; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+  .js .an .an-talent.in .an-row .trk i { transform: none; }
+  .js .an .an-talent.in .an-row.alt .trk i { transition-delay: .15s; }
+
+  .an .an-flowgrid { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0 16px; }
+  .an .an-flowgrid .lab { font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--ink); padding: 22px 0; }
+  .an .an-flowgrid .lab:first-child { border-right: 1px solid var(--ink); padding-right: 16px; }
+  .an .an-flowgrid .lab:last-child { border-left: 1px solid var(--ink); padding-left: 16px; }
+  .an .lanes { display: flex; flex-direction: column; gap: 18px; padding: 0 6px; }
+  .an .lane { position: relative; display: flex; align-items: flex-end; gap: 0; min-height: 36px; }
+  .an .lane .ppl { position: absolute; left: 6%; right: 8%; bottom: 9px; display: flex; justify-content: space-between; }
+  .an .lane.back .ppl { left: auto; right: 8%; justify-content: flex-end; }
+  .an .lane .pp { display: block; width: 18px; height: 25px; }
+  .an .lane.fwd .pp { fill: var(--terracotta-on-light); }
+  .an .lane.back .pp { fill: var(--ink-mute); }
+  .an .lane .ln { flex: 1; height: 8px; display: block; }
+  .an .lane .ln line { stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+  .an .lane.fwd .ln line { stroke: var(--terracotta-on-light); }
+  .an .lane.back .ln line { stroke: var(--ink-mute); stroke-dasharray: 3 4; }
+  .an .lane .hd { width: 10px; height: 12px; flex: none; margin-bottom: -2px; }
+  .an .lane.fwd .hd { margin-left: -9px; } .an .lane.back .hd { margin-right: -9px; position: relative; z-index: 1; }
+  .an small.kick { display: block; font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--accent-deep); line-height: 1.4; margin-bottom: 8px; }
+  .an .lane .hd path { fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .an .lane.fwd .hd path { stroke: var(--terracotta-on-light); }
+  .an .lane.back .hd path { stroke: var(--ink-mute); }
+  .an .lane.back { margin-top: 4px; }
+  .an .essay-body p.an-flowcap { font-size: 14.5px; line-height: 1.55; color: var(--ink-soft); margin: 18px 0 0; }
+  .an .essay-body p.an-flowcap b { font-family: var(--serif); font-weight: 400; font-size: 20px; color: var(--ink); margin-right: 4px; }
+  /* the people walk across their lane on reveal */
+  .js .an .lane.fwd .ppl span { opacity: 0; transform: translateX(-26px); transition: opacity .5s ease, transform .9s cubic-bezier(.2,.7,.2,1); transition-delay: calc(.3s + var(--i) * 90ms); }
+  .js .an .lane.back .ppl span { opacity: 0; transform: translateX(26px); transition: opacity .5s ease, transform .9s cubic-bezier(.2,.7,.2,1); transition-delay: 1.2s; }
+  .js .an .an-talent.in .lane .ppl span { opacity: 1; transform: none; }
+  .js .an .lane .ln { transform: scaleX(0); transition: transform 1s cubic-bezier(.65,0,.35,1) .1s; }
+  .js .an .lane.fwd .ln { transform-origin: left; } .js .an .lane.back .ln { transform-origin: right; }
+  .js .an .an-talent.in .lane .ln { transform: none; }
+
+  /* compounding cycle */
+  .an .an-cycle { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(20px, 4vw, 44px); align-items: center; border-top: 1px solid var(--ink); padding-top: 18px; }
+  .an .an-cyc { display: block; width: 100%; height: auto; max-width: 520px; overflow: visible; }
+  .an .an-cyc .orbit { fill: none; stroke: rgba(23,31,47,.18); stroke-width: 1; }
+  .an .an-cyc .orbit-flow { fill: none; stroke: var(--ink); stroke-width: 1.3; stroke-dasharray: 3 9; }
+  .an .an-cyc .head { fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+  .an .an-cyc .node { fill: var(--bg); stroke: var(--ink); stroke-width: 1.4; }
+  .an .an-cyc .lab { font-family: var(--sans); font-size: 20px; fill: var(--ink-soft); }
+  .an .an-cyc .mid { font-family: var(--serif); font-style: italic; font-size: 46px; fill: var(--ink); }
+  .js .an .an-cyc .orbit-flow { animation: an-flow 6s linear infinite; }
+  @keyframes an-flow { to { stroke-dashoffset: -120; } }
+  .an .an-cyc-stats > div { padding: 16px 0; border-top: 1px solid var(--line); }
+  .an .an-cyc-stats > div:first-child { border-top: 0; padding-top: 0; }
+  .an .an-cyc-stats b, .an .an-pair b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 4.6vw, 54px); line-height: 1.05; color: var(--ink); margin-bottom: 6px; }
+  .an .an-cyc-stats span, .an .an-pair span { display: block; font-size: 14.5px; line-height: 1.55; color: var(--ink-soft); }
+
+  /* enterprise pair */
+  .an .an-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(28px, 4vw, 48px); border-top: 1px solid var(--ink); padding-top: 22px; }
+  .an .an-pair > div + div { border-left: 1px solid var(--line); padding-left: clamp(28px, 4vw, 48px); }
+  .an .an-pair figcaption { grid-column: 1 / -1; }
+
+  /* shared entrance */
+  .js .an .an-cyc-stats > div, .js .an .an-pair > div { opacity: 0; transform: translateY(12px); transition: opacity .6s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+  .js .an .an-cycle.in .an-cyc-stats > div, .js .an .an-pair.in > div { opacity: 1; transform: none; }
+  .js .an .an-cycle.in .an-cyc-stats > div + div, .js .an .an-pair.in > div + div { transition-delay: .15s; }
+
+  @media (max-width: 640px) {
+    .an .an-rev { grid-template-columns: repeat(3, 1fr); padding-top: 64px; }
+    .an .an-step { display: none; }
+    .an .an-rb .bar { height: 190px; width: 64%; }
+    .an .an-rb .v { font-size: 24px; }
+    .an .an-traj .k em { display: block; }
+    .an .an-flowgrid .lab { font-size: 16px; padding: 16px 0; }
+    .an .an-flowgrid { gap: 0 10px; }
+    .an .an-flowgrid .lab:first-child { padding-right: 10px; } .an .an-flowgrid .lab:last-child { padding-left: 10px; }
+    .an .lane .pp { width: 12px; height: 17px; }
+    .an .lane .ppl { left: 2%; right: 10%; }
+    .an .an-talent, .an .an-pair, .an .an-cycle { grid-template-columns: 1fr; }
+    .an .an-talent > div + div, .an .an-pair > div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); margin-top: 22px; padding-top: 22px; }
+    .an .an-cyc { margin: 0 auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .js .an .an-hero .spiral { stroke-dasharray: none; stroke-dashoffset: 0; animation: none; }
+    .js .an .an-hero .nodes circle, .js .an .an-hero .rings { opacity: .82; animation: none; }
+    .js .an .an-cyc .orbit-flow { animation: none; }
+    .js .an .an-row .trk i { transform: none; transition: none; }
+    .js .an .lane .ppl span, .js .an .lane .ln, .js .an .an-rb .bar i, .js .an .an-step, .js .an .an-cyc-stats > div, .js .an .an-pair > div { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+
+
+<main class="essay-page jn an">
+  <article class="essay">
+
+    <nav class="essay-back-wrap">
+      <div class="container essay-container">
+        <a href="insights.html" class="essay-back">&larr; Insights</a>
+      </div>
+    </nav>
+
+    <figure class="essay-portrait">
+      <img src="https://www.zillerfm.com/wp-content/uploads/volatile-water-drops.png" alt="Water droplets in motion" />
+    </figure>
+
+    <header class="essay-header">
+      <div class="container essay-container">
+        <hr class="essay-rule" />
+        <div class="essay-meta">
+          <span>Joseph Ziller</span>
+          <span class="essay-meta-dot">&middot;</span>
+          <time datetime="2025-11-04">November 2025</time>
+          <span class="essay-meta-dot">&middot;</span>
+          <span>3 min read</span>
+        </div>
+        <h1 class="essay-title">Investing Through Volatility</h1>
+        <hr class="essay-rule" />
+      </div>
+    </header>
+
+    <div class="essay-body">
+      <div class="container essay-container">
+
+        <p>Despite a flat benchmark return during November (-0.2%), we saw a sharp rise in volatility and a rotation from Growth (stocks) to Value (stocks). Growth managers underperformed and returns are back to levels seen a few months ago.</p>
+
+        <p>Although periods of volatility are inevitable for concentrated growth investors, they can feel uncomfortable. If we look through the volatility to our underlying process, the quality of our founders, the expanding moats of our businesses and the margin of safety in each position, it is easier to shift focus back to the long-term. Since inception of the Fund in November 2022, this process of aligning with what we view as the strongest founders building the strongest businesses and purchasing them at attractive prices has generated net returns of 30.8% pa.</p>
+
+        <p>At the heart of this process is the quality of our founders and their track record of bouncing back stronger after each period of adversity.</p>
+
+        <p>We are in a unique position to gather data here; the median tenure of a CEO globally is ~4.8 years – they’ve almost run their business through one economic cycle. The median tenure of our founder-CEOs in the Fund is ~19.0 years – the same founder-CEO, running the same business through many economic cycles. The circumstances change but it trends to a ‘rinse and repeat’ of the same exceptional execution our Fund’s founder-CEOs have proven out over the past 10 to 30 years.</p>
+
+        <figure class="tk-ten tk-ten" data-jn-reveal>
+          <p class="an-k">Years running the business, drawn to scale</p>
+            <div class="tk-tr " style="--f:0.2400">
+              <span class="n">Median tenure of a CEO, globally</span>
+              <div class="ln"><i></i><span class="v"><small>Approximately</small>4.8<em> years</em></span></div>
+            </div>
+            <div class="tk-tr hi" style="--f:0.9500">
+              <span class="n">Median tenure of our founder-CEOs in the Fund</span>
+              <div class="ln"><i></i><span class="v"><small>Approximately</small>19.0<em> years</em></span></div>
+            </div>
+            <div class="tk-ruler" aria-hidden="true"><span class="t maj" style="--x:0.000"><b>0</b></span><span class="t" style="--x:0.050"></span><span class="t" style="--x:0.100"></span><span class="t" style="--x:0.150"></span><span class="t" style="--x:0.200"></span><span class="t maj" style="--x:0.250"><b>5</b></span><span class="t" style="--x:0.300"></span><span class="t" style="--x:0.350"></span><span class="t" style="--x:0.400"></span><span class="t" style="--x:0.450"></span><span class="t maj" style="--x:0.500"><b>10</b></span><span class="t" style="--x:0.550"></span><span class="t" style="--x:0.600"></span><span class="t" style="--x:0.650"></span><span class="t" style="--x:0.700"></span><span class="t maj" style="--x:0.750"><b>15</b></span><span class="t" style="--x:0.800"></span><span class="t" style="--x:0.850"></span><span class="t" style="--x:0.900"></span><span class="t" style="--x:0.950"></span><span class="t maj" style="--x:1.000"><b>20</b></span></div>
+          
+        </figure>
+
+        <p>The chart below speaks to this. It is a custom index showing the long-term investment performance of our current Quartile 1 Founders. These are our 80 highest quality founders globally out of a universe of ~800 founder-led stocks. All stocks in our portfolio must be drawn from this Quartile 1 Founders Index. If we zoom out, we see that although each period of adversity felt consequential at the time it ended up becoming more of a speed bump along the way – our founders bounce back again and again and again.</p>
+
+        <figure class="essay-figure tk-fig itv-chart" data-jn-reveal aria-labelledby="itv-c1">
+          <p class="an-title" id="itv-c1">Our Founders – a track record of surviving and thriving through volatility</p>
+          <svg class="tk-ix tk-ix-d" viewBox="0 0 780 360" role="img" aria-label="Ziller Quartile 1 Founder Index in Australian dollars, 1995 to 2025: the line rises over three decades through eleven marked episodes, 1998 Russian Ruble Crisis, LTCM Collapse (17.9%); 2000 Dotcom Bubble Burst (25.7%); 9-11 Terrorist Attack (8.2%); 2003 SARS Outbreak (6.7%); 2008 Global Financial Crisis (30.5%); 2009 H1N1 Swine Flu (7.7%); 2016 Yuan Turmoil (6.8%); 2018 US-China Trade War (16.8%); COVID-19 Pandemic (20.6%); 2022 Bear Market (48.4%); 2025 Trump Tariffs (12.3%)."><line class="axis" x1="14" x2="766" y1="308" y2="308"/><line class="tick maj" x1="14.0" x2="14.0" y1="308" y2="314"/><text class="yr" x="14.0" y="332" text-anchor="middle">1995</text><line class="tick" x1="38.4" x2="38.4" y1="308" y2="312"/><line class="tick" x1="62.7" x2="62.7" y1="308" y2="312"/><line class="tick" x1="87.1" x2="87.1" y1="308" y2="312"/><line class="tick" x1="111.4" x2="111.4" y1="308" y2="312"/><line class="tick maj" x1="135.8" x2="135.8" y1="308" y2="314"/><text class="yr" x="135.8" y="332" text-anchor="middle">2000</text><line class="tick" x1="160.1" x2="160.1" y1="308" y2="312"/><line class="tick" x1="184.5" x2="184.5" y1="308" y2="312"/><line class="tick" x1="208.8" x2="208.8" y1="308" y2="312"/><line class="tick" x1="233.2" x2="233.2" y1="308" y2="312"/><line class="tick maj" x1="257.6" x2="257.6" y1="308" y2="314"/><text class="yr" x="257.6" y="332" text-anchor="middle">2005</text><line class="tick" x1="281.9" x2="281.9" y1="308" y2="312"/><line class="tick" x1="306.3" x2="306.3" y1="308" y2="312"/><line class="tick" x1="330.6" x2="330.6" y1="308" y2="312"/><line class="tick" x1="355.0" x2="355.0" y1="308" y2="312"/><line class="tick maj" x1="379.3" x2="379.3" y1="308" y2="314"/><text class="yr" x="379.3" y="332" text-anchor="middle">2010</text><line class="tick" x1="403.7" x2="403.7" y1="308" y2="312"/><line class="tick" x1="428.1" x2="428.1" y1="308" y2="312"/><line class="tick" x1="452.4" x2="452.4" y1="308" y2="312"/><line class="tick" x1="476.8" x2="476.8" y1="308" y2="312"/><line class="tick maj" x1="501.1" x2="501.1" y1="308" y2="314"/><text class="yr" x="501.1" y="332" text-anchor="middle">2015</text><line class="tick" x1="525.5" x2="525.5" y1="308" y2="312"/><line class="tick" x1="549.8" x2="549.8" y1="308" y2="312"/><line class="tick" x1="574.2" x2="574.2" y1="308" y2="312"/><line class="tick" x1="598.5" x2="598.5" y1="308" y2="312"/><line class="tick maj" x1="622.9" x2="622.9" y1="308" y2="314"/><text class="yr" x="622.9" y="332" text-anchor="middle">2020</text><line class="tick" x1="647.3" x2="647.3" y1="308" y2="312"/><line class="tick" x1="671.6" x2="671.6" y1="308" y2="312"/><line class="tick" x1="696.0" x2="696.0" y1="308" y2="312"/><line class="tick" x1="720.3" x2="720.3" y1="308" y2="312"/><line class="tick maj" x1="744.7" x2="744.7" y1="308" y2="314"/><text class="yr" x="744.7" y="332" text-anchor="middle">2025</text><path class="tk-line" d="M13.4,299.8 L15.7,299.6 L16.9,299.3 L18.0,298.9 L19.2,298.7 L20.3,299.1 L21.5,297.3 L22.6,296.5 L23.8,295.3 L24.9,295.3 L26.1,294.9 L27.3,294.2 L28.4,294.0 L29.6,294.2 L30.7,292.9 L31.9,292.0 L33.0,291.4 L34.2,291.8 L35.3,292.9 L36.5,293.8 L37.6,294.0 L38.8,293.6 L39.9,293.4 L41.1,292.5 L42.2,292.0 L43.4,291.6 L44.5,289.6 L45.7,287.6 L46.8,284.9 L48.0,283.8 L49.2,281.2 L50.3,279.6 L51.5,279.2 L52.6,279.2 L53.8,279.8 L54.9,279.4 L56.1,277.4 L57.2,276.7 L58.4,276.7 L59.5,275.0 L60.7,274.5 L61.8,275.4 L63.0,274.5 L64.1,273.8 L65.3,274.1 L66.4,274.5 L67.6,274.1 L68.7,274.1 L69.9,272.7 L71.0,270.5 L72.2,269.9 L73.4,269.4 L74.5,268.5 L75.7,267.9 L76.8,267.9 L78.0,267.4 L79.1,267.2 L80.3,267.4 L81.4,267.6 L82.6,267.4 L83.7,267.0 L84.9,267.0 L86.0,267.2 L87.2,267.6 L88.3,267.6 L89.5,266.3 L90.6,265.0 L91.8,264.1 L92.9,263.7 L94.1,263.2 L95.3,262.5 L96.4,262.5 L97.6,262.5 L98.7,260.8 L99.9,260.5 L101.0,261.2 L102.2,262.8 L103.3,263.2 L104.5,264.1 L105.6,263.2 L106.8,261.9 L107.9,259.9 L109.1,258.8 L110.2,257.4 L111.4,255.9 L112.5,255.7 L113.7,255.5 L114.8,253.5 L116.0,252.6 L117.1,252.1 L118.3,251.2 L119.5,251.0 L120.6,250.6 L121.8,248.1 L122.9,245.9 L124.1,244.1 L125.2,243.5 L126.4,242.2 L127.5,241.5 L128.7,242.2 L129.8,242.4 L131.0,240.8 L132.1,237.7 L133.3,234.6 L134.4,233.3 L135.6,232.0 L136.7,231.1 L137.9,228.6 L139.0,226.9 L140.2,225.3 L141.4,224.4 L142.5,223.5 L143.7,222.2 L144.8,221.8 L146.0,220.9 L147.1,220.2 L148.3,220.2 L149.4,220.7 L150.6,219.8 L151.7,218.2 L152.9,217.8 L154.0,218.7 L155.2,218.4 L156.3,219.1 L157.5,220.7 L158.6,222.4 L159.8,222.9 L160.9,222.4 L162.1,223.1 L163.2,223.3 L164.4,223.8 L165.6,223.8 L166.7,222.9 L167.9,222.7 L169.0,222.2 L170.2,222.2 L171.3,222.4 L172.5,222.4 L173.6,222.4 L174.8,223.5 L175.9,224.6 L177.1,224.9 L178.2,224.0 L179.4,222.9 L180.5,221.8 L181.7,221.1 L182.8,219.8 L184.0,219.3 L185.1,219.3 L186.3,219.3 L187.4,219.1 L188.6,218.7 L189.8,219.5 L190.9,220.4 L192.1,221.3 L193.2,223.1 L194.4,224.0 L195.5,224.6 L196.7,224.6 L197.8,224.9 L199.0,224.2 L200.1,223.5 L201.3,225.3 L202.4,226.4 L203.6,224.4 L204.7,222.4 L205.9,221.8 L207.0,221.5 L208.2,221.3 L209.3,221.1 L210.5,222.2 L211.7,223.1 L212.8,223.1 L214.0,221.8 L215.1,220.7 L216.3,218.9 L217.4,218.0 L218.6,216.9 L219.7,216.2 L220.9,215.3 L222.0,214.2 L223.2,212.5 L224.3,211.6 L225.5,211.6 L226.6,211.6 L227.8,210.5 L228.9,209.6 L230.1,208.7 L231.2,208.7 L232.4,208.2 L233.5,207.6 L234.7,206.0 L235.9,205.1 L237.0,203.8 L238.2,203.1 L239.3,202.3 L240.5,202.9 L241.6,202.5 L242.8,201.8 L243.9,201.6 L245.1,202.3 L246.2,202.9 L247.4,203.6 L248.5,202.9 L249.7,201.4 L250.8,201.2 L252.0,201.2 L253.1,200.0 L254.3,199.2 L255.4,198.7 L256.6,198.5 L257.8,199.2 L258.9,199.6 L260.1,199.4 L261.2,198.9 L262.4,198.7 L263.5,199.4 L264.7,199.6 L265.8,198.7 L267.0,197.6 L268.1,196.7 L269.3,195.8 L270.4,195.2 L271.6,194.5 L272.7,193.8 L273.9,193.0 L275.0,193.0 L276.2,192.7 L277.3,192.3 L278.5,191.6 L279.6,191.0 L280.8,189.6 L282.0,188.7 L283.1,187.6 L284.3,187.2 L285.4,186.3 L286.6,184.5 L287.7,183.6 L288.9,183.2 L290.0,183.4 L291.2,183.9 L292.3,184.3 L293.5,184.1 L294.6,185.0 L295.8,185.4 L296.9,185.0 L298.1,183.6 L299.2,182.5 L300.4,181.9 L301.5,182.1 L302.7,181.2 L303.9,180.1 L305.0,179.4 L306.2,178.5 L307.3,177.7 L308.5,177.2 L309.6,177.2 L310.8,177.9 L311.9,177.4 L313.1,176.8 L314.2,175.4 L315.4,174.8 L316.5,174.3 L317.7,174.3 L318.8,174.6 L320.0,174.3 L321.1,173.7 L322.3,173.2 L323.4,173.0 L324.6,172.8 L325.7,173.2 L326.9,173.2 L328.1,172.8 L329.2,171.2 L330.4,172.1 L331.5,173.9 L332.7,174.1 L333.8,175.2 L335.0,176.1 L336.1,175.9 L337.3,175.7 L338.4,175.0 L339.6,175.0 L340.7,175.9 L341.9,177.9 L343.0,179.2 L344.2,177.7 L345.3,176.6 L346.5,176.1 L347.6,176.6 L348.8,176.8 L350.0,178.1 L351.1,179.7 L352.3,178.8 L353.4,177.7 L354.6,177.7 L355.7,177.2 L356.9,177.0 L358.0,177.2 L359.2,177.0 L360.3,175.7 L361.5,174.1 L362.6,172.8 L363.8,173.2 L364.9,173.0 L366.1,173.0 L367.2,172.3 L368.4,170.6 L369.5,169.9 L370.7,169.9 L371.8,169.2 L373.0,169.2 L374.2,169.0 L375.3,169.0 L376.5,168.1 L377.6,166.8 L378.8,165.9 L379.9,166.4 L381.1,166.4 L382.2,166.1 L383.4,165.2 L384.5,165.0 L385.7,165.0 L386.8,165.7 L388.0,165.7 L389.1,165.5 L390.3,166.1 L391.4,166.4 L392.6,165.9 L393.7,165.9 L394.9,165.9 L396.1,165.5 L397.2,165.5 L398.4,164.4 L399.5,163.7 L400.7,163.0 L401.8,162.8 L403.0,163.0 L404.1,162.6 L405.3,162.6 L406.4,162.1 L407.6,162.4 L408.7,162.6 L409.9,162.8 L411.0,162.8 L412.2,162.8 L413.3,162.8 L414.5,162.8 L415.6,162.8 L416.8,163.7 L417.9,164.8 L419.1,165.2 L420.3,165.0 L421.4,165.2 L422.6,165.0 L423.7,164.4 L424.9,163.9 L426.0,164.6 L427.2,165.0 L428.3,164.6 L429.5,164.1 L430.6,163.3 L431.8,161.9 L432.9,161.0 L434.1,160.6 L435.2,160.8 L436.4,161.0 L437.5,161.0 L438.7,161.5 L439.8,161.9 L441.0,162.8 L442.2,162.6 L443.3,161.9 L444.5,161.3 L445.6,161.3 L446.8,161.0 L447.9,161.0 L449.1,161.0 L450.2,160.8 L451.4,159.9 L452.5,159.0 L453.7,157.9 L454.8,157.0 L456.0,157.0 L457.1,157.3 L458.3,157.5 L459.4,156.4 L460.6,154.8 L461.7,153.3 L462.9,153.3 L464.0,152.6 L465.2,151.3 L466.4,150.2 L467.5,149.5 L468.7,148.8 L469.8,148.0 L471.0,147.7 L472.1,147.1 L473.3,145.7 L474.4,144.9 L475.6,144.0 L476.7,142.6 L477.9,142.4 L479.0,142.4 L480.2,141.8 L481.3,142.6 L482.5,143.1 L483.6,143.5 L484.8,143.8 L485.9,143.1 L487.1,142.6 L488.2,142.2 L489.4,142.2 L490.6,141.5 L491.7,140.4 L492.9,139.3 L494.0,138.7 L495.2,138.9 L496.3,137.5 L497.5,135.8 L498.6,134.9 L499.8,134.0 L500.9,133.1 L502.1,132.0 L503.2,131.1 L504.4,129.6 L505.5,128.2 L506.7,127.3 L507.8,126.5 L509.0,126.2 L510.1,125.1 L511.3,124.0 L512.5,124.5 L513.6,124.2 L514.8,123.4 L515.9,124.5 L517.1,124.7 L518.2,124.5 L519.4,124.0 L520.5,122.9 L521.7,121.8 L522.8,121.6 L524.0,121.8 L525.1,122.9 L526.3,124.5 L527.4,125.4 L528.6,124.9 L529.7,124.5 L530.9,124.0 L532.0,123.1 L533.2,122.3 L534.3,121.4 L535.5,120.7 L536.7,120.7 L537.8,119.6 L539.0,118.9 L540.1,118.7 L541.3,118.0 L542.4,118.3 L543.6,118.5 L544.7,118.5 L545.9,118.0 L547.0,116.9 L548.2,116.9 L549.3,116.3 L550.5,116.7 L551.6,116.3 L552.8,115.8 L553.9,114.9 L555.1,114.7 L556.2,114.3 L557.4,113.6 L558.6,112.5 L559.7,111.8 L560.9,111.8 L562.0,111.8 L563.2,112.5 L564.3,112.7 L565.5,112.3 L566.6,111.6 L567.8,110.5 L568.9,109.4 L570.1,108.1 L571.2,107.6 L572.4,107.4 L573.5,107.4 L574.7,107.0 L575.8,107.0 L577.0,106.5 L578.1,105.4 L579.3,105.4 L580.4,105.2 L581.6,104.7 L582.8,104.3 L583.9,103.9 L585.1,103.4 L586.2,103.0 L587.4,103.0 L588.5,103.0 L589.7,102.7 L590.8,102.3 L592.0,102.7 L593.1,103.9 L594.3,104.5 L595.4,105.0 L596.6,104.7 L597.7,105.0 L598.9,104.3 L600.0,103.2 L601.2,101.9 L602.3,100.8 L603.5,100.3 L604.7,99.6 L605.8,99.0 L607.0,99.2 L608.1,99.9 L609.3,99.4 L610.4,98.3 L611.6,97.9 L612.7,98.3 L613.9,98.1 L615.0,97.7 L616.2,97.7 L617.3,97.4 L618.5,96.3 L619.6,95.2 L620.8,95.2 L621.9,94.5 L623.1,93.4 L624.2,92.1 L625.4,91.2 L626.5,93.0 L627.7,95.0 L628.9,94.8 L630.0,93.4 L631.2,92.1 L632.3,90.8 L633.5,89.7 L634.6,88.6 L635.8,87.7 L636.9,86.8 L638.1,85.7 L639.2,85.5 L640.4,84.8 L641.5,83.7 L642.7,82.4 L643.8,81.0 L645.0,79.7 L646.1,79.0 L647.3,77.9 L648.4,76.2 L649.6,75.5 L650.8,76.2 L651.9,77.0 L653.1,76.4 L654.2,76.2 L655.4,76.6 L656.5,75.5 L657.7,73.7 L658.8,72.4 L660.0,72.2 L661.1,72.2 L662.3,71.7 L663.4,71.1 L664.6,71.5 L665.7,71.7 L666.9,71.1 L668.0,69.9 L669.2,70.4 L670.3,71.5 L671.5,72.6 L672.6,73.3 L673.8,74.4 L675.0,75.7 L676.1,76.6 L677.3,77.0 L678.4,78.1 L679.6,79.5 L680.7,79.5 L681.9,79.0 L683.0,78.1 L684.2,77.5 L685.3,76.6 L686.5,76.2 L687.6,77.0 L688.8,77.5 L689.9,77.7 L691.1,77.9 L692.2,77.5 L693.4,77.0 L694.5,77.7 L695.7,77.9 L696.9,75.9 L698.0,74.8 L699.2,74.6 L700.3,74.6 L701.5,74.4 L702.6,74.2 L703.8,73.9 L704.9,73.3 L706.1,72.6 L707.2,71.9 L708.4,70.8 L709.5,69.9 L710.7,69.9 L711.8,69.9 L713.0,70.2 L714.1,70.6 L715.3,71.1 L716.4,70.8 L717.6,70.2 L718.7,70.2 L719.9,70.2 L721.1,69.5 L722.2,68.6 L723.4,67.3 L724.5,66.6 L725.7,66.2 L726.8,66.4 L728.0,66.4 L729.1,65.5 L730.3,65.7 L731.4,65.3 L732.6,64.8 L733.7,64.4 L734.9,64.0 L736.0,63.3 L737.2,62.0 L738.3,61.1 L739.5,58.9 L740.6,57.8 L741.8,56.2 L743.0,55.3 L744.1,55.3 L745.3,55.5 L746.4,54.9 L747.6,54.4 L748.7,55.3 L749.9,56.0 L751.0,56.6 L752.2,55.1 L753.3,53.8 L754.5,52.9 L755.6,52.2 L756.8,51.3 L757.9,51.1 L759.1,51.1 L760.2,51.3 L761.4,50.7 L762.5,50.4 L763.7,50.2 L764.8,51.3 L766.0,52.0" pathLength="1000"/><g class="tk-mk" data-i="1" style="--d:0.07s"><line x1="105.0" x2="105.0" y1="260.1" y2="247.6"/><circle class="dot" cx="105.0" cy="264.1" r="3.2"/><circle class="ring" cx="105.0" cy="238.1" r="9.5"/><text x="105.0" y="242.2" text-anchor="middle" style="font-size:11.5px">1</text></g><g class="tk-mk" data-i="2" style="--d:0.14s"><line x1="151.1" x2="151.1" y1="214.9" y2="202.4"/><circle class="dot" cx="151.1" cy="218.9" r="3.2"/><circle class="ring" cx="151.1" cy="192.9" r="9.5"/><text x="151.1" y="197.0" text-anchor="middle" style="font-size:11.5px">2</text></g><g class="tk-mk" data-i="3" style="--d:0.21s"><line x1="177.1" x2="177.1" y1="228.9" y2="241.4"/><circle class="dot" cx="177.1" cy="224.9" r="3.2"/><circle class="ring" cx="177.1" cy="250.9" r="9.5"/><text x="177.1" y="255.0" text-anchor="middle" style="font-size:11.5px">3</text></g><g class="tk-mk" data-i="4" style="--d:0.28s"><line x1="214.5" x2="214.5" y1="217.3" y2="204.8"/><circle class="dot" cx="214.5" cy="221.3" r="3.2"/><circle class="ring" cx="214.5" cy="195.3" r="9.5"/><text x="214.5" y="199.5" text-anchor="middle" style="font-size:11.5px">4</text></g><g class="tk-mk" data-i="5" style="--d:0.35s"><line x1="328.6" x2="328.6" y1="167.9" y2="155.4"/><circle class="dot" cx="328.6" cy="171.9" r="3.2"/><circle class="ring" cx="328.6" cy="145.9" r="9.5"/><text x="328.6" y="150.0" text-anchor="middle" style="font-size:11.5px">5</text></g><g class="tk-mk" data-i="6" style="--d:0.42s"><line x1="354.6" x2="354.6" y1="181.7" y2="194.2"/><circle class="dot" cx="354.6" cy="177.7" r="3.2"/><circle class="ring" cx="354.6" cy="203.7" r="9.5"/><text x="354.6" y="207.8" text-anchor="middle" style="font-size:11.5px">6</text></g><g class="tk-mk" data-i="7" style="--d:0.49s"><line x1="510.1" x2="510.1" y1="121.1" y2="108.6"/><circle class="dot" cx="510.1" cy="125.1" r="3.2"/><circle class="ring" cx="510.1" cy="99.1" r="9.5"/><text x="510.1" y="103.3" text-anchor="middle" style="font-size:11.5px">7</text></g><g class="tk-mk" data-i="8" style="--d:0.56s"><line x1="590.8" x2="590.8" y1="106.3" y2="118.8"/><circle class="dot" cx="590.8" cy="102.3" r="3.2"/><circle class="ring" cx="590.8" cy="128.3" r="9.5"/><text x="590.8" y="132.4" text-anchor="middle" style="font-size:11.5px">8</text></g><g class="tk-mk" data-i="9" style="--d:0.63s"><line x1="625.4" x2="625.4" y1="87.2" y2="74.7"/><circle class="dot" cx="625.4" cy="91.2" r="3.2"/><circle class="ring" cx="625.4" cy="65.2" r="9.5"/><text x="625.4" y="69.4" text-anchor="middle" style="font-size:11.5px">9</text></g><g class="tk-mk" data-i="10" style="--d:0.70s"><line x1="671.5" x2="671.5" y1="76.6" y2="89.1"/><circle class="dot" cx="671.5" cy="72.6" r="3.2"/><circle class="ring" cx="671.5" cy="98.6" r="9.5"/><text x="671.5" y="102.7" text-anchor="middle" style="font-size:11.5px">10</text></g><g class="tk-mk" data-i="11" style="--d:0.77s"><line x1="744.7" x2="744.7" y1="51.8" y2="39.3"/><circle class="dot" cx="744.7" cy="55.8" r="3.2"/><circle class="ring" cx="744.7" cy="29.8" r="9.5"/><text x="744.7" y="33.9" text-anchor="middle" style="font-size:11.5px">11</text></g></svg>
+          <svg class="tk-ix tk-ix-m" viewBox="0 0 400 330" role="img" aria-label="Ziller Quartile 1 Founder Index in Australian dollars, 1995 to 2025: the line rises over three decades through eleven marked episodes, 1998 Russian Ruble Crisis, LTCM Collapse (17.9%); 2000 Dotcom Bubble Burst (25.7%); 9-11 Terrorist Attack (8.2%); 2003 SARS Outbreak (6.7%); 2008 Global Financial Crisis (30.5%); 2009 H1N1 Swine Flu (7.7%); 2016 Yuan Turmoil (6.8%); 2018 US-China Trade War (16.8%); COVID-19 Pandemic (20.6%); 2022 Bear Market (48.4%); 2025 Trump Tariffs (12.3%)."><line class="axis" x1="14" x2="386" y1="278" y2="278"/><line class="tick maj" x1="14.0" x2="14.0" y1="278" y2="284"/><text class="yr" x="14.0" y="303" text-anchor="middle">1995</text><line class="tick" x1="26.0" x2="26.0" y1="278" y2="282"/><line class="tick" x1="38.1" x2="38.1" y1="278" y2="282"/><line class="tick" x1="50.1" x2="50.1" y1="278" y2="282"/><line class="tick" x1="62.2" x2="62.2" y1="278" y2="282"/><line class="tick maj" x1="74.2" x2="74.2" y1="278" y2="284"/><text class="yr" x="74.2" y="303" text-anchor="middle">2000</text><line class="tick" x1="86.3" x2="86.3" y1="278" y2="282"/><line class="tick" x1="98.3" x2="98.3" y1="278" y2="282"/><line class="tick" x1="110.4" x2="110.4" y1="278" y2="282"/><line class="tick" x1="122.4" x2="122.4" y1="278" y2="282"/><line class="tick maj" x1="134.5" x2="134.5" y1="278" y2="284"/><text class="yr" x="134.5" y="303" text-anchor="middle">2005</text><line class="tick" x1="146.5" x2="146.5" y1="278" y2="282"/><line class="tick" x1="158.6" x2="158.6" y1="278" y2="282"/><line class="tick" x1="170.6" x2="170.6" y1="278" y2="282"/><line class="tick" x1="182.7" x2="182.7" y1="278" y2="282"/><line class="tick maj" x1="194.7" x2="194.7" y1="278" y2="284"/><text class="yr" x="194.7" y="303" text-anchor="middle">2010</text><line class="tick" x1="206.8" x2="206.8" y1="278" y2="282"/><line class="tick" x1="218.8" x2="218.8" y1="278" y2="282"/><line class="tick" x1="230.9" x2="230.9" y1="278" y2="282"/><line class="tick" x1="242.9" x2="242.9" y1="278" y2="282"/><line class="tick maj" x1="255.0" x2="255.0" y1="278" y2="284"/><text class="yr" x="255.0" y="303" text-anchor="middle">2015</text><line class="tick" x1="267.0" x2="267.0" y1="278" y2="282"/><line class="tick" x1="279.1" x2="279.1" y1="278" y2="282"/><line class="tick" x1="291.1" x2="291.1" y1="278" y2="282"/><line class="tick" x1="303.2" x2="303.2" y1="278" y2="282"/><line class="tick maj" x1="315.2" x2="315.2" y1="278" y2="284"/><text class="yr" x="315.2" y="303" text-anchor="middle">2020</text><line class="tick" x1="327.3" x2="327.3" y1="278" y2="282"/><line class="tick" x1="339.3" x2="339.3" y1="278" y2="282"/><line class="tick" x1="351.4" x2="351.4" y1="278" y2="282"/><line class="tick" x1="363.4" x2="363.4" y1="278" y2="282"/><line class="tick maj" x1="375.5" x2="375.5" y1="278" y2="284"/><text class="yr" x="375.5" y="303" text-anchor="middle">2025</text><path class="tk-line" d="M13.7,269.8 L14.9,269.6 L15.4,269.4 L16.0,269.0 L16.6,268.8 L17.1,269.2 L17.7,267.7 L18.3,266.9 L18.8,265.9 L19.4,265.9 L20.0,265.5 L20.6,264.9 L21.1,264.7 L21.7,264.9 L22.3,263.8 L22.8,263.0 L23.4,262.4 L24.0,262.8 L24.5,263.8 L25.1,264.5 L25.7,264.7 L26.3,264.3 L26.8,264.1 L27.4,263.4 L28.0,263.0 L28.5,262.6 L29.1,260.8 L29.7,259.1 L30.2,256.7 L30.8,255.8 L31.4,253.4 L32.0,252.1 L32.5,251.7 L33.1,251.7 L33.7,252.3 L34.2,251.9 L34.8,250.1 L35.4,249.5 L35.9,249.5 L36.5,248.0 L37.1,247.6 L37.7,248.4 L38.2,247.6 L38.8,247.0 L39.4,247.2 L39.9,247.6 L40.5,247.2 L41.1,247.2 L41.7,246.0 L42.2,244.1 L42.8,243.5 L43.4,243.1 L43.9,242.3 L44.5,241.7 L45.1,241.7 L45.6,241.3 L46.2,241.1 L46.8,241.3 L47.4,241.5 L47.9,241.3 L48.5,240.9 L49.1,240.9 L49.6,241.1 L50.2,241.5 L50.8,241.5 L51.3,240.4 L51.9,239.2 L52.5,238.4 L53.1,238.0 L53.6,237.6 L54.2,237.0 L54.8,237.0 L55.3,237.0 L55.9,235.5 L56.5,235.3 L57.0,235.9 L57.6,237.2 L58.2,237.6 L58.8,238.4 L59.3,237.6 L59.9,236.5 L60.5,234.7 L61.0,233.7 L61.6,232.6 L62.2,231.2 L62.7,231.0 L63.3,230.8 L63.9,229.0 L64.5,228.3 L65.0,227.9 L65.6,227.1 L66.2,226.9 L66.7,226.5 L67.3,224.4 L67.9,222.4 L68.4,220.9 L69.0,220.3 L69.6,219.1 L70.2,218.5 L70.7,219.1 L71.3,219.3 L71.9,217.9 L72.4,215.2 L73.0,212.5 L73.6,211.3 L74.1,210.1 L74.7,209.3 L75.3,207.2 L75.9,205.6 L76.4,204.3 L77.0,203.5 L77.6,202.7 L78.1,201.5 L78.7,201.2 L79.3,200.4 L79.8,199.8 L80.4,199.8 L81.0,200.2 L81.6,199.4 L82.1,198.0 L82.7,197.6 L83.3,198.4 L83.8,198.2 L84.4,198.8 L85.0,200.2 L85.5,201.7 L86.1,202.1 L86.7,201.7 L87.3,202.3 L87.8,202.5 L88.4,202.9 L89.0,202.9 L89.5,202.1 L90.1,201.9 L90.7,201.5 L91.3,201.5 L91.8,201.7 L92.4,201.7 L93.0,201.7 L93.5,202.7 L94.1,203.7 L94.7,203.9 L95.2,203.1 L95.8,202.1 L96.4,201.2 L97.0,200.6 L97.5,199.4 L98.1,199.0 L98.7,199.0 L99.2,199.0 L99.8,198.8 L100.4,198.4 L100.9,199.2 L101.5,200.0 L102.1,200.8 L102.7,202.3 L103.2,203.1 L103.8,203.7 L104.4,203.7 L104.9,203.9 L105.5,203.3 L106.1,202.7 L106.6,204.3 L107.2,205.2 L107.8,203.5 L108.4,201.7 L108.9,201.2 L109.5,201.0 L110.1,200.8 L110.6,200.6 L111.2,201.5 L111.8,202.3 L112.3,202.3 L112.9,201.2 L113.5,200.2 L114.1,198.6 L114.6,197.8 L115.2,196.9 L115.8,196.3 L116.3,195.5 L116.9,194.5 L117.5,193.0 L118.0,192.2 L118.6,192.2 L119.2,192.2 L119.8,191.2 L120.3,190.4 L120.9,189.6 L121.5,189.6 L122.0,189.3 L122.6,188.7 L123.2,187.3 L123.7,186.5 L124.3,185.4 L124.9,184.8 L125.5,184.0 L126.0,184.6 L126.6,184.2 L127.2,183.6 L127.7,183.4 L128.3,184.0 L128.9,184.6 L129.4,185.2 L130.0,184.6 L130.6,183.2 L131.2,183.0 L131.7,183.0 L132.3,182.0 L132.9,181.3 L133.4,180.9 L134.0,180.7 L134.6,181.3 L135.1,181.6 L135.7,181.5 L136.3,181.1 L136.9,180.9 L137.4,181.5 L138.0,181.6 L138.6,180.9 L139.1,179.9 L139.7,179.1 L140.3,178.3 L140.9,177.7 L141.4,177.2 L142.0,176.6 L142.6,175.8 L143.1,175.8 L143.7,175.6 L144.3,175.2 L144.8,174.6 L145.4,174.0 L146.0,172.9 L146.6,172.1 L147.1,171.1 L147.7,170.7 L148.3,169.9 L148.8,168.4 L149.4,167.6 L150.0,167.2 L150.5,167.4 L151.1,167.8 L151.7,168.2 L152.3,168.0 L152.8,168.8 L153.4,169.2 L154.0,168.8 L154.5,167.6 L155.1,166.6 L155.7,166.0 L156.2,166.2 L156.8,165.5 L157.4,164.5 L158.0,163.9 L158.5,163.1 L159.1,162.3 L159.7,162.0 L160.2,162.0 L160.8,162.5 L161.4,162.1 L161.9,161.6 L162.5,160.4 L163.1,159.8 L163.7,159.4 L164.2,159.4 L164.8,159.6 L165.4,159.4 L165.9,158.8 L166.5,158.4 L167.1,158.2 L167.6,158.0 L168.2,158.4 L168.8,158.4 L169.4,158.0 L169.9,156.7 L170.5,157.5 L171.1,159.0 L171.6,159.2 L172.2,160.2 L172.8,161.0 L173.3,160.8 L173.9,160.6 L174.5,160.0 L175.1,160.0 L175.6,160.8 L176.2,162.5 L176.8,163.7 L177.3,162.3 L177.9,161.4 L178.5,161.0 L179.0,161.4 L179.6,161.6 L180.2,162.7 L180.8,164.1 L181.3,163.3 L181.9,162.3 L182.5,162.3 L183.0,162.0 L183.6,161.8 L184.2,162.0 L184.7,161.8 L185.3,160.6 L185.9,159.2 L186.5,158.0 L187.0,158.4 L187.6,158.2 L188.2,158.2 L188.7,157.7 L189.3,156.1 L189.9,155.5 L190.5,155.5 L191.0,154.9 L191.6,154.9 L192.2,154.7 L192.7,154.7 L193.3,154.0 L193.9,152.8 L194.4,152.0 L195.0,152.4 L195.6,152.4 L196.2,152.2 L196.7,151.4 L197.3,151.2 L197.9,151.2 L198.4,151.8 L199.0,151.8 L199.6,151.6 L200.1,152.2 L200.7,152.4 L201.3,152.0 L201.9,152.0 L202.4,152.0 L203.0,151.6 L203.6,151.6 L204.1,150.6 L204.7,150.1 L205.3,149.5 L205.8,149.3 L206.4,149.5 L207.0,149.1 L207.6,149.1 L208.1,148.7 L208.7,148.9 L209.3,149.1 L209.8,149.3 L210.4,149.3 L211.0,149.3 L211.5,149.3 L212.1,149.3 L212.7,149.3 L213.3,150.1 L213.8,151.0 L214.4,151.4 L215.0,151.2 L215.5,151.4 L216.1,151.2 L216.7,150.6 L217.2,150.2 L217.8,150.8 L218.4,151.2 L219.0,150.8 L219.5,150.4 L220.1,149.7 L220.7,148.5 L221.2,147.7 L221.8,147.3 L222.4,147.5 L222.9,147.7 L223.5,147.7 L224.1,148.1 L224.7,148.5 L225.2,149.3 L225.8,149.1 L226.4,148.5 L226.9,147.9 L227.5,147.9 L228.1,147.7 L228.6,147.7 L229.2,147.7 L229.8,147.5 L230.4,146.7 L230.9,146.0 L231.5,145.0 L232.1,144.2 L232.6,144.2 L233.2,144.4 L233.8,144.6 L234.3,143.6 L234.9,142.3 L235.5,140.9 L236.1,140.9 L236.6,140.3 L237.2,139.1 L237.8,138.2 L238.3,137.6 L238.9,137.0 L239.5,136.2 L240.1,136.0 L240.6,135.4 L241.2,134.3 L241.8,133.5 L242.3,132.7 L242.9,131.5 L243.5,131.3 L244.0,131.3 L244.6,130.7 L245.2,131.5 L245.8,131.9 L246.3,132.3 L246.9,132.5 L247.5,131.9 L248.0,131.5 L248.6,131.1 L249.2,131.1 L249.7,130.5 L250.3,129.6 L250.9,128.6 L251.5,128.0 L252.0,128.2 L252.6,127.0 L253.2,125.5 L253.7,124.7 L254.3,123.9 L254.9,123.1 L255.4,122.2 L256.0,121.4 L256.6,120.0 L257.2,118.8 L257.7,118.1 L258.3,117.3 L258.9,117.1 L259.4,116.1 L260.0,115.1 L260.6,115.5 L261.1,115.3 L261.7,114.6 L262.3,115.5 L262.9,115.7 L263.4,115.5 L264.0,115.1 L264.6,114.2 L265.1,113.2 L265.7,113.0 L266.3,113.2 L266.8,114.2 L267.4,115.5 L268.0,116.3 L268.6,115.9 L269.1,115.5 L269.7,115.1 L270.3,114.4 L270.8,113.6 L271.4,112.8 L272.0,112.2 L272.5,112.2 L273.1,111.2 L273.7,110.7 L274.3,110.5 L274.8,109.9 L275.4,110.1 L276.0,110.3 L276.5,110.3 L277.1,109.9 L277.7,108.9 L278.2,108.9 L278.8,108.3 L279.4,108.7 L280.0,108.3 L280.5,107.9 L281.1,107.1 L281.7,107.0 L282.2,106.6 L282.8,106.0 L283.4,105.0 L283.9,104.4 L284.5,104.4 L285.1,104.4 L285.7,105.0 L286.2,105.2 L286.8,104.8 L287.4,104.2 L287.9,103.2 L288.5,102.3 L289.1,101.1 L289.7,100.7 L290.2,100.5 L290.8,100.5 L291.4,100.1 L291.9,100.1 L292.5,99.7 L293.1,98.8 L293.6,98.8 L294.2,98.6 L294.8,98.2 L295.4,97.8 L295.9,97.4 L296.5,97.0 L297.1,96.6 L297.6,96.6 L298.2,96.6 L298.8,96.4 L299.3,96.0 L299.9,96.4 L300.5,97.4 L301.1,98.0 L301.6,98.4 L302.2,98.2 L302.8,98.4 L303.3,97.8 L303.9,96.8 L304.5,95.6 L305.0,94.7 L305.6,94.3 L306.2,93.7 L306.8,93.1 L307.3,93.3 L307.9,93.9 L308.5,93.5 L309.0,92.5 L309.6,92.1 L310.2,92.5 L310.7,92.3 L311.3,91.9 L311.9,91.9 L312.5,91.7 L313.0,90.8 L313.6,89.8 L314.2,89.8 L314.7,89.2 L315.3,88.2 L315.9,87.1 L316.4,86.3 L317.0,87.8 L317.6,89.6 L318.2,89.4 L318.7,88.2 L319.3,87.1 L319.9,85.9 L320.4,84.9 L321.0,83.9 L321.6,83.2 L322.1,82.4 L322.7,81.4 L323.3,81.2 L323.9,80.6 L324.4,79.6 L325.0,78.5 L325.6,77.3 L326.1,76.1 L326.7,75.5 L327.3,74.6 L327.8,73.0 L328.4,72.4 L329.0,73.0 L329.6,73.8 L330.1,73.2 L330.7,73.0 L331.3,73.4 L331.8,72.4 L332.4,70.9 L333.0,69.7 L333.5,69.5 L334.1,69.5 L334.7,69.1 L335.3,68.5 L335.8,68.9 L336.4,69.1 L337.0,68.5 L337.5,67.6 L338.1,67.9 L338.7,68.9 L339.3,69.9 L339.8,70.5 L340.4,71.5 L341.0,72.6 L341.5,73.4 L342.1,73.8 L342.7,74.8 L343.2,75.9 L343.8,75.9 L344.4,75.5 L345.0,74.8 L345.5,74.2 L346.1,73.4 L346.7,73.0 L347.2,73.8 L347.8,74.2 L348.4,74.4 L348.9,74.6 L349.5,74.2 L350.1,73.8 L350.7,74.4 L351.2,74.6 L351.8,72.8 L352.4,71.8 L352.9,71.6 L353.5,71.6 L354.1,71.5 L354.6,71.3 L355.2,71.1 L355.8,70.5 L356.4,69.9 L356.9,69.3 L357.5,68.3 L358.1,67.6 L358.6,67.6 L359.2,67.6 L359.8,67.7 L360.3,68.1 L360.9,68.5 L361.5,68.3 L362.1,67.7 L362.6,67.7 L363.2,67.7 L363.8,67.2 L364.3,66.4 L364.9,65.2 L365.5,64.6 L366.0,64.2 L366.6,64.4 L367.2,64.4 L367.8,63.7 L368.3,63.8 L368.9,63.5 L369.5,63.1 L370.0,62.7 L370.6,62.3 L371.2,61.7 L371.7,60.5 L372.3,59.8 L372.9,57.8 L373.5,56.8 L374.0,55.5 L374.6,54.7 L375.2,54.7 L375.7,54.9 L376.3,54.3 L376.9,53.9 L377.4,54.7 L378.0,55.3 L378.6,55.9 L379.2,54.5 L379.7,53.3 L380.3,52.5 L380.9,52.0 L381.4,51.2 L382.0,51.0 L382.6,51.0 L383.1,51.2 L383.7,50.6 L384.3,50.4 L384.9,50.2 L385.4,51.2 L386.0,51.8" pathLength="1000"/><g class="tk-mk" data-i="1" style="--d:0.07s"><line x1="59.0" x2="59.0" y1="234.4" y2="219.9"/><circle class="dot" cx="59.0" cy="238.4" r="3.2"/><circle class="ring" cx="59.0" cy="208.4" r="11.5"/><text x="59.0" y="213.3" text-anchor="middle" style="font-size:13.5px">1</text></g><g class="tk-mk" data-i="2" style="--d:0.14s"><line x1="81.8" x2="81.8" y1="194.6" y2="180.1"/><circle class="dot" cx="81.8" cy="198.6" r="3.2"/><circle class="ring" cx="81.8" cy="168.6" r="11.5"/><text x="81.8" y="173.5" text-anchor="middle" style="font-size:13.5px">2</text></g><g class="tk-mk" data-i="3" style="--d:0.21s"><line x1="94.7" x2="94.7" y1="207.9" y2="222.4"/><circle class="dot" cx="94.7" cy="203.9" r="3.2"/><circle class="ring" cx="94.7" cy="233.9" r="11.5"/><text x="94.7" y="238.7" text-anchor="middle" style="font-size:13.5px">3</text></g><g class="tk-mk" data-i="4" style="--d:0.28s"><line x1="113.2" x2="113.2" y1="196.8" y2="182.3"/><circle class="dot" cx="113.2" cy="200.8" r="3.2"/><circle class="ring" cx="113.2" cy="170.8" r="11.5"/><text x="113.2" y="175.6" text-anchor="middle" style="font-size:13.5px">4</text></g><g class="tk-mk" data-i="5" style="--d:0.35s"><line x1="169.6" x2="169.6" y1="153.3" y2="138.8"/><circle class="dot" cx="169.6" cy="157.3" r="3.2"/><circle class="ring" cx="169.6" cy="127.3" r="11.5"/><text x="169.6" y="132.1" text-anchor="middle" style="font-size:13.5px">5</text></g><g class="tk-mk" data-i="6" style="--d:0.42s"><line x1="182.5" x2="182.5" y1="166.3" y2="180.8"/><circle class="dot" cx="182.5" cy="162.3" r="3.2"/><circle class="ring" cx="182.5" cy="192.3" r="11.5"/><text x="182.5" y="197.2" text-anchor="middle" style="font-size:13.5px">6</text></g><g class="tk-mk" data-i="7" style="--d:0.49s"><line x1="259.4" x2="259.4" y1="112.1" y2="97.6"/><circle class="dot" cx="259.4" cy="116.1" r="3.2"/><circle class="ring" cx="259.4" cy="86.1" r="11.5"/><text x="259.4" y="91.0" text-anchor="middle" style="font-size:13.5px">7</text></g><g class="tk-mk" data-i="8" style="--d:0.56s"><line x1="299.3" x2="299.3" y1="100.0" y2="114.5"/><circle class="dot" cx="299.3" cy="96.0" r="3.2"/><circle class="ring" cx="299.3" cy="126.0" r="11.5"/><text x="299.3" y="130.9" text-anchor="middle" style="font-size:13.5px">8</text></g><g class="tk-mk" data-i="9" style="--d:0.63s"><line x1="316.4" x2="316.4" y1="82.3" y2="67.8"/><circle class="dot" cx="316.4" cy="86.3" r="3.2"/><circle class="ring" cx="316.4" cy="56.3" r="11.5"/><text x="316.4" y="61.1" text-anchor="middle" style="font-size:13.5px">9</text></g><g class="tk-mk" data-i="10" style="--d:0.70s"><line x1="339.3" x2="339.3" y1="73.9" y2="88.4"/><circle class="dot" cx="339.3" cy="69.9" r="3.2"/><circle class="ring" cx="339.3" cy="99.9" r="11.5"/><text x="339.3" y="104.8" text-anchor="middle" style="font-size:13.5px">10</text></g><g class="tk-mk" data-i="11" style="--d:0.77s"><line x1="375.5" x2="375.5" y1="51.1" y2="36.6"/><circle class="dot" cx="375.5" cy="55.1" r="3.2"/><circle class="ring" cx="375.5" cy="25.1" r="11.5"/><text x="375.5" y="29.9" text-anchor="middle" style="font-size:13.5px">11</text></g></svg>
+          <p class="an-k itv-kk">Q1 Universe decline in each episode, drawn to scale</p>
+          <ol class="itv-key"><li data-i="1" style="--w:35.80%;--d:0.07s"><span class="no">1</span><span class="nm">1998 Russian Ruble Crisis, LTCM Collapse</span><b class="v">&minus;17.9%</b><span class="trk"><i></i></span></li><li data-i="2" style="--w:51.40%;--d:0.14s"><span class="no">2</span><span class="nm">2000 Dotcom Bubble Burst</span><b class="v">&minus;25.7%</b><span class="trk"><i></i></span></li><li data-i="3" style="--w:16.40%;--d:0.21s"><span class="no">3</span><span class="nm">9-11 Terrorist Attack</span><b class="v">&minus;8.2%</b><span class="trk"><i></i></span></li><li data-i="4" style="--w:13.40%;--d:0.28s"><span class="no">4</span><span class="nm">2003 SARS Outbreak</span><b class="v">&minus;6.7%</b><span class="trk"><i></i></span></li><li data-i="5" style="--w:61.00%;--d:0.35s"><span class="no">5</span><span class="nm">2008 Global Financial Crisis</span><b class="v">&minus;30.5%</b><span class="trk"><i></i></span></li><li data-i="6" style="--w:15.40%;--d:0.42s"><span class="no">6</span><span class="nm">2009 H1N1 Swine Flu</span><b class="v">&minus;7.7%</b><span class="trk"><i></i></span></li><li data-i="7" style="--w:13.60%;--d:0.49s"><span class="no">7</span><span class="nm">2016 Yuan Turmoil</span><b class="v">&minus;6.8%</b><span class="trk"><i></i></span></li><li data-i="8" style="--w:33.60%;--d:0.56s"><span class="no">8</span><span class="nm">2018 US-China Trade War</span><b class="v">&minus;16.8%</b><span class="trk"><i></i></span></li><li data-i="9" style="--w:41.20%;--d:0.63s"><span class="no">9</span><span class="nm">COVID-19 Pandemic</span><b class="v">&minus;20.6%</b><span class="trk"><i></i></span></li><li data-i="10" style="--w:96.80%;--d:0.70s"><span class="no">10</span><span class="nm">2022 Bear Market</span><b class="v">&minus;48.4%</b><span class="trk"><i></i></span></li><li data-i="11" style="--w:24.60%;--d:0.77s"><span class="no">11</span><span class="nm">2025 Trump Tariffs</span><b class="v">&minus;12.3%</b><span class="trk"><i></i></span></li></ol>
+          <figcaption>Source: Ziller Quartile 1 Founder Index (AUD), weekly prices from LSEG</figcaption>
+        </figure>
+
+        <p>With this in mind, volatility can become an asset or opportunity. During late 2022, we saw the largest market dislocation for growth stocks of the past decade, Nvidia and Palantir were down ~66% and ~82%, respectively. Since then, less than three years later, they are up ~16x and ~25x, respectively. Having the confidence to lean into opportunities volatility presents can offer compelling returns over a relatively short period. Our work on our founders and the businesses they are building allows us to be ready for these opportunities.</p>
+
+        <figure class="itv-fr panel panel-sand" data-jn-reveal aria-label="In late 2022 Nvidia fell about 66% and Palantir about 82%; less than three years later they were up about 16 times and 25 times.">
+          <div class="fr-h"><span></span><p class="an-k">Late 2022</p><p class="an-k">Since then, less than three years later</p></div>
+          <div class="fr-r">
+            <span class="nm">Nvidia</span>
+            <div class="fall" style="--k:0.34"><b><small class="kick">Down approximately</small>66%</b><div class="trk"><i></i></div></div>
+            <div class="rise"><b><small class="kick">Up approximately</small>16&times;</b><div class="sq"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i></div></div>
+          </div>
+          <div class="fr-r">
+            <span class="nm">Palantir</span>
+            <div class="fall" style="--k:0.18"><b><small class="kick">Down approximately</small>82%</b><div class="trk"><i></i></div></div>
+            <div class="rise"><b><small class="kick">Up approximately</small>25&times;</b><div class="sq"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i><i style="--i:22"></i><i style="--i:23"></i><i style="--i:24"></i></div></div>
+          </div>
+          <figcaption>The fall is drawn as the share of value lost, with what remained filled in; the rise is drawn in multiples, one square per 1&times;.</figcaption>
+        </figure>
+
+        <p>Since the beginning of November our TRR, the Total Rate of Return we estimate for the portfolio over the next 5 years, has increased by 3.2% pa and is &gt;20% pa¹, we have also leaned into a few portfolio holdings where valuations have presented compelling opportunities. Of course, we may see further volatility over the short and medium term, but we are optimistic about the setup the current dislocation has presented for portfolio returns over the next 5 years.</p>
+
+        <p class="tk-note">¹Not a guarantee or promise of future returns.</p>
+
+        <p class="essay-disclaimer">Please note that these are the views of the writer and not necessarily the views of Ziller. This article does not take into account your investment objectives, particular needs, or financial situation.</p>
+
+      </div>
+    </div>
+
+    <footer class="essay-foot">
+      <div class="container essay-container">
+        <div class="essay-author">
+          <span class="essay-author-label">Written by</span>
+          <span class="essay-author-name">Joseph Ziller</span>
+        </div>
+        <div class="essay-nav">
+          <a href="insights.html" class="btn btn-outline">&larr; Back to Insights</a>
+        </div>
+      </div>
+    </footer>
+
+  </article>
+</main>
+<script>
+  (function () {
+    /* Graphics reveal once their top is ~40% up the screen (where the reader is
+       looking), not at the bottom edge. Static, final-state without JS. */
+    var els = [].slice.call(document.querySelectorAll('[data-jn-reveal]'));
+    var check = function () {
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      els = els.filter(function (e) {
+        if (e.getBoundingClientRect().top < vh * (parseFloat(e.getAttribute('data-jn-at')) || 0.6)) { e.classList.add('in'); return false; }
+        return true;
+      });
+      if (!els.length) { window.removeEventListener('scroll', check); window.removeEventListener('resize', check); }
+    };
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    window.addEventListener('load', check);
+    check();
+  })();
+</script>
+<script>
+  (function () {
+    /* Hover a marker or a key row: pick out that episode, quieten the rest. Hover only. */
+    var fig = document.querySelector('.itv-chart');
+    if (!fig) return;
+    var items = [].slice.call(fig.querySelectorAll('.tk-mk, .itv-key li'));
+    var show = function (i) { fig.classList.add('hov'); items.forEach(function (e) { e.classList.toggle('on', e.getAttribute('data-i') === i); }); };
+    var hide = function () { fig.classList.remove('hov'); items.forEach(function (e) { e.classList.remove('on'); }); };
+    items.forEach(function (e) {
+      e.addEventListener('pointerenter', function (ev) { if (ev.pointerType === 'mouse') show(e.getAttribute('data-i')); });
+      e.addEventListener('pointerleave', hide);
+    });
+  })();
+</script>
+<footer class="site-footer">
+    <div class="container footer-top">
+      <svg class="footer-logo" viewBox="87.48 0 841.89 320.31" aria-label="Ziller Funds Management">
+        <g fill="currentColor">
+          <path d="M181.2,167.42s-6.98,19.22-33.67,19.22h-31.37L192.63,48.94h-99.64l4.45,21.04h1.86s6.98-19.22,33.67-19.22h27.37l-76.47,137.7h103.64l-4.45-21.04h-1.86Z"/>
+          <path d="M258.2,50.76v-1.82h-53.83v1.82h9.29c2.69,0,4.87,2.18,4.87,4.87v126.14c0,2.69-2.18,4.87-4.87,4.87h-9.29v1.82h53.83v-1.82h-9.04c-2.69,0-4.87-2.18-4.87-4.87V55.63c0-2.69,2.18-4.87,4.87-4.87h9.04Z"/>
+          <path d="M271.85,186.64v1.82h109.26l-4.45-21.04h-1.86s-6.98,19.22-33.67,19.22h-26.36V55.63c0-2.69,2.18-4.87,4.87-4.87h9.12v-1.82h-57.26v1.82h9.81c2.69,0,4.87,2.18,4.87,4.87v126.14c0,2.69-2.18,4.87-4.87,4.87h-9.47Z"/>
+          <path d="M392.43,186.64v1.82h109.26l-4.45-21.04h-1.86s-6.98,19.22-33.67,19.22h-26.36V55.63c0-2.69,2.18-4.87,4.87-4.87h9.12v-1.82h-57.26v1.82h9.81c2.69,0,4.87,2.18,4.87,4.87v126.14c0,2.69-2.18,4.87-4.87,4.87h-9.47Z"/>
+          <path d="M620.91,167.42h-1.86s-6.98,19.22-33.67,19.22h-29.81v-73.85h3.28c26.68,0,33.67,19.22,33.67,19.22h1.86l4.45-21.04h-43.26v-60.21h26.37c26.68,0,33.67,19.22,33.67,19.22h1.86l4.45-21.04h-109.26v1.82h9.45c2.69,0,4.87,2.18,4.87,4.87v126.14c0,2.69-2.18,4.87-4.87,4.87h-9.45v1.82h112.7l-4.45-21.04Z"/>
+          <path d="M704.07,122.4h3.44c9.86,0,40.96-6.71,40.96-36.73s-31.1-36.73-40.96-36.73h-69.29v1.82h9.46c2.69,0,4.87,2.18,4.87,4.87v126.14c0,2.69-2.18,4.87-4.87,4.87h-9.46v1.82h57.26v-1.82h-9.46c-2.69,0-4.87-2.18-4.87-4.87v-59.37h15.26c3.72,0,5.81,4.66,5.81,4.66l17.59,61.4h38.22c-5.35-13.01-53.96-66.06-53.96-66.06ZM681.15,120.57V50.76h26.36c7.46,0,14.15,13.02,14.15,34.91s-10.13,34.91-17.59,34.91h-22.92Z"/>
+        </g>
+        <g fill="currentColor">
+          <path d="M87.48,270.97v-23.05h21.27v3.12h-17.65v6.94h16.17v3.09h-16.17v9.9h-3.62Z"/>
+          <path d="M138.98,271.38c-2.77,0-5.05-.42-6.84-1.28-1.79-.85-3.12-2.07-4.01-3.67s-1.32-3.48-1.32-5.65v-12.85h3.66v12.81c0,2.44.73,4.31,2.2,5.6,1.46,1.3,3.57,1.95,6.32,1.95s4.83-.65,6.31-1.95c1.48-1.3,2.21-3.16,2.21-5.6v-12.81h3.66v12.85c0,2.17-.44,4.05-1.33,5.65s-2.22,2.82-4.01,3.67c-1.79.85-4.07,1.28-6.84,1.28Z"/>
+          <path d="M171.52,270.97v-23.05h3.52l14.46,14.66c.25.22.54.52.87.89.34.37.68.73,1.02,1.09s.64.68.89.97h.27c-.02-.42-.04-.96-.05-1.59-.01-.64-.02-1.2-.02-1.69v-14.32h3.52v23.05h-3.35l-14.53-14.79c-.52-.51-1.05-1.07-1.59-1.66-.55-.59-.98-1.07-1.29-1.43h-.24c0,.38,0,.92.02,1.63s.02,1.41.02,2.13v14.12h-3.52Z"/>
+          <path d="M216.67,270.97v-23.05h11.74c2.8,0,5.19.44,7.18,1.32,1.99.88,3.52,2.18,4.6,3.88,1.07,1.7,1.61,3.81,1.61,6.34s-.54,4.61-1.61,6.32c-1.07,1.71-2.61,3-4.6,3.87-1.99.87-4.38,1.31-7.18,1.31h-11.74ZM220.3,267.89h7.99c1.39,0,2.67-.16,3.84-.47,1.17-.31,2.21-.79,3.1-1.44.89-.65,1.59-1.48,2.08-2.5.49-1.02.74-2.23.74-3.64v-.77c0-1.39-.25-2.59-.74-3.61-.49-1.02-1.19-1.86-2.08-2.52-.89-.66-1.93-1.14-3.1-1.44-1.17-.3-2.45-.45-3.84-.45h-7.99v16.84Z"/>
+          <path d="M272.3,271.38c-1.63,0-3.19-.1-4.66-.3-1.47-.2-2.78-.55-3.93-1.06-1.14-.5-2.03-1.22-2.68-2.16-.65-.94-.97-2.15-.97-3.62,0-.11,0-.21.02-.3,0-.09.01-.16.01-.2h3.66c-.02.11-.04.24-.05.39-.01.15-.02.32-.02.52,0,.8.34,1.49,1.02,2.05.68.56,1.67.97,2.95,1.24s2.81.4,4.58.4c.8,0,1.6-.04,2.38-.12.78-.08,1.52-.2,2.21-.37.69-.17,1.31-.39,1.85-.67s.96-.62,1.26-1.02c.3-.4.45-.87.45-1.41,0-.76-.28-1.37-.82-1.83-.55-.46-1.29-.83-2.21-1.11s-1.98-.52-3.15-.7c-1.17-.19-2.38-.38-3.61-.57-1.23-.19-2.43-.44-3.59-.74-1.16-.3-2.21-.69-3.15-1.17-.94-.48-1.68-1.1-2.23-1.86-.55-.76-.82-1.72-.82-2.89,0-.92.22-1.76.67-2.53.45-.77,1.14-1.44,2.06-2.01s2.11-1.01,3.55-1.32c1.44-.31,3.17-.47,5.18-.47s3.79.18,5.18.54c1.4.36,2.52.83,3.36,1.43.84.59,1.45,1.27,1.83,2.03.38.76.57,1.53.57,2.32v.64h-3.59v-.6c0-.6-.28-1.15-.84-1.63s-1.36-.88-2.41-1.19c-1.05-.31-2.31-.47-3.79-.47-1.81,0-3.3.13-4.48.39-1.17.26-2.06.62-2.65,1.09s-.89,1.03-.89,1.68.27,1.18.82,1.59c.55.41,1.29.74,2.23.99.94.25,1.99.47,3.15.65,1.16.19,2.36.39,3.59.59s2.43.45,3.61.74c1.17.29,2.22.69,3.15,1.19.93.5,1.67,1.14,2.21,1.91s.82,1.73.82,2.87c0,1.74-.5,3.14-1.49,4.19-.99,1.05-2.39,1.8-4.17,2.25-1.79.45-3.85.67-6.17.67Z"/>
+          <path d="M327.92,270.97v-23.05h5.54l6.98,14.43c.16.34.35.77.59,1.31s.48,1.1.72,1.68c.24.58.46,1.11.64,1.58h.23c.18-.42.38-.91.6-1.44.22-.54.46-1.08.71-1.63.24-.55.46-1.02.64-1.43l6.98-14.49h5.47v23.05h-3.66v-14.83c0-.4,0-.86.02-1.38,0-.51.02-1.03.03-1.54,0-.51.01-.96.01-1.34h-.23c-.13.31-.29.68-.47,1.11-.18.42-.36.85-.54,1.29-.18.44-.36.82-.54,1.16l-7.45,15.53h-3.59l-7.48-15.53c-.2-.42-.4-.86-.59-1.31-.19-.45-.36-.87-.52-1.26-.16-.39-.29-.72-.4-.99h-.27c.02.36.04.78.05,1.27.01.49.02,1,.02,1.53v16.29h-3.49Z"/>
+          <path d="M375.05,270.97l11.71-23.05h4.23l11.74,23.05h-4.03l-2.75-5.43h-14.36l-2.75,5.43h-3.79ZM383.07,262.52h11.37l-3.39-6.81c-.13-.27-.3-.62-.5-1.06-.2-.44-.41-.89-.62-1.38s-.42-.92-.6-1.31c-.19-.39-.33-.67-.42-.82h-.27c-.22.47-.48,1.01-.75,1.61-.28.6-.54,1.17-.79,1.71-.25.54-.45.95-.61,1.24l-3.42,6.81Z"/>
+          <path d="M420.81,270.97v-23.05h3.52l14.46,14.66c.25.22.54.52.87.89.33.37.68.73,1.02,1.09s.64.68.89.97h.27c-.02-.42-.04-.96-.05-1.59,0-.64-.02-1.2-.02-1.69v-14.32h3.52v23.05h-3.35l-14.53-14.79c-.52-.51-1.04-1.07-1.59-1.66-.55-.59-.98-1.07-1.29-1.43h-.24c0,.38,0,.92.02,1.63.01.7.02,1.41.02,2.13v14.12h-3.52Z"/>
+          <path d="M463.38,270.97l11.71-23.05h4.23l11.74,23.05h-4.03l-2.75-5.43h-14.36l-2.75,5.43h-3.79ZM471.4,262.52h11.37l-3.39-6.81c-.13-.27-.3-.62-.5-1.06-.2-.44-.41-.89-.62-1.38s-.42-.92-.6-1.31c-.19-.39-.33-.67-.42-.82h-.27c-.22.47-.48,1.01-.75,1.61-.28.6-.54,1.17-.79,1.71-.25.54-.45.95-.61,1.24l-3.42,6.81Z"/>
+          <path d="M520.71,271.38c-4.65,0-8.13-.98-10.45-2.95-2.31-1.97-3.47-4.95-3.47-8.96,0-2.62.58-4.81,1.74-6.58,1.16-1.77,2.85-3.1,5.05-4.01s4.82-1.36,7.87-1.36c2.06,0,3.91.17,5.57.5s3.07.85,4.25,1.54c1.17.69,2.07,1.57,2.68,2.62s.92,2.3.92,3.76h-3.56c0-1.07-.27-1.96-.81-2.65-.53-.69-1.26-1.24-2.18-1.63-.92-.39-1.96-.66-3.12-.81-1.16-.14-2.37-.22-3.62-.22-1.52,0-2.95.15-4.28.44s-2.5.77-3.52,1.44c-1.02.67-1.82,1.54-2.4,2.62-.58,1.07-.87,2.37-.87,3.89v.81c0,2.03.44,3.67,1.33,4.91.88,1.24,2.09,2.14,3.64,2.7,1.55.56,3.34.84,5.4.84,2.55,0,4.58-.26,6.11-.77,1.52-.51,2.62-1.25,3.3-2.21.68-.96,1.02-2.07,1.02-3.32v-.47h-10.37v-2.95h13.96v12.41h-2.45l-.43-3.39c-.81.92-1.8,1.66-2.99,2.21-1.19.56-2.49.96-3.91,1.21-1.42.25-2.89.37-4.41.37Z"/>
+          <path d="M555.27,270.97v-23.05h22.68v3.12h-19.06v6.61h17.14v3.09h-17.14v7.15h19.32v3.09h-22.95Z"/>
+          <path d="M597.84,270.97v-23.05h5.53l6.98,14.43c.16.34.35.77.59,1.31.23.54.47,1.1.72,1.68.25.58.46,1.11.64,1.58h.23c.18-.42.38-.91.61-1.44.22-.54.46-1.08.7-1.63s.46-1.02.64-1.43l6.98-14.49h5.47v23.05h-3.65v-14.83c0-.4,0-.86.01-1.38.01-.51.02-1.03.03-1.54.01-.51.02-.96.02-1.34h-.23c-.13.31-.29.68-.47,1.11-.18.42-.36.85-.53,1.29-.18.44-.36.82-.54,1.16l-7.45,15.53h-3.59l-7.48-15.53c-.2-.42-.4-.86-.59-1.31-.19-.45-.36-.87-.52-1.26-.16-.39-.29-.72-.4-.99h-.27c.02.36.04.78.05,1.27,0,.49.02,1,.02,1.53v16.29h-3.49Z"/>
+          <path d="M647.56,270.97v-23.05h22.68v3.12h-19.06v6.61h17.14v3.09h-17.14v7.15h19.32v3.09h-22.95Z"/>
+          <path d="M690.13,270.97v-23.05h3.52l14.46,14.66c.25.22.54.52.87.89.34.37.68.73,1.02,1.09s.64.68.89.97h.27c-.02-.42-.04-.96-.05-1.59-.01-.64-.02-1.2-.02-1.69v-14.32h3.52v23.05h-3.35l-14.53-14.79c-.52-.51-1.05-1.07-1.59-1.66-.55-.59-.98-1.07-1.29-1.43h-.23c0,.38,0,.92.02,1.63,0,.7.02,1.41.02,2.13v14.12h-3.52Z"/>
+          <path d="M743,270.97v-19.83h-10.4v-3.22h24.49v3.22h-10.43v19.83h-3.66Z"/>
+        </g>
+      </svg>
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <p>Founder-led global equities.<br/>Sydney, Australia.</p>
+        </div>
+        <div class="footer-links">
+          <div>
+            <h4>Fund</h4>
+            <a href="fund.html">Information</a>
+            <a href="approach.html">Approach</a>
+            <a href="invest.html">Invest</a>
+          </div>
+          <div>
+            <h4>Firm</h4>
+            <a href="team.html">Team</a>
+            <a href="insights.html">Insights</a>
+            <a href="contact.html">Contact</a>
+          </div>
+          <div>
+            <h4>Legal</h4>
+            <a href="https://www.zillerfm.com/wp-content/uploads/Privacy-Statement-Ziller-Funds-Management.pdf" target="_blank" rel="noopener">Privacy</a>
+            <a href="disclaimer.html">Disclaimer</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span id="year"></span> Ziller Funds Management Pty Ltd (ABN 88 688 720 578), Corporate Authorised Representative (CAR 1317129) of Perennial Value Management Limited (ABN 22 090 879 904, AFSL 247293).</p>
+        <p><a href="mailto:invest@zillerfm.com">invest@zillerfm.com</a></p>
+      </div>
+  </footer>
+<script>
+  (function () {
+    var y = document.getElementById('year'); if (y) y.textContent = new Date().getFullYear();
+    var t = document.querySelector('.menu-toggle');
+    if (!t) return;
+    t.addEventListener('click', function () {
+      var open = t.getAttribute('aria-expanded') === 'true';
+      t.setAttribute('aria-expanded', String(!open));
+      document.body.classList.toggle('nav-open', !open);
+    });
+    document.querySelectorAll('.primary-nav a').forEach(function (a) {
+      a.addEventListener('click', function () { document.body.classList.remove('nav-open'); t.setAttribute('aria-expanded', 'false'); });
+    });
+  })();
+</script>
+</body>
+</html>

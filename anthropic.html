@@ -1,0 +1,937 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Anthropic &mdash; Ziller Funds Management</title>
+  <meta name="description" content="Anthropic has attracted and retained some of frontier AI’s scarcest researchers, and Claude now amplifies their productivity. Why we think that matters for the business and its economics." />
+  <link rel="icon" type="image/svg+xml" href="assets/ziller-mark.svg">
+  <link rel="preload" as="font" type="font/ttf" href="assets/fonts/riccione-extralight.ttf" crossorigin>
+  <link rel="preload" as="font" type="font/ttf" href="assets/fonts/riccione-extralight-italic.ttf" crossorigin>
+  <link rel="preload" as="font" type="font/ttf" href="assets/fonts/manrope-variable.ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css" />
+  <script>document.documentElement.classList.add('js');</script>
+<style>
+  /* blue / ivory panels (sparing) */
+  .an figure.panel { padding: clamp(22px, 3.4vw, 44px) clamp(20px, 3.4vw, 44px) !important; border-top: 0 !important; }
+  .an figure.panel-sky { background: #a8cfe5; --bg: #a8cfe5; --line: rgba(23,31,47,.16); }
+  .an figure.panel-sand { background: #ece7de; --bg: #ece7de; --line: rgba(23,31,47,.14); }
+  .an figure.panel-sky figcaption, .an figure.panel-sky .an-k, .an .essay-body figure.panel-sky p.an-k { color: var(--ink-soft); }
+  @media (max-width: 560px) { .an figure.panel { padding: 20px 18px !important; } }
+</style>
+</head>
+<body class="page-anthropic page-essay">
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <a class="topbar-link" href="https://www.linkedin.com/company/ziller-funds-management/" target="_blank" rel="noopener" aria-label="Ziller Funds Management on LinkedIn"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56z"/></svg></a>
+      <a class="topbar-link" href="https://portal.automic.com.au/investor/home" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5 19.4c1.3-3 4-4.6 7-4.6s5.7 1.6 7 4.6"/></svg>Investor Portal</a>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Ziller Funds Management">
+        <svg class="brand-logo" viewBox="0 0 841.89 320.31" aria-hidden="true">
+          <g fill="currentColor">
+            <path d="M181.2,167.42s-6.98,19.22-33.67,19.22h-31.37L192.63,48.94h-99.64l4.45,21.04h1.86s6.98-19.22,33.67-19.22h27.37l-76.47,137.7h103.64l-4.45-21.04h-1.86Z"/>
+            <path d="M258.2,50.76v-1.82h-53.83v1.82h9.29c2.69,0,4.87,2.18,4.87,4.87v126.14c0,2.69-2.18,4.87-4.87,4.87h-9.29v1.82h53.83v-1.82h-9.04c-2.69,0-4.87-2.18-4.87-4.87V55.63c0-2.69,2.18-4.87,4.87-4.87h9.04Z"/>
+            <path d="M271.85,186.64v1.82h109.26l-4.45-21.04h-1.86s-6.98,19.22-33.67,19.22h-26.36V55.63c0-2.69,2.18-4.87,4.87-4.87h9.12v-1.82h-57.26v1.82h9.81c2.69,0,4.87,2.18,4.87,4.87v126.14c0,2.69-2.18,4.87-4.87,4.87h-9.47Z"/>
+            <path d="M392.43,186.64v1.82h109.26l-4.45-21.04h-1.86s-6.98,19.22-33.67,19.22h-26.36V55.63c0-2.69,2.18-4.87,4.87-4.87h9.12v-1.82h-57.26v1.82h9.81c2.69,0,4.87,2.18,4.87,4.87v126.14c0,2.69-2.18,4.87-4.87,4.87h-9.47Z"/>
+            <path d="M620.91,167.42h-1.86s-6.98,19.22-33.67,19.22h-29.81v-73.85h3.28c26.68,0,33.67,19.22,33.67,19.22h1.86l4.45-21.04h-43.26v-60.21h26.37c26.68,0,33.67,19.22,33.67,19.22h1.86l4.45-21.04h-109.26v1.82h9.45c2.69,0,4.87,2.18,4.87,4.87v126.14c0,2.69-2.18,4.87-4.87,4.87h-9.45v1.82h112.7l-4.45-21.04Z"/>
+            <path d="M704.07,122.4h3.44c9.86,0,40.96-6.71,40.96-36.73s-31.1-36.73-40.96-36.73h-69.29v1.82h9.46c2.69,0,4.87,2.18,4.87,4.87v126.14c0,2.69-2.18,4.87-4.87,4.87h-9.46v1.82h57.26v-1.82h-9.46c-2.69,0-4.87-2.18-4.87-4.87v-59.37h15.26c3.72,0,5.81,4.66,5.81,4.66l17.59,61.4h38.22c-5.35-13.01-53.96-66.06-53.96-66.06ZM681.15,120.57V50.76h26.36c7.46,0,14.15,13.02,14.15,34.91s-10.13,34.91-17.59,34.91h-22.92Z"/>
+          </g>
+          <g fill="currentColor">
+            <path d="M87.48,270.97v-23.05h21.27v3.12h-17.65v6.94h16.17v3.09h-16.17v9.9h-3.62Z"/>
+            <path d="M138.98,271.38c-2.77,0-5.05-.42-6.84-1.28-1.79-.85-3.12-2.07-4.01-3.67s-1.32-3.48-1.32-5.65v-12.85h3.66v12.81c0,2.44.73,4.31,2.2,5.6,1.46,1.3,3.57,1.95,6.32,1.95s4.83-.65,6.31-1.95c1.48-1.3,2.21-3.16,2.21-5.6v-12.81h3.66v12.85c0,2.17-.44,4.05-1.33,5.65s-2.22,2.82-4.01,3.67c-1.79.85-4.07,1.28-6.84,1.28Z"/>
+            <path d="M171.52,270.97v-23.05h3.52l14.46,14.66c.25.22.54.52.87.89.34.37.68.73,1.02,1.09s.64.68.89.97h.27c-.02-.42-.04-.96-.05-1.59-.01-.64-.02-1.2-.02-1.69v-14.32h3.52v23.05h-3.35l-14.53-14.79c-.52-.51-1.05-1.07-1.59-1.66-.55-.59-.98-1.07-1.29-1.43h-.24c0,.38,0,.92.02,1.63s.02,1.41.02,2.13v14.12h-3.52Z"/>
+            <path d="M216.67,270.97v-23.05h11.74c2.8,0,5.19.44,7.18,1.32,1.99.88,3.52,2.18,4.6,3.88,1.07,1.7,1.61,3.81,1.61,6.34s-.54,4.61-1.61,6.32c-1.07,1.71-2.61,3-4.6,3.87-1.99.87-4.38,1.31-7.18,1.31h-11.74ZM220.3,267.89h7.99c1.39,0,2.67-.16,3.84-.47,1.17-.31,2.21-.79,3.1-1.44.89-.65,1.59-1.48,2.08-2.5.49-1.02.74-2.23.74-3.64v-.77c0-1.39-.25-2.59-.74-3.61-.49-1.02-1.19-1.86-2.08-2.52-.89-.66-1.93-1.14-3.1-1.44-1.17-.3-2.45-.45-3.84-.45h-7.99v16.84Z"/>
+            <path d="M272.3,271.38c-1.63,0-3.19-.1-4.66-.3-1.47-.2-2.78-.55-3.93-1.06-1.14-.5-2.03-1.22-2.68-2.16-.65-.94-.97-2.15-.97-3.62,0-.11,0-.21.02-.3,0-.09.01-.16.01-.2h3.66c-.02.11-.04.24-.05.39-.01.15-.02.32-.02.52,0,.8.34,1.49,1.02,2.05.68.56,1.67.97,2.95,1.24s2.81.4,4.58.4c.8,0,1.6-.04,2.38-.12.78-.08,1.52-.2,2.21-.37.69-.17,1.31-.39,1.85-.67s.96-.62,1.26-1.02c.3-.4.45-.87.45-1.41,0-.76-.28-1.37-.82-1.83-.55-.46-1.29-.83-2.21-1.11s-1.98-.52-3.15-.7c-1.17-.19-2.38-.38-3.61-.57-1.23-.19-2.43-.44-3.59-.74-1.16-.3-2.21-.69-3.15-1.17-.94-.48-1.68-1.1-2.23-1.86-.55-.76-.82-1.72-.82-2.89,0-.92.22-1.76.67-2.53.45-.77,1.14-1.44,2.06-2.01s2.11-1.01,3.55-1.32c1.44-.31,3.17-.47,5.18-.47s3.79.18,5.18.54c1.4.36,2.52.83,3.36,1.43.84.59,1.45,1.27,1.83,2.03.38.76.57,1.53.57,2.32v.64h-3.59v-.6c0-.6-.28-1.15-.84-1.63s-1.36-.88-2.41-1.19c-1.05-.31-2.31-.47-3.79-.47-1.81,0-3.3.13-4.48.39-1.17.26-2.06.62-2.65,1.09s-.89,1.03-.89,1.68.27,1.18.82,1.59c.55.41,1.29.74,2.23.99.94.25,1.99.47,3.15.65,1.16.19,2.36.39,3.59.59s2.43.45,3.61.74c1.17.29,2.22.69,3.15,1.19.93.5,1.67,1.14,2.21,1.91s.82,1.73.82,2.87c0,1.74-.5,3.14-1.49,4.19-.99,1.05-2.39,1.8-4.17,2.25-1.79.45-3.85.67-6.17.67Z"/>
+            <path d="M327.92,270.97v-23.05h5.54l6.98,14.43c.16.34.35.77.59,1.31s.48,1.1.72,1.68c.24.58.46,1.11.64,1.58h.23c.18-.42.38-.91.6-1.44.22-.54.46-1.08.71-1.63.24-.55.46-1.02.64-1.43l6.98-14.49h5.47v23.05h-3.66v-14.83c0-.4,0-.86.02-1.38,0-.51.02-1.03.03-1.54,0-.51.01-.96.01-1.34h-.23c-.13.31-.29.68-.47,1.11-.18.42-.36.85-.54,1.29-.18.44-.36.82-.54,1.16l-7.45,15.53h-3.59l-7.48-15.53c-.2-.42-.4-.86-.59-1.31-.19-.45-.36-.87-.52-1.26-.16-.39-.29-.72-.4-.99h-.27c.02.36.04.78.05,1.27.01.49.02,1,.02,1.53v16.29h-3.49Z"/>
+            <path d="M375.05,270.97l11.71-23.05h4.23l11.74,23.05h-4.03l-2.75-5.43h-14.36l-2.75,5.43h-3.79ZM383.07,262.52h11.37l-3.39-6.81c-.13-.27-.3-.62-.5-1.06-.2-.44-.41-.89-.62-1.38s-.42-.92-.6-1.31c-.19-.39-.33-.67-.42-.82h-.27c-.22.47-.48,1.01-.75,1.61-.28.6-.54,1.17-.79,1.71-.25.54-.45.95-.61,1.24l-3.42,6.81Z"/>
+            <path d="M420.81,270.97v-23.05h3.52l14.46,14.66c.25.22.54.52.87.89.33.37.68.73,1.02,1.09s.64.68.89.97h.27c-.02-.42-.04-.96-.05-1.59,0-.64-.02-1.2-.02-1.69v-14.32h3.52v23.05h-3.35l-14.53-14.79c-.52-.51-1.04-1.07-1.59-1.66-.55-.59-.98-1.07-1.29-1.43h-.24c0,.38,0,.92.02,1.63.01.7.02,1.41.02,2.13v14.12h-3.52Z"/>
+            <path d="M463.38,270.97l11.71-23.05h4.23l11.74,23.05h-4.03l-2.75-5.43h-14.36l-2.75,5.43h-3.79ZM471.4,262.52h11.37l-3.39-6.81c-.13-.27-.3-.62-.5-1.06-.2-.44-.41-.89-.62-1.38s-.42-.92-.6-1.31c-.19-.39-.33-.67-.42-.82h-.27c-.22.47-.48,1.01-.75,1.61-.28.6-.54,1.17-.79,1.71-.25.54-.45.95-.61,1.24l-3.42,6.81Z"/>
+            <path d="M520.71,271.38c-4.65,0-8.13-.98-10.45-2.95-2.31-1.97-3.47-4.95-3.47-8.96,0-2.62.58-4.81,1.74-6.58,1.16-1.77,2.85-3.1,5.05-4.01s4.82-1.36,7.87-1.36c2.06,0,3.91.17,5.57.5s3.07.85,4.25,1.54c1.17.69,2.07,1.57,2.68,2.62s.92,2.3.92,3.76h-3.56c0-1.07-.27-1.96-.81-2.65-.53-.69-1.26-1.24-2.18-1.63-.92-.39-1.96-.66-3.12-.81-1.16-.14-2.37-.22-3.62-.22-1.52,0-2.95.15-4.28.44s-2.5.77-3.52,1.44c-1.02.67-1.82,1.54-2.4,2.62-.58,1.07-.87,2.37-.87,3.89v.81c0,2.03.44,3.67,1.33,4.91.88,1.24,2.09,2.14,3.64,2.7,1.55.56,3.34.84,5.4.84,2.55,0,4.58-.26,6.11-.77,1.52-.51,2.62-1.25,3.3-2.21.68-.96,1.02-2.07,1.02-3.32v-.47h-10.37v-2.95h13.96v12.41h-2.45l-.43-3.39c-.81.92-1.8,1.66-2.99,2.21-1.19.56-2.49.96-3.91,1.21-1.42.25-2.89.37-4.41.37Z"/>
+            <path d="M555.27,270.97v-23.05h22.68v3.12h-19.06v6.61h17.14v3.09h-17.14v7.15h19.32v3.09h-22.95Z"/>
+            <path d="M597.84,270.97v-23.05h5.53l6.98,14.43c.16.34.35.77.59,1.31.23.54.47,1.1.72,1.68.25.58.46,1.11.64,1.58h.23c.18-.42.38-.91.61-1.44.22-.54.46-1.08.7-1.63s.46-1.02.64-1.43l6.98-14.49h5.47v23.05h-3.65v-14.83c0-.4,0-.86.01-1.38.01-.51.02-1.03.03-1.54.01-.51.02-.96.02-1.34h-.23c-.13.31-.29.68-.47,1.11-.18.42-.36.85-.53,1.29-.18.44-.36.82-.54,1.16l-7.45,15.53h-3.59l-7.48-15.53c-.2-.42-.4-.86-.59-1.31-.19-.45-.36-.87-.52-1.26-.16-.39-.29-.72-.4-.99h-.27c.02.36.04.78.05,1.27,0,.49.02,1,.02,1.53v16.29h-3.49Z"/>
+            <path d="M647.56,270.97v-23.05h22.68v3.12h-19.06v6.61h17.14v3.09h-17.14v7.15h19.32v3.09h-22.95Z"/>
+            <path d="M690.13,270.97v-23.05h3.52l14.46,14.66c.25.22.54.52.87.89.34.37.68.73,1.02,1.09s.64.68.89.97h.27c-.02-.42-.04-.96-.05-1.59-.01-.64-.02-1.2-.02-1.69v-14.32h3.52v23.05h-3.35l-14.53-14.79c-.52-.51-1.05-1.07-1.59-1.66-.55-.59-.98-1.07-1.29-1.43h-.23c0,.38,0,.92.02,1.63,0,.7.02,1.41.02,2.13v14.12h-3.52Z"/>
+            <path d="M743,270.97v-19.83h-10.4v-3.22h24.49v3.22h-10.43v19.83h-3.66Z"/>
+          </g>
+        </svg>
+      </a>
+      <nav class="primary-nav" aria-label="Primary">
+        <a href="fund.html">Fund</a>
+        <a href="approach.html">Approach</a>
+        <a href="team.html">Team</a>
+        <a href="insights.html">Insights</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="header-cta">
+        <a href="invest.html" class="btn btn-outline">Invest Now</a>
+      </div>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <!-- Auto-hiding menu bar: slides away on a deliberate downward scroll,
+         returns on the first upward nudge, and never hides near the top of the
+         page or while the mobile menu (which hangs off the header) is open.
+         Inline INSIDE the header on every page ON PURPOSE: build-theme.ps1
+         cuts WP's header.php from index.html at the first closing header tag
+         (so do NOT write that tag literally in this comment — the build found
+         it in an earlier wording of this very sentence and cut the file short,
+         mid-comment), and the sub-page templates are self-contained with their
+         own header markup — so each page's copy is its only copy, statically
+         and on WordPress. -->
+    <script>
+    (function () {
+      var header = document.querySelector(".site-header");
+      if (!header) return;
+      var lastY = window.pageYOffset || 0;
+      var acc = 0; // signed scroll accumulator; resets when direction flips
+      window.addEventListener("scroll", function () {
+        var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var d = y - lastY;
+        lastY = y;
+        if (document.body.classList.contains("nav-open")) {
+          header.classList.remove("nav-hidden"); acc = 0; return;
+        }
+        if (y <= 90) { header.classList.remove("nav-hidden"); acc = 0; return; }
+        if (d > 0) {        // downward: hide only after ~140px of intent
+          acc = Math.max(0, acc) + d;
+          if (acc > 140) header.classList.add("nav-hidden");
+        } else if (d < 0) { // upward: any real nudge brings it back
+          acc = Math.min(0, acc) + d;
+          if (acc < -8) header.classList.remove("nav-hidden");
+        }
+      }, { passive: true });
+    })();
+    </script>
+  </header>
+
+  
+<style>
+  /* ─── Standalone article: Anthropic, where talent compounds (Nov 2026) ───
+     Built on the house essay template (.essay-*: 820px column, italic serif
+     title and section heads, 17-19px body), with its own charts layered in.
+     Self-contained: page-/single-post-anthropic.php on WP.
+     Figure styles are scoped under .jn so nothing leaks into the rest of the site. */
+  .jn { --jn-panel: #ece7de; --jn-panel-2: #f3efe8; --jn-navy: #3e5a73; }
+  .jn sup { font-size: .6em; line-height: 0; margin-left: .1em; font-weight: 500; }
+  .jn sup a { color: var(--accent-deep); text-decoration: none; }
+  .jn sup a:hover { color: var(--terracotta-on-light); }
+  .jn .essay-body p strong { color: var(--ink); font-weight: 600; }
+  .jn .essay-body h3 { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: clamp(19px, 2vw, 22px); line-height: 1.3; letter-spacing: normal; margin: 0 0 10px; color: var(--ink); }
+  .jn .essay-body p.jn-lede { font-size: clamp(19px, 1.8vw, 22px); line-height: 1.7; color: var(--ink); }
+  .jn .essay-body p.jn-label { font-size: 11px; font-weight: 600; letter-spacing: var(--track-label); text-transform: uppercase; line-height: 1.5; color: var(--accent-deep); margin: 0 0 14px; }
+  .jn .essay-body p.jn-caveat { font-size: 13px; line-height: 1.6; color: var(--ink-mute); margin: 0 0 26px; }
+  .jn .jn-fig { margin: clamp(36px, 5vh, 56px) 0; }
+
+  /* Key points, under the opening paragraph */
+  .jn .jn-takeaways { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 8px 0 0; }
+  .jn .jn-takeaways > div { padding: 24px 24px 26px 0; }
+  .jn .jn-takeaways > div + div { padding-left: 24px; border-left: 1px solid var(--line); }
+  .jn .jn-takeaways b { display: block; font-family: var(--serif); font-style: italic; font-weight: 500; font-size: clamp(19px, 2vw, 22px); line-height: 1.3; margin: 0 0 6px; color: var(--ink); }
+  .jn .jn-takeaways span { display: block; font-size: 15px; line-height: 1.55; color: var(--ink-soft); }
+
+  /* Notes */
+  .jn .jn-notes { margin: clamp(56px, 8vh, 80px) 0 0; padding-top: 24px; border-top: 1px solid var(--line); }
+  .jn .jn-notes ol { margin: 0; padding: 0 0 0 1.4em; }
+  .jn .jn-notes li { font-size: 13px; line-height: 1.6; color: var(--ink-mute); margin: 0 0 .6em; padding-left: .2em; }
+  .jn .jn-notes li:target { background: #fff3ee; }
+  .jn .jn-notes a { color: var(--accent-deep); }
+  /* Closing legal lines: set exactly like the source notes, aligned with their text */
+  .jn .essay-body .jn-notes p.jn-legal, .jn .essay-body .jn-notes p.jn-ppi { font-size: 13px; line-height: 1.6; font-weight: 400; font-style: normal; color: var(--ink-mute); margin: 0 0 .6em; padding-left: 25px; }
+  .jn .essay-body .jn-notes p.jn-legal { margin-top: 0; }
+  .jn .jn-disclaimer { margin-top: 1.6em; }
+  .jn .jn-notes ol { padding-left: 22px; }
+  .jn .jn-notes li { padding-left: 3px; }
+
+  /* Share price chart */
+  .jn .jn-chart { background: var(--jn-panel); padding: clamp(24px, 3.4vw, 48px); }
+  .jn .jn-chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 24px; margin: 0 0 6px; }
+  .jn .jn-chart-head .jn-label { margin: 0; }
+  .jn .jn-chart-head span { font-size: 12.5px; color: var(--ink-mute); }
+  .jn .jn-chart svg { display: block; width: 100%; height: auto; max-width: none; overflow: visible; margin: 18px 0 0; }
+  .jn .jn-chart .grid line { stroke: rgba(23,31,47,.12); stroke-width: 1; }
+  .jn .jn-chart .axis { stroke: var(--ink); stroke-width: 1.25; }
+  .jn .jn-chart text { font-family: var(--sans); font-size: 14px; fill: var(--ink-mute); }
+  .jn .jn-chart .ref { stroke: var(--terracotta-on-light); stroke-width: 1; stroke-dasharray: 3 4; }
+  .jn .jn-chart .ref-t { fill: var(--terracotta-on-light); font-size: 13px; font-weight: 600; letter-spacing: .04em; }
+  .jn .jn-area { fill: url(#jnFade); }
+  .jn .jn-svg-m .jn-area { fill: url(#jnFadeM); }
+  .jn .jn-line { fill: none; stroke: var(--jn-navy); stroke-width: 2.75; stroke-linejoin: round; stroke-linecap: round; }
+  .jn .jn-mk circle { fill: var(--ink); stroke: var(--jn-panel); stroke-width: 3; transition: r .25s ease, fill .25s ease; }
+  .jn .jn-mk text { fill: #fff; font-size: 12.5px; font-weight: 700; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+  .jn .jn-mk.on circle { fill: var(--terracotta-on-light); }
+  .js .jn .jn-chart .jn-line { stroke-dasharray: 1400; stroke-dashoffset: 1400; }
+  .js .jn .jn-chart .jn-svg-m .jn-line { stroke-dasharray: 700; stroke-dashoffset: 700; }
+  .js .jn .jn-chart .jn-area { opacity: 0; transition: opacity 1s ease 1.2s; }
+  .js .jn .jn-chart .jn-mk { opacity: 0; transition: opacity .45s ease; }
+  .js .jn .jn-chart.in .jn-line { animation: jn-draw 1.9s cubic-bezier(.45,.05,.25,1) forwards; }
+  .js .jn .jn-chart.in .jn-area, .js .jn .jn-chart.in .jn-mk { opacity: 1; }
+  .js .jn .jn-chart.in .jn-mk:nth-of-type(2) { transition-delay: .55s; }
+  .js .jn .jn-chart.in .jn-mk:nth-of-type(3) { transition-delay: .85s; }
+  .js .jn .jn-chart.in .jn-mk:nth-of-type(4) { transition-delay: 1.15s; }
+  .js .jn .jn-chart.in .jn-mk:nth-of-type(5) { transition-delay: 1.5s; }
+  .js .jn .jn-chart.in .jn-mk:nth-of-type(6) { transition-delay: 1.85s; }
+  @keyframes jn-draw { to { stroke-dashoffset: 0; } }
+  .jn .jn-chart .jn-svg-m { display: none; }
+  .jn .jn-events { list-style: none; margin: 26px 0 0; padding: 0; border-top: 1px solid rgba(23,31,47,.14); }
+  .jn .jn-events li { display: grid; grid-template-columns: 24px 70px 1fr; gap: 0 16px; align-items: start; padding: 13px 12px; font-size: .97rem; line-height: 1.55; color: var(--ink-soft); border-bottom: 1px solid rgba(23,31,47,.08); transition: background .25s ease; }
+  .jn .jn-events li.ours { background: rgba(255,255,255,.72); }
+  .jn .jn-events li.on { background: #fff; }
+  .jn .jn-events .n { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 12px; font-weight: 700; transition: background .25s ease; }
+  .jn .jn-events li.on .n { background: var(--terracotta-on-light); }
+  .jn .jn-events b { font-weight: 600; color: var(--ink); }
+  .jn .jn-events em { font-style: normal; font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--terracotta-on-light); margin-left: 8px; white-space: nowrap; }
+
+  /* Returns figure */
+  .jn .jn-returns { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); background: var(--jn-panel); }
+  .jn .jn-returns > div { padding: clamp(26px, 3.4vw, 46px); }
+  .jn .jn-returns > div + div { background: var(--jn-panel-2); }
+  .jn .jn-returns svg { display: block; width: 100%; height: auto; max-width: none; overflow: visible; }
+  .jn .jn-returns text { font-family: var(--sans); }
+  .jn .jn-returns .v { font-family: var(--serif); font-size: 36px; fill: var(--ink); text-anchor: middle; }
+  .jn .jn-returns .v.in { fill: #fff; }
+  .js .jn .jn-returns .v { opacity: 0; transition: opacity .6s ease .9s; }
+  .js .jn .jn-returns.in .v { opacity: 1; }
+  .jn .jn-returns .x { font-size: 13.5px; fill: var(--ink-mute); text-anchor: middle; }
+  .jn .jn-returns .idx { stroke: var(--terracotta-on-light); stroke-width: 1.25; stroke-dasharray: 4 5; }
+  .jn .jn-returns .idx-t { font-size: 12px; font-weight: 600; fill: var(--terracotta-on-light); letter-spacing: .03em; }
+  .jn .jn-returns .base { stroke: var(--ink); stroke-width: 1.25; }
+  .jn .jn-bar-r { transform-box: fill-box; transform-origin: bottom; }
+  .js .jn .jn-returns .jn-bar-r { transform: scaleY(0); transition: transform 1.1s cubic-bezier(.2,.7,.2,1); }
+  .js .jn .jn-returns.in .jn-bar-r { transform: none; }
+  .js .jn .jn-returns.in .jn-bar-r.b2 { transition-delay: .18s; }
+  .jn .jn-back h3 { margin-bottom: .2em; }
+  .jn .jn-back .sub { font-size: .92rem !important; color: var(--ink-mute) !important; margin: 0 0 22px !important; }
+  .jn .jn-back dl { margin: 0; display: grid; gap: 18px; }
+  .jn .jn-back dl > div { border-top: 1px solid rgba(23,31,47,.14); padding-top: 16px; }
+  .jn .jn-back dt { font-family: var(--serif); font-size: clamp(40px, 4.2vw, 54px); line-height: 1; color: var(--ink); margin: 0 0 8px; }
+  .jn .jn-back dt .gt { font-family: var(--sans); font-weight: 300; font-size: .7em; margin-right: .06em; vertical-align: .08em; }
+  .jn .jn-back dd { margin: 0; font-size: .95rem; line-height: 1.5; color: var(--ink-soft); }
+
+  /* Process timeline */
+  .jn .jn-steps { list-style: none; margin: clamp(32px, 5vh, 48px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; position: relative; }
+  .jn .jn-steps::before { content: ""; position: absolute; top: 9px; left: 0; right: 0; height: 1px; background: var(--ink); opacity: .35; }
+  .jn .jn-steps li { position: relative; padding: 38px 26px 0 0; }
+  .jn .jn-steps li::before { content: ""; position: absolute; top: 3px; left: 0; width: 13px; height: 13px; border-radius: 50%; background: var(--bg); border: 1.5px solid var(--ink); }
+  .jn .jn-steps li.now::before { background: var(--terracotta-on-light); border-color: var(--terracotta-on-light); }
+  .jn .jn-steps .when { display: block; font-size: 11.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-mute); margin: 0 0 10px; }
+  .jn .jn-steps .state { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 5px 9px; margin: 0 0 14px; background: var(--jn-panel); color: var(--ink); }
+  .jn .jn-steps li.now .state { background: var(--sky); }
+  .jn .jn-steps h3 { font-size: 22px; margin: 0 0 10px; }
+  .jn .jn-steps p { font-size: .97rem; line-height: 1.65; margin: 0; }
+  .jn .jn-aside { display: grid; grid-template-columns: auto 1fr; gap: 0 28px; align-items: start; border-left: 2px solid var(--terracotta-on-light); padding: 4px 0 4px 28px; margin: clamp(44px, 6vh, 64px) 0 0; }
+  .jn .jn-aside .jn-label { grid-column: 1 / -1; color: var(--terracotta-on-light); margin-bottom: 10px; }
+  .jn .jn-aside h3 { grid-column: 1 / -1; }
+  .jn .jn-aside p { grid-column: 1 / -1; margin: 0; }
+
+  /* Governance facts */
+  .jn .jn-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--ink); }
+  .jn .jn-facts > div { padding: 22px 24px 24px 0; }
+  .jn .jn-facts > div + div { padding-left: 24px; border-left: 1px solid var(--line); }
+  .jn .jn-facts strong { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(38px, 4vw, 52px); line-height: 1; color: var(--ink); margin: 0 0 12px; }
+  .jn .jn-facts span { display: block; font-size: .95rem; line-height: 1.5; color: var(--ink-soft); }
+  .jn .jn-facts span b { color: var(--ink); font-weight: 600; }
+
+  /* Team figures */
+  .jn .jn-team { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .jn .jn-team > div { display: grid; grid-template-columns: auto 1fr; gap: 26px; align-items: center; padding: clamp(24px, 3vw, 36px); background: var(--sky); }
+  .jn .jn-team > div.alt { background: var(--jn-panel); }
+  .jn .jn-team svg { display: block; width: clamp(84px, 9vw, 112px); height: auto; max-width: none; }
+  .jn .jn-team strong { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 4.8vw, 62px); line-height: 1; color: var(--ink); margin: 0 0 10px; }
+  .jn .jn-team span { display: block; font-size: .95rem; line-height: 1.5; color: var(--ink); }
+  .jn .jn-team span b { font-weight: 600; }
+  .jn .jn-dots circle { fill: var(--ink); }
+  .jn .jn-dots circle.off { fill: none; stroke: var(--ink); stroke-width: 1; }
+  .js .jn .jn-team .jn-dots circle { opacity: 0; transition: opacity .5s ease; }
+  .js .jn .jn-team.in .jn-dots circle { opacity: 1; }
+  .jn .jn-person { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+  .jn .jn-person.fill { fill: var(--ink); }
+
+
+  /* Inside the 820px column: process steps as a 2 x 2 grid */
+  .jn .jn-steps { grid-template-columns: 1fr 1fr; gap: 36px 40px; }
+  .jn .jn-steps::before { display: none; }
+  .jn .jn-steps li { padding: 0 0 0 26px; border-left: 1px solid rgba(23,31,47,.2); }
+  .jn .jn-steps li::before { top: 2px; left: -7px; }
+  .jn .jn-steps li.now { border-left-color: var(--terracotta-on-light); }
+  .jn .essay-body .jn-steps p { font-size: 15px; line-height: 1.65; margin: 0; }
+  .jn .essay-body .jn-back p.sub { font-size: 14px; line-height: 1.5; color: var(--ink-mute); margin: 0 0 20px; }
+  .jn .jn-aside { display: block; border-left: 2px solid var(--terracotta-on-light); padding: 0 0 0 clamp(24px, 3vw, 36px); margin: 44px 0 0; }
+  .jn .essay-body .jn-aside p.jn-label { color: var(--terracotta-on-light); margin-bottom: 8px; }
+  .jn .essay-body .jn-aside p { margin: 0; }
+  .jn .jn-events li { font-size: 15px; }
+  .jn .jn-team > div { padding: 26px 28px; }
+  @media (prefers-reduced-motion: reduce) {
+    .js .jn .jn-chart .jn-line, .js .jn .jn-chart .jn-svg-m .jn-line { stroke-dasharray: none; stroke-dashoffset: 0; animation: none; }
+    .js .jn .jn-chart .jn-area, .js .jn .jn-chart .jn-mk { opacity: 1; transition: none; }
+    .js .jn .jn-returns .jn-bar-r { transform: none; transition: none; }
+    .js .jn .jn-team .jn-dots circle { opacity: 1; transition: none; }
+  }
+
+  @media (max-width: 860px) {
+    .jn .jn-takeaways, .jn .jn-facts, .jn .jn-returns, .jn .jn-team { grid-template-columns: 1fr; }
+    .jn .jn-takeaways > div, .jn .jn-takeaways > div + div, .jn .jn-facts > div, .jn .jn-facts > div + div { padding: 18px 0; border-left: 0; }
+    .jn .jn-takeaways > div + div, .jn .jn-facts > div + div { border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 560px) {
+    .jn .jn-chart { padding: 22px 16px; }
+    .jn .jn-returns .x { font-size: 21px; }
+    .jn .jn-returns .idx-t { font-size: 18px; }
+    .jn .jn-returns .v { font-size: 44px; }
+    .jn .jn-chart .jn-svg-d { display: none; }
+    .jn .jn-chart .jn-svg-m { display: block; }
+    .jn .jn-events li { grid-template-columns: 24px 1fr; padding: 12px 6px; }
+    .jn .jn-events li > b, .jn .jn-events li > .t { grid-column: 2; }
+    .jn .jn-steps { grid-template-columns: 1fr; }
+    .jn .jn-team > div { grid-template-columns: 1fr; gap: 16px; }
+  }
+
+  /* ── Round 4 (Nov 2026): prominent bar chart, simpler fact strips ── */
+  .jn .jn-bars { background: var(--jn-panel); padding: clamp(26px, 3.6vw, 44px) clamp(22px, 3.6vw, 44px) clamp(22px, 3vw, 34px); }
+  .jn .jn-bars svg { display: block; width: 100%; height: auto; max-width: none; overflow: visible; margin: 8px 0 0; }
+  .jn .jn-bars text { font-family: var(--sans); }
+  .jn .jn-bars .v { font-family: var(--serif); font-size: 52px; text-anchor: middle; }
+  .jn .jn-bars .v.on-navy { fill: #fff; }
+  .jn .jn-bars .v.on-salmon { fill: var(--ink); }
+  .jn .jn-bars .x { font-size: 16px; fill: var(--ink-soft); text-anchor: middle; }
+  .jn .jn-bars .idx { stroke: var(--terracotta-on-light); stroke-width: 1.5; stroke-dasharray: 5 6; }
+  .jn .jn-bars .idx-t { font-size: 15px; font-weight: 600; fill: var(--terracotta-on-light); }
+  .jn .jn-bars .base { stroke: var(--ink); stroke-width: 1.5; }
+  .jn .jn-bar-r { transform-box: fill-box; transform-origin: bottom; }
+  .js .jn .jn-bars .jn-bar-r { transform: scaleY(0); transition: transform 1.1s cubic-bezier(.2,.7,.2,1); }
+  .js .jn .jn-bars.in .jn-bar-r { transform: none; }
+  .js .jn .jn-bars.in .jn-bar-r.b2 { transition-delay: .18s; }
+  .js .jn .jn-bars .v, .js .jn .jn-bars .idx, .js .jn .jn-bars .idx-t { opacity: 0; transition: opacity .6s ease .9s; }
+  .js .jn .jn-bars.in .v, .js .jn .jn-bars.in .idx, .js .jn .jn-bars.in .idx-t { opacity: 1; }
+  .jn .essay-body .jn-bars p.jn-caveat { margin: 14px 0 0; }
+
+  .jn .jn-strip { display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); border-top: 1px solid var(--ink); }
+  .jn .jn-strip > div { padding: 20px 22px 4px 0; }
+  .jn .jn-strip > div + div { padding-left: 22px; border-left: 1px solid var(--line); }
+  .jn .jn-strip b { display: block; font-family: var(--serif); font-style: italic; font-weight: 500; font-size: clamp(19px, 2vw, 22px); line-height: 1.3; color: var(--ink); margin: 0 0 8px; }
+  .jn .jn-strip b.fig { font-style: normal; font-weight: 400; font-size: clamp(30px, 3.2vw, 38px); line-height: 1.1; }
+  .jn .jn-strip span { display: block; font-size: 15px; line-height: 1.6; color: var(--ink-soft); }
+  .jn .essay-body p.jn-caveat.after-strip { margin-top: 18px; }
+
+  .jn .jn-team strong { white-space: nowrap; font-size: clamp(44px, 4.4vw, 56px); }
+  .jn .jn-team > div { grid-template-columns: auto minmax(0, 1fr); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .js .jn .jn-bars .jn-bar-r { transform: none; transition: none; }
+    .js .jn .jn-bars .v, .js .jn .jn-bars .idx, .js .jn .jn-bars .idx-t { opacity: 1; transition: none; }
+  }
+  @media (max-width: 860px) {
+    .jn .jn-strip { grid-template-columns: 1fr; }
+    .jn .jn-strip > div, .jn .jn-strip > div + div { padding: 18px 0 6px; border-left: 0; }
+    .jn .jn-strip > div + div { border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 560px) {
+    .jn .jn-bars .v { font-size: 64px; }
+    .jn .jn-bars .x { font-size: 22px; }
+    .jn .jn-bars .idx-t { font-size: 21px; }
+  }
+
+  /* Team tiles: figure and icon on one row, description beneath at full width */
+  .jn .jn-team > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "num icon" "txt txt"; gap: 14px 20px; align-items: center; }
+  .jn .jn-team > div > div { display: contents; }
+  .jn .jn-team strong { grid-area: num; margin: 0; }
+  .jn .jn-team span { grid-area: txt; }
+  .jn .jn-team svg { grid-area: icon; width: 64px; }
+  .jn .jn-team > div.alt svg { width: 92px; }
+  @media (max-width: 560px) { .jn .jn-team > div { grid-template-columns: minmax(0, 1fr) auto; gap: 12px 16px; } }
+
+  /* Key points in the original note's sky-blue panel */
+  .jn .jn-takeaways { background: var(--sky); border: 0; margin: 8px 0 0; }
+  .jn .jn-takeaways > div { padding: 26px 26px 28px; }
+  .jn .jn-takeaways > div + div { padding-left: 26px; border-left: 1px solid rgba(23,31,47,.12); }
+  .jn .jn-takeaways span { color: var(--ink); }
+  @media (max-width: 860px) {
+    .jn .jn-takeaways > div, .jn .jn-takeaways > div + div { padding: 20px 22px; border-left: 0; }
+    .jn .jn-takeaways > div + div { border-top: 1px solid rgba(23,31,47,.12); }
+  }
+
+  /* Original-note styles: bulleted process list on a rule, two figure tiles */
+  .jn .jn-list { list-style: none; margin: 8px 0 30px; padding: 0 0 0 26px; border-left: 2px solid var(--ink-soft); }
+  .jn .jn-list li { position: relative; margin: 0 0 18px; font-size: clamp(17px, 1.5vw, 19px); line-height: 1.75; color: var(--ink-soft); }
+  .jn .jn-list li:last-child { margin-bottom: 0; }
+  .jn .jn-list li::before { content: ""; position: absolute; left: -33px; top: .62em; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); }
+  .jn .jn-list b { font-weight: 600; color: var(--ink); }
+  .jn .jn-team > div { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "num icon" "txt txt"; gap: 14px 20px; align-items: center; align-content: start; }
+  /* 1 in 3: the three figures rise in one by one, then the first fills in */
+  .js .jn .jn-team .jn-person { opacity: 0; transform: translateY(10px); transform-box: fill-box; transition: opacity .5s ease, transform .7s cubic-bezier(.2,.7,.2,1), fill .6s ease; }
+  .js .jn .jn-team .jn-person.fill { fill: transparent; }
+  .js .jn .jn-team.in .jn-person { opacity: 1; transform: none; }
+  .js .jn .jn-team.in .jn-person:nth-child(1) { transition-delay: .25s, .25s, 1.25s; fill: var(--ink); }
+  .js .jn .jn-team.in .jn-person:nth-child(2) { transition-delay: .45s; }
+  .js .jn .jn-team.in .jn-person:nth-child(3) { transition-delay: .65s; }
+  @media (prefers-reduced-motion: reduce) {
+    .js .jn .jn-team .jn-person { opacity: 1; transform: none; transition: none; }
+    .js .jn .jn-team .jn-person.fill { fill: var(--ink); }
+  }
+  /* Governance strip: closing line sits at the foot of the first panel */
+  .jn .jn-gov > div:first-child { display: flex; flex-direction: column; }
+  .jn .jn-gov .jn-welcome { margin-top: 0; padding-top: 1.6em; color: var(--ink); font-weight: 500; }
+
+  /* -- Entrance + hover layer -- */
+  .jn .jn-strip b .num, .jn .jn-team strong .num { display: inline; font: inherit; color: inherit; margin: 0; white-space: nowrap; }
+  /* Panels and strips: cells rise in one after another */
+  .js .jn .jn-takeaways > div, .js .jn .jn-strip > div, .js .jn .jn-steps > li {
+    opacity: 0; transform: translateY(14px);
+    transition: opacity .6s ease, transform .8s cubic-bezier(.2,.7,.2,1), border-color .3s ease; }
+  .js .jn .jn-takeaways.in > div, .js .jn .jn-strip.in > div, .js .jn .jn-steps.in > li { opacity: 1; transform: none; }
+  .js .jn .jn-takeaways.in > :nth-child(2), .js .jn .jn-strip.in > :nth-child(2), .js .jn .jn-steps.in > :nth-child(2) { transition-delay: .12s, .12s, 0s; }
+  .js .jn .jn-takeaways.in > :nth-child(3), .js .jn .jn-strip.in > :nth-child(3), .js .jn .jn-steps.in > :nth-child(3) { transition-delay: .24s, .24s, 0s; }
+  .js .jn .jn-takeaways.in > :nth-child(4), .js .jn .jn-strip.in > :nth-child(4), .js .jn .jn-steps.in > :nth-child(4) { transition-delay: .36s, .36s, 0s; }
+  /* Strip top rule draws across */
+  .jn .jn-strip { position: relative; }
+  .js .jn .jn-strip { border-top-color: transparent; }
+  .js .jn .jn-strip::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform 1s cubic-bezier(.65,0,.35,1); }
+  .js .jn .jn-strip.in::before { transform: none; }
+  /* Timeline: each node pops as its step arrives; hovering a step inks its chip */
+  .js .jn .jn-steps > li::before { transform: scale(0); transition: transform .45s cubic-bezier(.3,1.6,.5,1) .2s; }
+  .js .jn .jn-steps.in > li::before { transform: none; }
+  .js .jn .jn-steps.in > li:nth-child(2)::before { transition-delay: .32s; }
+  .js .jn .jn-steps.in > li:nth-child(3)::before { transition-delay: .44s; }
+  .js .jn .jn-steps.in > li:nth-child(4)::before { transition-delay: .56s; }
+  .jn .jn-steps > li .state { transition: background .3s ease, color .3s ease; }
+  .jn .jn-steps > li:hover .state { background: var(--ink); color: #fff; }
+  .jn .jn-steps > li:not(.now):hover { border-left-color: var(--ink); }
+  /* Tesla aside: the rule grows, then the text settles in */
+  .jn .jn-aside { position: relative; }
+  .js .jn .jn-aside { border-left-color: transparent; }
+  .js .jn .jn-aside::before { content: ""; position: absolute; left: -2px; top: 0; bottom: 0; width: 2px; background: var(--terracotta-on-light); transform: scaleY(0); transform-origin: top; transition: transform .9s cubic-bezier(.65,0,.35,1); }
+  .js .jn .jn-aside.in::before { transform: none; }
+  .js .jn .jn-aside > * { opacity: 0; transform: translateX(-8px); transition: opacity .6s ease .35s, transform .8s cubic-bezier(.2,.7,.2,1) .35s; }
+  .js .jn .jn-aside.in > * { opacity: 1; transform: none; }
+  /* Bars: values count up with the bars; hovering one quietens the other */
+  .js .jn .jn-bars .v { transition-delay: .25s; }
+  .js .jn .jn-bars .jn-bar-r { transition: transform 1.1s cubic-bezier(.2,.7,.2,1), opacity .3s ease; }
+  .jn .jn-bars svg.hov .jn-bar-r:not(.hot) { opacity: .35; }
+  /* Team tiles: gentle lift on hover */
+  /* Share price: crosshair read-out follows the pointer */
+  .jn .jn-chart svg { touch-action: pan-y; }
+  .jn .jn-hit { fill: transparent; cursor: crosshair; }
+  .jn .jn-xh { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 3 4; opacity: .55; }
+  .jn .jn-xd { fill: #fff; stroke: var(--ink); stroke-width: 2; }
+  .jn .jn-ro { pointer-events: none; opacity: 0; transition: opacity .18s ease; }
+  .jn svg.ro-on .jn-ro { opacity: 1; }
+  .jn .jn-tip rect { fill: var(--ink); }
+  .jn .jn-tip text { fill: #fff; font-family: var(--sans); font-size: 14px; dominant-baseline: central; text-anchor: start; }
+  .jn .jn-tip text tspan.p { font-weight: 700; }
+  .jn .jn-svg-m .jn-tip text { font-size: 15px; }
+  @media (prefers-reduced-motion: reduce) {
+    .js .jn .jn-takeaways > div, .js .jn .jn-strip > div, .js .jn .jn-steps > li, .js .jn .jn-aside > * { opacity: 1; transform: none; transition: none; }
+    .js .jn .jn-strip::before, .js .jn .jn-aside::before, .js .jn .jn-steps > li::before { transform: none; transition: none; }
+  }
+
+</style>
+
+<style>
+  /* ── Anthropic article: no hero, so the title block opens the page ── */
+  .page-essay-nohero .essay-back-wrap { position: static !important; padding-top: clamp(96px, 12vh, 128px) !important; }
+  .page-essay-nohero .essay-header { box-shadow: none !important; padding-top: clamp(18px, 3vh, 32px) !important; }
+  /* Revenue per $ of compute: grouped bars + line on a right axis */
+  .an .an-chart { background: none; padding: 0; }
+  .an .essay-body p.an-title { font-weight: 600; font-size: 16px; line-height: 1.4; color: var(--ink); margin: 0 0 10px; }
+  .an .essay-body .an-chart p.jn-label { margin-bottom: 10px; }
+  .an .an-legend { list-style: none; margin: 0 0 6px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 13px; color: var(--ink-soft); }
+  .an .an-legend li { display: flex; align-items: center; gap: 8px; margin: 0; }
+  .an .an-legend i { display: inline-block; width: 12px; height: 12px; }
+  .an .an-legend i.rev { background: #3e5a73; }
+  .an .an-legend i.cmp { background: #a8cfe5; }
+  .an .an-legend i.ln { width: 20px; height: 2px; background: var(--terracotta-on-light); position: relative; }
+  .an .an-legend i.ln::after { content: ""; position: absolute; left: 6px; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--terracotta-on-light); }
+  .an .an-svg { display: block; width: 100%; height: auto; max-width: none; overflow: visible; margin: 12px 0 0; touch-action: pan-y; }
+  .an .an-svg-m { display: none; }
+  @media (max-width: 560px) { .an .an-svg-d { display: none; } .an .an-svg-m { display: block; } }
+  .an .an-svg .grid line { stroke: rgba(23,31,47,.12); stroke-width: 1; }
+  .an .an-svg .axis { stroke: var(--ink); stroke-width: 1.25; }
+  .an .an-svg text { font-family: var(--sans); font-size: 15px; fill: var(--ink-mute); }
+  .an .an-svg text.x { fill: var(--ink-soft); }
+  .an .an-bar.rev { fill: #3e5a73; }
+  .an .an-bar.cmp { fill: #a8cfe5; }
+  .an .an-bar { transform-box: fill-box; transform-origin: bottom; transition: opacity .25s ease; }
+  .an .an-line { fill: none; stroke: var(--terracotta-on-light); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+  .an .an-pt circle { fill: var(--terracotta-on-light); stroke: var(--bg); stroke-width: 2.5; }
+  .an .an-pt .an-pl { fill: var(--terracotta-on-light); font-weight: 700; font-size: 15px; }
+  .an .an-svg-m text { font-size: 16px; }
+  .an .an-svg-m .an-pt .an-pl { font-size: 15px; }
+  .an .an-hit { fill: transparent; cursor: default; }
+  .an .an-svg.hov .an-q:not(.on) .an-bar { opacity: .35; }
+  .an .an-tip { pointer-events: none; }
+  .an .an-tip rect { fill: var(--ink); }
+  .an .an-tip text { fill: #fff; font-size: 13px; dominant-baseline: central; }
+  .an .an-tip text .b { font-weight: 700; }
+  .an .essay-body .an-chart p.an-src { margin: 14px 0 0; }
+  /* entrance: bars rise in sequence, the line draws, the ratio labels arrive */
+  .js .an .an-chart .an-bar { transform: scaleY(0); transition: transform .9s cubic-bezier(.2,.7,.2,1), opacity .25s ease; }
+  .js .an .an-chart.in .an-bar { transform: none; }
+  .js .an .an-chart.in .an-q:nth-of-type(2) .an-bar { transition-delay: .08s, 0s; }
+  .js .an .an-chart.in .an-q:nth-of-type(3) .an-bar { transition-delay: .16s, 0s; }
+  .js .an .an-chart.in .an-q:nth-of-type(4) .an-bar { transition-delay: .24s, 0s; }
+  .js .an .an-chart.in .an-q:nth-of-type(5) .an-bar { transition-delay: .32s, 0s; }
+  .js .an .an-chart.in .an-q:nth-of-type(6) .an-bar { transition-delay: .40s, 0s; }
+  .js .an .an-chart .an-line { stroke-dasharray: 900; stroke-dashoffset: 900; }
+  .js .an .an-chart.in .an-line { animation: jn-draw 1.6s cubic-bezier(.45,.05,.25,1) .5s forwards; }
+  .js .an .an-chart .an-pt { opacity: 0; transition: opacity .4s ease; }
+  .js .an .an-chart.in .an-pt { opacity: 1; transition-delay: calc(var(--d) + .5s); }
+  @media (prefers-reduced-motion: reduce) {
+    .js .an .an-chart .an-bar { transform: none; transition: none; }
+    .js .an .an-chart .an-line { stroke-dasharray: none; stroke-dashoffset: 0; animation: none; }
+    .js .an .an-chart .an-pt { opacity: 1; transition: none; }
+  }
+  /* ── Hairline editorial graphics ── */
+  .an .an-portrait { }
+  .an .an-hero { display: block; width: min(560px, 86vw, calc(100vh - 230px)); height: auto; max-width: none; margin: 0 auto; overflow: visible; }
+  .an .an-hero .rings circle { fill: none; stroke: rgba(23,31,47,.10); stroke-width: 1; stroke-dasharray: 2 5; }
+  .an .an-hero .spokes line { stroke: rgba(23,31,47,.08); stroke-width: 1; }
+  .an .an-hero .spiral { fill: none; stroke: var(--ink); stroke-width: 1.15; stroke-linecap: round; }
+  .an .an-hero .nodes circle { fill: var(--ink); opacity: .82; }
+  .an .an-hero .nodes circle.acc { fill: var(--terracotta-on-light); }
+  .js .an .an-hero .nodes circle { opacity: 0; animation: an-pop .6s ease forwards; animation-delay: calc(.3s + var(--i) * 4ms); }
+  .js .an .an-hero .rings, .js .an .an-hero .spokes { opacity: 0; animation: an-fade 1.6s ease 1.2s forwards; }
+  @keyframes an-pop { to { opacity: .82; } }
+  @keyframes an-fade { to { opacity: 1; } }
+
+  .an .essay-body figure.an-traj, .an .essay-body figure.an-talent, .an .essay-body figure.an-cycle, .an .essay-body figure.an-pair { margin: clamp(40px, 6vh, 60px) 0; }
+  .an figure figcaption { font-size: 13px; line-height: 1.6; color: var(--ink-mute); margin-top: 14px; }
+
+  /* revenue, drawn to scale */
+  .an .an-rev { display: grid; grid-template-columns: 1fr 76px 1fr 76px 1fr; align-items: end; border-bottom: 1px solid var(--ink); padding-top: 8px; }
+  .an .an-rb { display: flex; flex-direction: column; align-items: center; }
+  .an .an-rb .v { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 3.4vw, 40px); line-height: 1; color: var(--ink); white-space: nowrap; }
+  .an .an-rb .bar { position: relative; width: min(120px, 70%); height: 250px; }
+  .an .an-rb .bar i { position: absolute; left: 0; right: 0; bottom: 0; height: var(--h); background: #3e5a73; }
+  .an .an-rb .lbl { position: absolute; left: 50%; bottom: calc(var(--h) + 12px); transform: translateX(-50%); text-align: center; white-space: nowrap; }
+  .an .an-rev { padding-top: 76px; }
+  .an .an-rb.last .v { color: var(--terracotta-on-light); }
+  .an .an-rb.last .bar i { background: var(--terracotta-on-light); }
+  .an .an-rb .k { margin-bottom: 6px; }
+  .an .an-traj .k { display: block; font-size: 11px; font-weight: 600; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--accent-deep); }
+  .an .an-traj .k em { font-style: normal; font-weight: 500; letter-spacing: .02em; text-transform: none; color: var(--ink-mute); }
+  .an .an-traj .an-rev + figcaption { margin-top: 12px; }
+  .an .an-rb { padding-bottom: 0; }
+  .an .an-rb .k { margin-top: 0; }
+  .an .an-traj .an-rev { position: relative; }
+  .an .an-traj { --kh: 46px; }
+  .an .an-traj .an-rev { margin-bottom: 0; }
+  .an .an-traj .an-rbk { display: none; }
+  .an .an-step { align-self: end; margin-bottom: 92px; text-align: center; }
+  .an .an-step.s2 { margin-bottom: 196px; }
+  .an .an-step svg { display: block; width: 60px; height: 26px; margin: 0 auto 2px; overflow: visible; }
+  .an .an-step path { fill: none; stroke: var(--ink-mute); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+  .an .an-step b { display: block; font-family: var(--serif); font-weight: 400; font-size: 22px; line-height: 1.1; color: var(--ink); }
+  .an .an-step span { display: block; font-size: 11.5px; line-height: 1.3; color: var(--ink-mute); }
+  .js .an .an-rb .bar i { transform: scaleY(0); transform-origin: bottom; transition: transform 1.1s cubic-bezier(.2,.7,.2,1); }
+  .js .an .an-rb .lbl { opacity: 0; transition: opacity .6s ease .7s; }
+  .js .an .an-traj.in .an-rb .lbl { opacity: 1; }
+  .js .an .an-traj.in .an-rb .bar i { transform: none; }
+  .js .an .an-traj.in .an-rb:nth-child(3) .bar i { transition-delay: .25s; }
+  .js .an .an-traj.in .an-rb:nth-child(5) .bar i { transition-delay: .5s; }
+  .js .an .an-step { opacity: 0; transition: opacity .6s ease; }
+  .js .an .an-traj.in .an-step { opacity: 1; transition-delay: 1s; }
+
+  /* talent */
+  .an .an-talent { display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--ink); padding-top: 22px; }
+  .an .an-talent > div + div { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 24px; }
+  .an .an-ret .an-row { grid-template-columns: 100px 1fr 64px; }
+  .an .essay-body p.an-k { font-size: 11px; font-weight: 600; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--accent-deep); margin: 0 0 18px; line-height: 1.5; }
+  .an .an-row { display: grid; grid-template-columns: 82px 1fr 56px; align-items: center; gap: 12px; margin: 0 0 18px; font-size: 15px; }
+  .an .an-row .n { color: var(--ink); }
+  .an .an-row .v { font-family: var(--serif); font-size: 26px; color: var(--ink); text-align: right; white-space: nowrap; }
+  .an .an-row .trk { position: relative; height: 10px; border-bottom: 1px solid var(--line); }
+  .an .an-row .trk i { position: absolute; left: 0; top: 0; height: 10px; width: var(--w); background: var(--ink); }
+  .an .an-row.alt .trk i { background: #a8cfe5; }
+  .an .an-row.alt .n, .an .an-row.alt .v { color: var(--ink-mute); }
+  .js .an .an-row .trk i { transform: scaleX(0); transform-origin: left; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+  .js .an .an-talent.in .an-row .trk i { transform: none; }
+  .js .an .an-talent.in .an-row.alt .trk i { transition-delay: .15s; }
+
+  .an .an-flowgrid { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0 16px; }
+  .an .an-flowgrid .lab { font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--ink); padding: 22px 0; }
+  .an .an-flowgrid .lab:first-child { border-right: 1px solid var(--ink); padding-right: 16px; }
+  .an .an-flowgrid .lab:last-child { border-left: 1px solid var(--ink); padding-left: 16px; }
+  .an .lanes { display: flex; flex-direction: column; gap: 18px; padding: 0 6px; }
+  .an .lane { position: relative; display: flex; align-items: flex-end; gap: 0; min-height: 36px; }
+  .an .lane .ppl { position: absolute; left: 6%; right: 8%; bottom: 9px; display: flex; justify-content: space-between; }
+  .an .lane.back .ppl { left: auto; right: 8%; justify-content: flex-end; }
+  .an .lane .pp { display: block; width: 18px; height: 25px; }
+  .an .lane.fwd .pp { fill: var(--terracotta-on-light); }
+  .an .lane.back .pp { fill: var(--ink-mute); }
+  .an .lane .ln { flex: 1; height: 8px; display: block; }
+  .an .lane .ln line { stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+  .an .lane.fwd .ln line { stroke: var(--terracotta-on-light); }
+  .an .lane.back .ln line { stroke: var(--ink-mute); stroke-dasharray: 3 4; }
+  .an .lane .hd { width: 10px; height: 12px; flex: none; margin-bottom: -2px; }
+  .an .lane.fwd .hd { margin-left: -9px; } .an .lane.back .hd { margin-right: -9px; position: relative; z-index: 1; }
+  .an small.kick { display: block; font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--accent-deep); line-height: 1.4; margin-bottom: 8px; }
+  .an .lane .hd path { fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .an .lane.fwd .hd path { stroke: var(--terracotta-on-light); }
+  .an .lane.back .hd path { stroke: var(--ink-mute); }
+  .an .lane.back { margin-top: 4px; }
+  .an .essay-body p.an-flowcap { font-size: 14.5px; line-height: 1.55; color: var(--ink-soft); margin: 18px 0 0; }
+  .an .essay-body p.an-flowcap b { font-family: var(--serif); font-weight: 400; font-size: 20px; color: var(--ink); margin-right: 4px; }
+  /* the people walk across their lane on reveal */
+  .js .an .lane.fwd .ppl span { opacity: 0; transform: translateX(-26px); transition: opacity .5s ease, transform .9s cubic-bezier(.2,.7,.2,1); transition-delay: calc(.3s + var(--i) * 90ms); }
+  .js .an .lane.back .ppl span { opacity: 0; transform: translateX(26px); transition: opacity .5s ease, transform .9s cubic-bezier(.2,.7,.2,1); transition-delay: 1.2s; }
+  .js .an .an-talent.in .lane .ppl span { opacity: 1; transform: none; }
+  .js .an .lane .ln { transform: scaleX(0); transition: transform 1s cubic-bezier(.65,0,.35,1) .1s; }
+  .js .an .lane.fwd .ln { transform-origin: left; } .js .an .lane.back .ln { transform-origin: right; }
+  .js .an .an-talent.in .lane .ln { transform: none; }
+
+  /* compounding cycle */
+  .an .an-cycle { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(20px, 4vw, 44px); align-items: center; border-top: 1px solid var(--ink); padding-top: 18px; }
+  .an .an-cyc { display: block; width: 100%; height: auto; max-width: 520px; overflow: visible; }
+  .an .an-cyc .orbit { fill: none; stroke: rgba(23,31,47,.18); stroke-width: 1; }
+  .an .an-cyc .orbit-flow { fill: none; stroke: var(--ink); stroke-width: 1.3; stroke-dasharray: 3 9; }
+  .an .an-cyc .head { fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+  .an .an-cyc .node { fill: var(--bg); stroke: var(--ink); stroke-width: 1.4; }
+  .an .an-cyc .lab { font-family: var(--sans); font-size: 20px; fill: var(--ink-soft); }
+  .an .an-cyc .mid { font-family: var(--serif); font-style: italic; font-size: 46px; fill: var(--ink); }
+  .js .an .an-cyc .orbit-flow { animation: an-flow 6s linear infinite; }
+  @keyframes an-flow { to { stroke-dashoffset: -120; } }
+  .an .an-cyc-stats > div { padding: 16px 0; border-top: 1px solid var(--line); }
+  .an .an-cyc-stats > div:first-child { border-top: 0; padding-top: 0; }
+  .an .an-cyc-stats b, .an .an-pair b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 4.6vw, 54px); line-height: 1.05; color: var(--ink); margin-bottom: 6px; }
+  .an .an-cyc-stats span, .an .an-pair span { display: block; font-size: 14.5px; line-height: 1.55; color: var(--ink-soft); }
+
+  /* enterprise pair */
+  .an .an-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(28px, 4vw, 48px); border-top: 1px solid var(--ink); padding-top: 22px; }
+  .an .an-pair > div + div { border-left: 1px solid var(--line); padding-left: clamp(28px, 4vw, 48px); }
+  .an .an-pair figcaption { grid-column: 1 / -1; }
+
+  /* shared entrance */
+  .js .an .an-cyc-stats > div, .js .an .an-pair > div { opacity: 0; transform: translateY(12px); transition: opacity .6s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+  .js .an .an-cycle.in .an-cyc-stats > div, .js .an .an-pair.in > div { opacity: 1; transform: none; }
+  .js .an .an-cycle.in .an-cyc-stats > div + div, .js .an .an-pair.in > div + div { transition-delay: .15s; }
+
+  @media (max-width: 640px) {
+    .an .an-rev { grid-template-columns: repeat(3, 1fr); padding-top: 64px; }
+    .an .an-step { display: none; }
+    .an .an-rb .bar { height: 190px; width: 64%; }
+    .an .an-rb .v { font-size: 24px; }
+    .an .an-traj .k em { display: block; }
+    .an .an-flowgrid .lab { font-size: 16px; padding: 16px 0; }
+    .an .an-flowgrid { gap: 0 10px; }
+    .an .an-flowgrid .lab:first-child { padding-right: 10px; } .an .an-flowgrid .lab:last-child { padding-left: 10px; }
+    .an .lane .pp { width: 12px; height: 17px; }
+    .an .lane .ppl { left: 2%; right: 10%; }
+    .an .an-talent, .an .an-pair, .an .an-cycle { grid-template-columns: 1fr; }
+    .an .an-talent > div + div, .an .an-pair > div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); margin-top: 22px; padding-top: 22px; }
+    .an .an-cyc { margin: 0 auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .js .an .an-hero .spiral { stroke-dasharray: none; stroke-dashoffset: 0; animation: none; }
+    .js .an .an-hero .nodes circle, .js .an .an-hero .rings { opacity: .82; animation: none; }
+    .js .an .an-cyc .orbit-flow { animation: none; }
+    .js .an .an-row .trk i { transform: none; transition: none; }
+    .js .an .lane .ppl span, .js .an .lane .ln, .js .an .an-rb .bar i, .js .an .an-step, .js .an .an-cyc-stats > div, .js .an .an-pair > div { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+
+
+<main class="essay-page jn an">
+  <article class="essay">
+
+    <nav class="essay-back-wrap">
+      <div class="container essay-container">
+        <a href="insights.html" class="essay-back">&larr; Insights</a>
+      </div>
+    </nav>
+
+    <figure class="essay-portrait">
+      <img src="assets/essays/anthropic-hero.png" alt="A team applauding around a table &mdash; pen and ink illustration" width="1612" height="679" />
+    </figure>
+
+    <header class="essay-header">
+      <div class="container essay-container">
+        <hr class="essay-rule" />
+        <div class="essay-meta">
+          <span>Joseph Ziller</span>
+          <span class="essay-meta-dot">&middot;</span>
+          <time datetime="2026-11-30">November 2026</time>
+          <span class="essay-meta-dot">&middot;</span>
+          <span>3 min read</span>
+        </div>
+        <h1 class="essay-title">Anthropic</h1>
+        <hr class="essay-rule" />
+      </div>
+    </header>
+
+    <div class="essay-body">
+      <div class="container essay-container">
+
+        <p>Frontier AI is attracting unprecedented investment in computing infrastructure, but the researchers capable of advancing the technology remain exceptionally scarce. Anthropic has distinguished itself by attracting and retaining this talent, while developing AI systems that increasingly amplify its researchers’ productivity. Founded in 2021 by Dario and Daniela Amodei alongside five former OpenAI researchers, the company has established Claude as a leading frontier model and a growing enterprise platform. Revenue increased from $386m in FY2024 to $4.8bn in FY2025, reaching $16.3bn in H1 2026.</p>
+
+        <figure class="an-traj" data-jn-reveal aria-label="Revenue: $386m in FY2024, $4.8bn in FY2025 and $16.3bn in the first half of 2026, drawn to scale.">
+          <div class="an-rev">
+            <div class="an-rb"><div class="bar" style="--h:2.37%"><i></i><div class="lbl"><span class="k">FY2024</span><b class="v">$386m</b></div></div></div>
+            <div class="an-step s1"><svg viewBox="0 0 60 26" aria-hidden="true"><path d="M4 22 C 18 2, 42 2, 54 18"/><path d="M47 16 L54 18 L53 11"/></svg><b>12&times;</b><span>year on year</span></div>
+            <div class="an-rb"><div class="bar" style="--h:29.45%"><i></i><div class="lbl"><span class="k">FY2025</span><b class="v">$4.8bn</b></div></div></div>
+            <div class="an-step s2"><svg viewBox="0 0 60 26" aria-hidden="true"><path d="M4 22 C 18 2, 42 2, 54 18"/><path d="M47 16 L54 18 L53 11"/></svg><b>3.4&times;</b><span>in half the time</span></div>
+            <div class="an-rb last"><div class="bar" style="--h:100.00%"><i></i><div class="lbl"><span class="k">H1 2026 <em>(six months)</em></span><b class="v">$16.3bn</b></div></div></div>
+          </div>
+          <figcaption>Revenue, drawn to scale. H1 2026 covers six months. Source: Anthropic S-1, October 2026.</figcaption>
+        </figure>
+
+        <h2>On Dario Amodei</h2>
+        <p>Dario Amodei recognised the significance of neural scaling laws years before their commercial implications became widely apparent. His early conviction that greater computational scale could unlock increasingly general intelligence shaped Anthropic’s founding strategy and its subsequent emphasis on frontier research. Equally, his ability to assemble and retain exceptional researchers, while competing against far better-resourced peers, demonstrates both his scientific judgment and leadership.</p>
+
+        <h2>The Talent Moat</h2>
+        <p>Dario Amodei’s most consequential achievement has been assembling and retaining one of the strongest research organisations in frontier AI. Anthropic achieved approximately 80% two-year employee retention, compared with 67% at OpenAI, while engineers moved from OpenAI to Anthropic at eight times the reverse rate. This matters because frontier research depends on scarce technical judgment and experience accumulated through successive generations of models. Anthropic’s ability to attract exceptional researchers while retaining institutional knowledge provides a competitive advantage that capital and compute alone cannot readily replicate.</p>
+
+        <figure class="an-talent" data-jn-reveal>
+          <div class="an-ret">
+            <p class="an-k">Two-year employee retention (approximate for Anthropic)</p>
+            <div class="an-row"><span class="n">Anthropic</span><span class="trk"><i style="--w:80%"></i></span><span class="v">80%</span></div>
+            <div class="an-row alt"><span class="n">OpenAI</span><span class="trk"><i style="--w:67%"></i></span><span class="v">67%</span></div>
+          </div>
+          <div class="an-flow">
+            <p class="an-k">Where engineers move</p>
+            <div class="an-flowgrid">
+              <span class="lab">OpenAI</span>
+              <div class="lanes">
+                <div class="lane fwd"><div class="ppl"><span style="--i:0"><svg class="pp" viewBox="0 0 16 22" aria-hidden="true"><circle cx="8" cy="5" r="4"/><path d="M1 21v-3.5a7 7 0 0 1 14 0V21z"/></svg></span><span style="--i:1"><svg class="pp" viewBox="0 0 16 22" aria-hidden="true"><circle cx="8" cy="5" r="4"/><path d="M1 21v-3.5a7 7 0 0 1 14 0V21z"/></svg></span><span style="--i:2"><svg class="pp" viewBox="0 0 16 22" aria-hidden="true"><circle cx="8" cy="5" r="4"/><path d="M1 21v-3.5a7 7 0 0 1 14 0V21z"/></svg></span><span style="--i:3"><svg class="pp" viewBox="0 0 16 22" aria-hidden="true"><circle cx="8" cy="5" r="4"/><path d="M1 21v-3.5a7 7 0 0 1 14 0V21z"/></svg></span><span style="--i:4"><svg class="pp" viewBox="0 0 16 22" aria-hidden="true"><circle cx="8" cy="5" r="4"/><path d="M1 21v-3.5a7 7 0 0 1 14 0V21z"/></svg></span><span style="--i:5"><svg class="pp" viewBox="0 0 16 22" aria-hidden="true"><circle cx="8" cy="5" r="4"/><path d="M1 21v-3.5a7 7 0 0 1 14 0V21z"/></svg></span><span style="--i:6"><svg class="pp" viewBox="0 0 16 22" aria-hidden="true"><circle cx="8" cy="5" r="4"/><path d="M1 21v-3.5a7 7 0 0 1 14 0V21z"/></svg></span><span style="--i:7"><svg class="pp" viewBox="0 0 16 22" aria-hidden="true"><circle cx="8" cy="5" r="4"/><path d="M1 21v-3.5a7 7 0 0 1 14 0V21z"/></svg></span></div><svg class="ln" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="4" x2="97" y2="4"/></svg><svg class="hd" viewBox="0 0 10 12" aria-hidden="true"><path d="M2 1 L8 6 L2 11"/></svg></div>
+                <div class="lane back"><svg class="hd" viewBox="0 0 10 12" aria-hidden="true"><path d="M8 1 L2 6 L8 11"/></svg><svg class="ln" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><line x1="3" y1="4" x2="100" y2="4"/></svg><div class="ppl"><span style="--i:0"><svg class="pp" viewBox="0 0 16 22" aria-hidden="true"><circle cx="8" cy="5" r="4"/><path d="M1 21v-3.5a7 7 0 0 1 14 0V21z"/></svg></span></div></div>
+              </div>
+              <span class="lab">Anthropic</span>
+            </div>
+            <p class="an-flowcap">Engineers moved from OpenAI to Anthropic at eight times the rate they moved the other way.</p>
+          </div>
+        </figure>
+
+        <h2>Compounding Intelligence</h2>
+        <p>Anthropic’s research capabilities are increasingly amplified by Claude itself. By September 2026, Claude authored over 90% of contributions to the company’s codebase, while daily code contributed per engineer had increased more than 45-fold from 2024 levels.</p>
+
+        <figure class="an-cycle" data-jn-reveal>
+          <svg class="an-cyc" viewBox="0 0 600 430" role="img" aria-label="A cycle: better models make research and engineering more productive, which speeds up model improvements, which produces better models."><circle class="orbit" cx="300" cy="212" r="126"/><circle class="orbit-flow" cx="300" cy="212" r="126"/><path class="head" d="M-5,-6 L3,0 L-5,6" transform="translate(409.1,149.0) rotate(60)"/><path class="head" d="M-5,-6 L3,0 L-5,6" transform="translate(300.0,338.0) rotate(180)"/><path class="head" d="M-5,-6 L3,0 L-5,6" transform="translate(190.9,149.0) rotate(300)"/><circle class="node" cx="300.0" cy="86.0" r="7"/><circle class="node" cx="409.1" cy="275.0" r="7"/><circle class="node" cx="190.9" cy="275.0" r="7"/><text class="lab" x="300" y="62" text-anchor="middle">Better models</text><text class="lab" x="428" y="274" text-anchor="start"><tspan x="428" dy="0">More productive</tspan><tspan x="428" dy="24">research</tspan></text><text class="lab" x="172" y="274" text-anchor="end"><tspan x="172" dy="0">Faster model</tspan><tspan x="172" dy="24">improvements</tspan></text><text class="mid" x="300" y="226" text-anchor="middle">Claude</text></svg>
+          <div class="an-cyc-stats">
+            <div><b><small class="kick">More than</small>90%</b><span>of contributions to Anthropic’s codebase authored by Claude, September 2026</span></div>
+            <div><b><small class="kick">More than</small>45&times;</b><span>increase in daily code contributed per engineer since 2024</span></div>
+          </div>
+        </figure>
+
+        <p>This points toward a reinforcing development cycle in which better models improve research and engineering productivity, accelerating subsequent model improvements. Combined with advances in training and inference efficiency, Anthropic produces more intelligence from each dollar invested in talent and compute.</p>
+
+        <figure class="essay-figure an-chart panel panel-sand" data-jn-reveal aria-labelledby="an-c1">
+          <p class="an-title" id="an-c1">Significant Increase in Revenue per Dollar of Compute</p>
+          <ul class="an-legend" aria-hidden="true">
+            <li><i class="rev"></i>Revenue ($bn)</li>
+            <li><i class="cmp"></i>Compute &amp; infrastructure expense ($bn)</li>
+            <li><i class="ln"></i>Revenue per $ of compute (RHS)</li>
+          </ul>
+          <svg class="an-svg an-svg-d" viewBox="0 0 780 360" role="img" aria-label="Quarterly revenue and compute and infrastructure expense, Q1 2025 to Q2 2026, with revenue per dollar of compute rising from 0.40 times to 2.08 times.">
+<g class="grid"><line x1="74" x2="700" y1="248.0" y2="248.0"/><line x1="74" x2="700" y1="196.0" y2="196.0"/><line x1="74" x2="700" y1="144.0" y2="144.0"/><line x1="74" x2="700" y1="92.0" y2="92.0"/><line x1="74" x2="700" y1="40.0" y2="40.0"/></g>
+<text class="ax" x="64" y="305.0" text-anchor="end">$0bn</text><text class="ax" x="64" y="253.0" text-anchor="end">$3bn</text><text class="ax" x="64" y="201.0" text-anchor="end">$6bn</text><text class="ax" x="64" y="149.0" text-anchor="end">$9bn</text><text class="ax" x="64" y="97.0" text-anchor="end">$12bn</text><text class="ax" x="64" y="45.0" text-anchor="end">$15bn</text>
+<text class="ax" x="710" y="305.0" text-anchor="start">0.0×</text><text class="ax" x="710" y="253.0" text-anchor="start">0.5×</text><text class="ax" x="710" y="201.0" text-anchor="start">1.0×</text><text class="ax" x="710" y="149.0" text-anchor="start">1.5×</text><text class="ax" x="710" y="97.0" text-anchor="start">2.0×</text><text class="ax" x="710" y="45.0" text-anchor="start">2.5×</text>
+<g class="an-q" data-i="0"><rect class="an-bar rev" x="93.2" y="294.8" width="30" height="5.2"/><rect class="an-bar cmp" x="129.2" y="287.0" width="30" height="13.0"/></g>
+<g class="an-q" data-i="1"><rect class="an-bar rev" x="197.5" y="286.1" width="30" height="13.9"/><rect class="an-bar cmp" x="233.5" y="275.7" width="30" height="24.3"/></g>
+<g class="an-q" data-i="2"><rect class="an-bar rev" x="301.8" y="275.7" width="30" height="24.3"/><rect class="an-bar cmp" x="337.8" y="264.3" width="30" height="35.7"/></g>
+<g class="an-q" data-i="3"><rect class="an-bar rev" x="406.2" y="260.1" width="30" height="39.9"/><rect class="an-bar cmp" x="442.2" y="242.3" width="30" height="57.7"/></g>
+<g class="an-q" data-i="4"><rect class="an-bar rev" x="510.5" y="216.8" width="30" height="83.2"/><rect class="an-bar cmp" x="546.5" y="240.5" width="30" height="59.5"/></g>
+<g class="an-q" data-i="5"><rect class="an-bar rev" x="614.8" y="100.7" width="30" height="199.3"/><rect class="an-bar cmp" x="650.8" y="204.1" width="30" height="95.9"/></g>
+<line class="axis" x1="74" x2="700" y1="300" y2="300"/>
+<text class="ax x" x="126.2" y="326" text-anchor="middle">Q1 2025</text><text class="ax x" x="230.5" y="326" text-anchor="middle">Q2 2025</text><text class="ax x" x="334.8" y="326" text-anchor="middle">Q3 2025</text><text class="ax x" x="439.2" y="326" text-anchor="middle">Q4 2025</text><text class="ax x" x="543.5" y="326" text-anchor="middle">Q1 2026</text><text class="ax x" x="647.8" y="326" text-anchor="middle">Q2 2026</text>
+<path class="an-line" d="M126.2,258.4 L230.5,240.7 L334.8,229.3 L439.2,228.2 L543.5,154.4 L647.8,83.7"/>
+<g class="an-pt" style="--d:0.35s"><circle cx="126.2" cy="258.4" r="5"/><text class="an-pl" x="126.2" y="245.4" text-anchor="middle">0.40×</text></g>
+<g class="an-pt" style="--d:0.53s"><circle cx="230.5" cy="240.7" r="5"/><text class="an-pl" x="230.5" y="227.7" text-anchor="middle">0.57×</text></g>
+<g class="an-pt" style="--d:0.71s"><circle cx="334.8" cy="229.3" r="5"/><text class="an-pl" x="334.8" y="216.3" text-anchor="middle">0.68×</text></g>
+<g class="an-pt" style="--d:0.89s"><circle cx="439.2" cy="228.2" r="5"/><text class="an-pl" x="439.2" y="215.2" text-anchor="middle">0.69×</text></g>
+<g class="an-pt" style="--d:1.07s"><circle cx="543.5" cy="154.4" r="5"/><text class="an-pl" x="533.5" y="159.4" text-anchor="end">1.40×</text></g>
+<g class="an-pt" style="--d:1.25s"><circle cx="647.8" cy="83.7" r="5"/><text class="an-pl" x="647.8" y="70.7" text-anchor="middle">2.08×</text></g>
+<rect class="an-hit" data-i="0" x="74.0" y="20" width="104.3" height="280"/>
+<rect class="an-hit" data-i="1" x="178.3" y="20" width="104.3" height="280"/>
+<rect class="an-hit" data-i="2" x="282.7" y="20" width="104.3" height="280"/>
+<rect class="an-hit" data-i="3" x="387.0" y="20" width="104.3" height="280"/>
+<rect class="an-hit" data-i="4" x="491.3" y="20" width="104.3" height="280"/>
+<rect class="an-hit" data-i="5" x="595.7" y="20" width="104.3" height="280"/>
+</svg>
+          <svg class="an-svg an-svg-m" viewBox="0 0 400 360" role="img" aria-label="Quarterly revenue and compute and infrastructure expense, Q1 2025 to Q2 2026, with revenue per dollar of compute rising from 0.40 times to 2.08 times.">
+<g class="grid"><line x1="52" x2="352" y1="248.0" y2="248.0"/><line x1="52" x2="352" y1="196.0" y2="196.0"/><line x1="52" x2="352" y1="144.0" y2="144.0"/><line x1="52" x2="352" y1="92.0" y2="92.0"/><line x1="52" x2="352" y1="40.0" y2="40.0"/></g>
+<text class="ax" x="42" y="305.0" text-anchor="end">$0bn</text><text class="ax" x="42" y="253.0" text-anchor="end">$3bn</text><text class="ax" x="42" y="201.0" text-anchor="end">$6bn</text><text class="ax" x="42" y="149.0" text-anchor="end">$9bn</text><text class="ax" x="42" y="97.0" text-anchor="end">$12bn</text><text class="ax" x="42" y="45.0" text-anchor="end">$15bn</text>
+<text class="ax" x="362" y="305.0" text-anchor="start">0.0×</text><text class="ax" x="362" y="253.0" text-anchor="start">0.5×</text><text class="ax" x="362" y="201.0" text-anchor="start">1.0×</text><text class="ax" x="362" y="149.0" text-anchor="start">1.5×</text><text class="ax" x="362" y="97.0" text-anchor="start">2.0×</text><text class="ax" x="362" y="45.0" text-anchor="start">2.5×</text>
+<g class="an-q" data-i="0"><rect class="an-bar rev" x="58.0" y="294.8" width="17" height="5.2"/><rect class="an-bar cmp" x="79.0" y="287.0" width="17" height="13.0"/></g>
+<g class="an-q" data-i="1"><rect class="an-bar rev" x="108.0" y="286.1" width="17" height="13.9"/><rect class="an-bar cmp" x="129.0" y="275.7" width="17" height="24.3"/></g>
+<g class="an-q" data-i="2"><rect class="an-bar rev" x="158.0" y="275.7" width="17" height="24.3"/><rect class="an-bar cmp" x="179.0" y="264.3" width="17" height="35.7"/></g>
+<g class="an-q" data-i="3"><rect class="an-bar rev" x="208.0" y="260.1" width="17" height="39.9"/><rect class="an-bar cmp" x="229.0" y="242.3" width="17" height="57.7"/></g>
+<g class="an-q" data-i="4"><rect class="an-bar rev" x="258.0" y="216.8" width="17" height="83.2"/><rect class="an-bar cmp" x="279.0" y="240.5" width="17" height="59.5"/></g>
+<g class="an-q" data-i="5"><rect class="an-bar rev" x="308.0" y="100.7" width="17" height="199.3"/><rect class="an-bar cmp" x="329.0" y="204.1" width="17" height="95.9"/></g>
+<line class="axis" x1="52" x2="352" y1="300" y2="300"/>
+<text class="ax x" x="77.0" y="326" text-anchor="middle">Q1 ’25</text><text class="ax x" x="127.0" y="326" text-anchor="middle">Q2 ’25</text><text class="ax x" x="177.0" y="326" text-anchor="middle">Q3 ’25</text><text class="ax x" x="227.0" y="326" text-anchor="middle">Q4 ’25</text><text class="ax x" x="277.0" y="326" text-anchor="middle">Q1 ’26</text><text class="ax x" x="327.0" y="326" text-anchor="middle">Q2 ’26</text>
+<path class="an-line" d="M77.0,258.4 L127.0,240.7 L177.0,229.3 L227.0,228.2 L277.0,154.4 L327.0,83.7"/>
+<g class="an-pt" style="--d:0.35s"><circle cx="77.0" cy="258.4" r="5"/><text class="an-pl" x="77.0" y="245.4" text-anchor="middle">0.40×</text></g>
+<g class="an-pt" style="--d:0.53s"><circle cx="127.0" cy="240.7" r="5"/><text class="an-pl" x="127.0" y="227.7" text-anchor="middle">0.57×</text></g>
+<g class="an-pt" style="--d:0.71s"><circle cx="177.0" cy="229.3" r="5"/><text class="an-pl" x="177.0" y="216.3" text-anchor="middle">0.68×</text></g>
+<g class="an-pt" style="--d:0.89s"><circle cx="227.0" cy="228.2" r="5"/><text class="an-pl" x="227.0" y="215.2" text-anchor="middle">0.69×</text></g>
+<g class="an-pt" style="--d:1.07s"><circle cx="277.0" cy="154.4" r="5"/><text class="an-pl" x="267.0" y="159.4" text-anchor="end">1.40×</text></g>
+<g class="an-pt" style="--d:1.25s"><circle cx="327.0" cy="83.7" r="5"/><text class="an-pl" x="327.0" y="70.7" text-anchor="middle">2.08×</text></g>
+<rect class="an-hit" data-i="0" x="52.0" y="20" width="50.0" height="280"/>
+<rect class="an-hit" data-i="1" x="102.0" y="20" width="50.0" height="280"/>
+<rect class="an-hit" data-i="2" x="152.0" y="20" width="50.0" height="280"/>
+<rect class="an-hit" data-i="3" x="202.0" y="20" width="50.0" height="280"/>
+<rect class="an-hit" data-i="4" x="252.0" y="20" width="50.0" height="280"/>
+<rect class="an-hit" data-i="5" x="302.0" y="20" width="50.0" height="280"/>
+</svg>
+          <figcaption>Source: Anthropic S-1, October 2026. Quarterly revenue and compute &amp; infrastructure expense ($bn, LHS); revenue per $ of compute (RHS).</figcaption>
+        </figure>
+
+        <h2>Enterprise AI</h2>
+        <p>Claude’s strength in coding and complex reasoning has established Anthropic as a preferred provider for demanding enterprise workloads. Claude Code extends the company’s role from supplying model intelligence to participating directly in software development, while its broader platform allows enterprises to deploy AI across increasingly complex workflows. Anthropic reported more than 11,900 customers spending over $100,000 annually and approximately 900% net revenue retention as of September 2026. Cloud distribution partnerships accelerate adoption, while deeper integration through first-party applications creates opportunities for more durable customer relationships.</p>
+
+        <figure class="an-pair panel panel-sky" data-jn-reveal>
+          <div><b><small class="kick">More than</small>11,900</b><span>customers spending more than $100,000 a year</span></div>
+          <div><b><small class="kick">Approximately</small>900%</b><span>net revenue retention</span></div>
+          <figcaption>As of September 2026.</figcaption>
+        </figure>
+
+        <h2>Valuation</h2>
+        <p>Anthropic trades at an assumed $1.75tn valuation, equivalent to approximately 35× FY2026 and 12× FY2027 revenue on our forecasts. These multiples are elevated, but reflect growth substantially exceeding conventional technology peers. We expect revenue to reach approximately $1tn by FY2031, supported by expanding AI consumption and improving inference economics, with EBIT margins increasing toward 36%. Our model indicates a five-year TRR above 20%.</p>
+
+        <p class="essay-disclaimer">Please note that these are the views of the writer and not necessarily the views of Ziller. This article does not take into account your investment objectives, particular needs, or financial situation.</p>
+
+      </div>
+    </div>
+
+    <footer class="essay-foot">
+      <div class="container essay-container">
+        <div class="essay-author">
+          <span class="essay-author-label">Written by</span>
+          <span class="essay-author-name">Joseph Ziller</span>
+        </div>
+        <div class="essay-nav">
+          <a href="insights.html" class="btn btn-outline">&larr; Back to Insights</a>
+        </div>
+      </div>
+    </footer>
+
+  </article>
+</main>
+<script>
+  (function () {
+    /* Figures reveal once their top is ~40% up the screen, so the animation
+       plays where the reader is looking, not at the bottom edge. */
+    var els = [].slice.call(document.querySelectorAll('[data-jn-reveal]'));
+    var check = function () {
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      els = els.filter(function (e) {
+        if (e.getBoundingClientRect().top < vh * (parseFloat(e.getAttribute('data-jn-at')) || 0.6)) { e.classList.add('in'); return false; }
+        return true;
+      });
+      if (!els.length) { window.removeEventListener('scroll', check); window.removeEventListener('resize', check); }
+    };
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    window.addEventListener('load', check);
+    check();
+
+    /* Chart read-out: hovering a quarter shows its figures and quietens the rest. */
+    var Q = ["Q1 2025", "Q2 2025", "Q3 2025", "Q4 2025", "Q1 2026", "Q2 2026"], REV = [0.3, 0.8, 1.4, 2.3, 4.8, 11.5], CMP = [0.75, 1.4, 2.06, 3.33, 3.43, 5.53], RAT = [0.4, 0.57, 0.68, 0.69, 1.4, 2.08];
+    var NS = 'http://www.w3.org/2000/svg';
+    var mk = function (tag, attrs, parent) { var n = document.createElementNS(NS, tag); for (var k in attrs) n.setAttribute(k, attrs[k]); parent.appendChild(n); return n; };
+    document.querySelectorAll('.an-svg').forEach(function (svg) {
+      var vb = svg.viewBox.baseVal;
+      var tip = mk('g', { 'class': 'an-tip', opacity: 0 }, svg);
+      var tr = mk('rect', { rx: 3, height: 30 }, tip);
+      var tt = mk('text', { x: 10, y: 15 }, tip);
+      var show = function (i) {
+        svg.classList.add('hov');
+        svg.querySelectorAll('.an-q').forEach(function (g) { g.classList.toggle('on', +g.getAttribute('data-i') === i); });
+        while (tt.firstChild) tt.removeChild(tt.firstChild);
+        mk('tspan', { 'class': 'b' }, tt).textContent = Q[i] + '\u2002';
+        mk('tspan', {}, tt).textContent = 'Revenue $' + REV[i].toFixed(1) + 'bn \u00b7 Compute $' + CMP[i].toFixed(1) + 'bn \u00b7 ';
+        mk('tspan', { 'class': 'b' }, tt).textContent = RAT[i].toFixed(2) + '\u00d7';
+        var w = tt.getComputedTextLength() + 20; tr.setAttribute('width', w);
+        var hit = svg.querySelector('.an-hit[data-i="' + i + '"]');
+        var cx = +hit.getAttribute('x') + +hit.getAttribute('width') / 2;
+        var tx = Math.max(vb.x + 2, Math.min(cx - w / 2, vb.x + vb.width - w - 2));
+        tip.setAttribute('transform', 'translate(' + tx + ',2)'); tip.setAttribute('opacity', 1);
+      };
+      var hide = function () { svg.classList.remove('hov'); tip.setAttribute('opacity', 0); };
+      svg.querySelectorAll('.an-hit').forEach(function (h) {
+        var i = +h.getAttribute('data-i');
+        h.addEventListener('pointerenter', function () { show(i); });
+        h.addEventListener('pointerdown', function () { show(i); });
+      });
+      svg.addEventListener('pointerleave', hide);
+    });
+  })();
+</script>
+<footer class="site-footer">
+    <div class="container footer-top">
+      <svg class="footer-logo" viewBox="87.48 0 841.89 320.31" aria-label="Ziller Funds Management">
+        <g fill="currentColor">
+          <path d="M181.2,167.42s-6.98,19.22-33.67,19.22h-31.37L192.63,48.94h-99.64l4.45,21.04h1.86s6.98-19.22,33.67-19.22h27.37l-76.47,137.7h103.64l-4.45-21.04h-1.86Z"/>
+          <path d="M258.2,50.76v-1.82h-53.83v1.82h9.29c2.69,0,4.87,2.18,4.87,4.87v126.14c0,2.69-2.18,4.87-4.87,4.87h-9.29v1.82h53.83v-1.82h-9.04c-2.69,0-4.87-2.18-4.87-4.87V55.63c0-2.69,2.18-4.87,4.87-4.87h9.04Z"/>
+          <path d="M271.85,186.64v1.82h109.26l-4.45-21.04h-1.86s-6.98,19.22-33.67,19.22h-26.36V55.63c0-2.69,2.18-4.87,4.87-4.87h9.12v-1.82h-57.26v1.82h9.81c2.69,0,4.87,2.18,4.87,4.87v126.14c0,2.69-2.18,4.87-4.87,4.87h-9.47Z"/>
+          <path d="M392.43,186.64v1.82h109.26l-4.45-21.04h-1.86s-6.98,19.22-33.67,19.22h-26.36V55.63c0-2.69,2.18-4.87,4.87-4.87h9.12v-1.82h-57.26v1.82h9.81c2.69,0,4.87,2.18,4.87,4.87v126.14c0,2.69-2.18,4.87-4.87,4.87h-9.47Z"/>
+          <path d="M620.91,167.42h-1.86s-6.98,19.22-33.67,19.22h-29.81v-73.85h3.28c26.68,0,33.67,19.22,33.67,19.22h1.86l4.45-21.04h-43.26v-60.21h26.37c26.68,0,33.67,19.22,33.67,19.22h1.86l4.45-21.04h-109.26v1.82h9.45c2.69,0,4.87,2.18,4.87,4.87v126.14c0,2.69-2.18,4.87-4.87,4.87h-9.45v1.82h112.7l-4.45-21.04Z"/>
+          <path d="M704.07,122.4h3.44c9.86,0,40.96-6.71,40.96-36.73s-31.1-36.73-40.96-36.73h-69.29v1.82h9.46c2.69,0,4.87,2.18,4.87,4.87v126.14c0,2.69-2.18,4.87-4.87,4.87h-9.46v1.82h57.26v-1.82h-9.46c-2.69,0-4.87-2.18-4.87-4.87v-59.37h15.26c3.72,0,5.81,4.66,5.81,4.66l17.59,61.4h38.22c-5.35-13.01-53.96-66.06-53.96-66.06ZM681.15,120.57V50.76h26.36c7.46,0,14.15,13.02,14.15,34.91s-10.13,34.91-17.59,34.91h-22.92Z"/>
+        </g>
+        <g fill="currentColor">
+          <path d="M87.48,270.97v-23.05h21.27v3.12h-17.65v6.94h16.17v3.09h-16.17v9.9h-3.62Z"/>
+          <path d="M138.98,271.38c-2.77,0-5.05-.42-6.84-1.28-1.79-.85-3.12-2.07-4.01-3.67s-1.32-3.48-1.32-5.65v-12.85h3.66v12.81c0,2.44.73,4.31,2.2,5.6,1.46,1.3,3.57,1.95,6.32,1.95s4.83-.65,6.31-1.95c1.48-1.3,2.21-3.16,2.21-5.6v-12.81h3.66v12.85c0,2.17-.44,4.05-1.33,5.65s-2.22,2.82-4.01,3.67c-1.79.85-4.07,1.28-6.84,1.28Z"/>
+          <path d="M171.52,270.97v-23.05h3.52l14.46,14.66c.25.22.54.52.87.89.34.37.68.73,1.02,1.09s.64.68.89.97h.27c-.02-.42-.04-.96-.05-1.59-.01-.64-.02-1.2-.02-1.69v-14.32h3.52v23.05h-3.35l-14.53-14.79c-.52-.51-1.05-1.07-1.59-1.66-.55-.59-.98-1.07-1.29-1.43h-.24c0,.38,0,.92.02,1.63s.02,1.41.02,2.13v14.12h-3.52Z"/>
+          <path d="M216.67,270.97v-23.05h11.74c2.8,0,5.19.44,7.18,1.32,1.99.88,3.52,2.18,4.6,3.88,1.07,1.7,1.61,3.81,1.61,6.34s-.54,4.61-1.61,6.32c-1.07,1.71-2.61,3-4.6,3.87-1.99.87-4.38,1.31-7.18,1.31h-11.74ZM220.3,267.89h7.99c1.39,0,2.67-.16,3.84-.47,1.17-.31,2.21-.79,3.1-1.44.89-.65,1.59-1.48,2.08-2.5.49-1.02.74-2.23.74-3.64v-.77c0-1.39-.25-2.59-.74-3.61-.49-1.02-1.19-1.86-2.08-2.52-.89-.66-1.93-1.14-3.1-1.44-1.17-.3-2.45-.45-3.84-.45h-7.99v16.84Z"/>
+          <path d="M272.3,271.38c-1.63,0-3.19-.1-4.66-.3-1.47-.2-2.78-.55-3.93-1.06-1.14-.5-2.03-1.22-2.68-2.16-.65-.94-.97-2.15-.97-3.62,0-.11,0-.21.02-.3,0-.09.01-.16.01-.2h3.66c-.02.11-.04.24-.05.39-.01.15-.02.32-.02.52,0,.8.34,1.49,1.02,2.05.68.56,1.67.97,2.95,1.24s2.81.4,4.58.4c.8,0,1.6-.04,2.38-.12.78-.08,1.52-.2,2.21-.37.69-.17,1.31-.39,1.85-.67s.96-.62,1.26-1.02c.3-.4.45-.87.45-1.41,0-.76-.28-1.37-.82-1.83-.55-.46-1.29-.83-2.21-1.11s-1.98-.52-3.15-.7c-1.17-.19-2.38-.38-3.61-.57-1.23-.19-2.43-.44-3.59-.74-1.16-.3-2.21-.69-3.15-1.17-.94-.48-1.68-1.1-2.23-1.86-.55-.76-.82-1.72-.82-2.89,0-.92.22-1.76.67-2.53.45-.77,1.14-1.44,2.06-2.01s2.11-1.01,3.55-1.32c1.44-.31,3.17-.47,5.18-.47s3.79.18,5.18.54c1.4.36,2.52.83,3.36,1.43.84.59,1.45,1.27,1.83,2.03.38.76.57,1.53.57,2.32v.64h-3.59v-.6c0-.6-.28-1.15-.84-1.63s-1.36-.88-2.41-1.19c-1.05-.31-2.31-.47-3.79-.47-1.81,0-3.3.13-4.48.39-1.17.26-2.06.62-2.65,1.09s-.89,1.03-.89,1.68.27,1.18.82,1.59c.55.41,1.29.74,2.23.99.94.25,1.99.47,3.15.65,1.16.19,2.36.39,3.59.59s2.43.45,3.61.74c1.17.29,2.22.69,3.15,1.19.93.5,1.67,1.14,2.21,1.91s.82,1.73.82,2.87c0,1.74-.5,3.14-1.49,4.19-.99,1.05-2.39,1.8-4.17,2.25-1.79.45-3.85.67-6.17.67Z"/>
+          <path d="M327.92,270.97v-23.05h5.54l6.98,14.43c.16.34.35.77.59,1.31s.48,1.1.72,1.68c.24.58.46,1.11.64,1.58h.23c.18-.42.38-.91.6-1.44.22-.54.46-1.08.71-1.63.24-.55.46-1.02.64-1.43l6.98-14.49h5.47v23.05h-3.66v-14.83c0-.4,0-.86.02-1.38,0-.51.02-1.03.03-1.54,0-.51.01-.96.01-1.34h-.23c-.13.31-.29.68-.47,1.11-.18.42-.36.85-.54,1.29-.18.44-.36.82-.54,1.16l-7.45,15.53h-3.59l-7.48-15.53c-.2-.42-.4-.86-.59-1.31-.19-.45-.36-.87-.52-1.26-.16-.39-.29-.72-.4-.99h-.27c.02.36.04.78.05,1.27.01.49.02,1,.02,1.53v16.29h-3.49Z"/>
+          <path d="M375.05,270.97l11.71-23.05h4.23l11.74,23.05h-4.03l-2.75-5.43h-14.36l-2.75,5.43h-3.79ZM383.07,262.52h11.37l-3.39-6.81c-.13-.27-.3-.62-.5-1.06-.2-.44-.41-.89-.62-1.38s-.42-.92-.6-1.31c-.19-.39-.33-.67-.42-.82h-.27c-.22.47-.48,1.01-.75,1.61-.28.6-.54,1.17-.79,1.71-.25.54-.45.95-.61,1.24l-3.42,6.81Z"/>
+          <path d="M420.81,270.97v-23.05h3.52l14.46,14.66c.25.22.54.52.87.89.33.37.68.73,1.02,1.09s.64.68.89.97h.27c-.02-.42-.04-.96-.05-1.59,0-.64-.02-1.2-.02-1.69v-14.32h3.52v23.05h-3.35l-14.53-14.79c-.52-.51-1.04-1.07-1.59-1.66-.55-.59-.98-1.07-1.29-1.43h-.24c0,.38,0,.92.02,1.63.01.7.02,1.41.02,2.13v14.12h-3.52Z"/>
+          <path d="M463.38,270.97l11.71-23.05h4.23l11.74,23.05h-4.03l-2.75-5.43h-14.36l-2.75,5.43h-3.79ZM471.4,262.52h11.37l-3.39-6.81c-.13-.27-.3-.62-.5-1.06-.2-.44-.41-.89-.62-1.38s-.42-.92-.6-1.31c-.19-.39-.33-.67-.42-.82h-.27c-.22.47-.48,1.01-.75,1.61-.28.6-.54,1.17-.79,1.71-.25.54-.45.95-.61,1.24l-3.42,6.81Z"/>
+          <path d="M520.71,271.38c-4.65,0-8.13-.98-10.45-2.95-2.31-1.97-3.47-4.95-3.47-8.96,0-2.62.58-4.81,1.74-6.58,1.16-1.77,2.85-3.1,5.05-4.01s4.82-1.36,7.87-1.36c2.06,0,3.91.17,5.57.5s3.07.85,4.25,1.54c1.17.69,2.07,1.57,2.68,2.62s.92,2.3.92,3.76h-3.56c0-1.07-.27-1.96-.81-2.65-.53-.69-1.26-1.24-2.18-1.63-.92-.39-1.96-.66-3.12-.81-1.16-.14-2.37-.22-3.62-.22-1.52,0-2.95.15-4.28.44s-2.5.77-3.52,1.44c-1.02.67-1.82,1.54-2.4,2.62-.58,1.07-.87,2.37-.87,3.89v.81c0,2.03.44,3.67,1.33,4.91.88,1.24,2.09,2.14,3.64,2.7,1.55.56,3.34.84,5.4.84,2.55,0,4.58-.26,6.11-.77,1.52-.51,2.62-1.25,3.3-2.21.68-.96,1.02-2.07,1.02-3.32v-.47h-10.37v-2.95h13.96v12.41h-2.45l-.43-3.39c-.81.92-1.8,1.66-2.99,2.21-1.19.56-2.49.96-3.91,1.21-1.42.25-2.89.37-4.41.37Z"/>
+          <path d="M555.27,270.97v-23.05h22.68v3.12h-19.06v6.61h17.14v3.09h-17.14v7.15h19.32v3.09h-22.95Z"/>
+          <path d="M597.84,270.97v-23.05h5.53l6.98,14.43c.16.34.35.77.59,1.31.23.54.47,1.1.72,1.68.25.58.46,1.11.64,1.58h.23c.18-.42.38-.91.61-1.44.22-.54.46-1.08.7-1.63s.46-1.02.64-1.43l6.98-14.49h5.47v23.05h-3.65v-14.83c0-.4,0-.86.01-1.38.01-.51.02-1.03.03-1.54.01-.51.02-.96.02-1.34h-.23c-.13.31-.29.68-.47,1.11-.18.42-.36.85-.53,1.29-.18.44-.36.82-.54,1.16l-7.45,15.53h-3.59l-7.48-15.53c-.2-.42-.4-.86-.59-1.31-.19-.45-.36-.87-.52-1.26-.16-.39-.29-.72-.4-.99h-.27c.02.36.04.78.05,1.27,0,.49.02,1,.02,1.53v16.29h-3.49Z"/>
+          <path d="M647.56,270.97v-23.05h22.68v3.12h-19.06v6.61h17.14v3.09h-17.14v7.15h19.32v3.09h-22.95Z"/>
+          <path d="M690.13,270.97v-23.05h3.52l14.46,14.66c.25.22.54.52.87.89.34.37.68.73,1.02,1.09s.64.68.89.97h.27c-.02-.42-.04-.96-.05-1.59-.01-.64-.02-1.2-.02-1.69v-14.32h3.52v23.05h-3.35l-14.53-14.79c-.52-.51-1.05-1.07-1.59-1.66-.55-.59-.98-1.07-1.29-1.43h-.23c0,.38,0,.92.02,1.63,0,.7.02,1.41.02,2.13v14.12h-3.52Z"/>
+          <path d="M743,270.97v-19.83h-10.4v-3.22h24.49v3.22h-10.43v19.83h-3.66Z"/>
+        </g>
+      </svg>
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <p>Founder-led global equities.<br/>Sydney, Australia.</p>
+        </div>
+        <div class="footer-links">
+          <div>
+            <h4>Fund</h4>
+            <a href="fund.html">Information</a>
+            <a href="approach.html">Approach</a>
+            <a href="invest.html">Invest</a>
+          </div>
+          <div>
+            <h4>Firm</h4>
+            <a href="team.html">Team</a>
+            <a href="insights.html">Insights</a>
+            <a href="contact.html">Contact</a>
+          </div>
+          <div>
+            <h4>Legal</h4>
+            <a href="https://www.zillerfm.com/wp-content/uploads/Privacy-Statement-Ziller-Funds-Management.pdf" target="_blank" rel="noopener">Privacy</a>
+            <a href="disclaimer.html">Disclaimer</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span id="year"></span> Ziller Funds Management Pty Ltd (ABN 88 688 720 578), Corporate Authorised Representative (CAR 1317129) of Perennial Value Management Limited (ABN 22 090 879 904, AFSL 247293).</p>
+        <p><a href="mailto:invest@zillerfm.com">invest@zillerfm.com</a></p>
+      </div>
+  </footer>
+<script>
+  (function () {
+    var y = document.getElementById('year'); if (y) y.textContent = new Date().getFullYear();
+    var t = document.querySelector('.menu-toggle');
+    if (!t) return;
+    t.addEventListener('click', function () {
+      var open = t.getAttribute('aria-expanded') === 'true';
+      t.setAttribute('aria-expanded', String(!open));
+      document.body.classList.toggle('nav-open', !open);
+    });
+    document.querySelectorAll('.primary-nav a').forEach(function (a) {
+      a.addEventListener('click', function () { document.body.classList.remove('nav-open'); t.setAttribute('aria-expanded', 'false'); });
+    });
+  })();
+</script>
+</body>
+</html>

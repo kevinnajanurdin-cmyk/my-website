@@ -258,7 +258,7 @@ $qu = $qu -replace '\s*<meta name="description"[^>]*>', ''
 #    the same slug (or a Post with that slug, which also lists it on /insights/)
 #    and WP picks the template automatically. Add new ones to the
 #    list below. ─────────────────────────────────────────────────────────────────
-foreach ($art in @('jensen-huang-returns-to-nvidia')) {
+foreach ($art in @('jensen-huang-returns-to-nvidia', 'anthropic', 'coinbase', 'fortinet', 'money-forward', 'spacex', 'portfolio-holding-in-focus-lumine-group', 'portfolio-holding-in-focus-contemporary-amperex-technology-co-catl', 'jensen-huang', 'peter-beck-rocket-lab', 'sam-hupert-pro-medicus', 'portfolio-founder-in-focus-marcos-galperin-mercado-libre', 'the-founder-constant', 'the-founders-advantage', 'investing-through-volatility')) {
 	$a = [System.IO.File]::ReadAllText((Join-Path $src "$art.html"))
 	$a = $a.Replace('"assets/', '"' + $T + '/assets/')
 	$a = $a.Replace("'assets/", "'" + $T + '/assets/')
@@ -277,6 +277,10 @@ foreach ($art in @('jensen-huang-returns-to-nvidia')) {
 	$a = $a.Replace('</body>', "<?php wp_footer(); ?>`r`n</body>")
 	$a = $a -replace '\s*<title>.*?</title>', ''
 	$a = $a -replace '\s*<meta name="description"[^>]*>', ''
+	# Byline follows the WordPress post author (Posts > Edit > Author), so it can be
+	# changed in WP without a rebuild. The source .html carries a preview name only.
+	$a = $a -replace '(<div class="essay-meta">\s*<span>)[^<]*(</span>)', '$1<?php echo esc_html( get_the_author() ); ?>$2'
+	$a = $a -replace '(<span class="essay-author-name">)[^<]*(</span>)', '$1<?php echo esc_html( get_the_author() ); ?>$2'
 	[System.IO.File]::WriteAllText((Join-Path $theme "page-$art.php"), $a, $utf8)
 	# Same markup as a single-post template too (WP hierarchy: single-post-{slug}.php),
 	# so it can be published as a normal Post: listed on /insights/ with its
@@ -1053,7 +1057,7 @@ $essayImgDir = Join-Path $theme "assets\essays"
 if (Test-Path $essayImgDir) { Remove-Item $essayImgDir -Recurse -Force }
 # Standalone-article heroes stay in the theme: those pages are templates, not
 # Media Library posts, so their images must ship with the theme.
-foreach ($h in @('jensen-huang-hero.png')) {
+foreach ($h in @('jensen-huang-hero.png', 'anthropic-hero.png')) {
 	New-Item -ItemType Directory -Force $essayImgDir | Out-Null
 	Copy-Item (Join-Path $src "assets\essays\$h") (Join-Path $essayImgDir $h)
 }
