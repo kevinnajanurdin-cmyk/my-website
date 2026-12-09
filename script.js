@@ -62,7 +62,7 @@ const founders = [
   },
   {
     first: "Marcos", last: "Galperín", company: "Mercado Libre",
-    role: "Co-founder & CEO", founded: "1999", sector: "Ecommerce",
+    role: "Co-founder & Executive Chairman", founded: "1999", sector: "Ecommerce",
     geo: "Latin America", accent: "#ffe600",
     thesis: "Marcos built Latin America’s leading digital commerce ecosystem, integrating e-commerce, payments, logistics and financial services into a platform that has become essential infrastructure for millions of consumers and businesses."
   },
