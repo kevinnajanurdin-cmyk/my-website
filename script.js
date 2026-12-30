@@ -482,6 +482,8 @@ function openPanel(i) {
     panelEls.scene.hidden = true;
   }
 
+  // The drawer scrolls on short screens; start each founder from the top.
+  panel.querySelector(".founder-panel-inner").scrollTop = 0;
   panel.classList.add("open");
   panel.setAttribute("aria-hidden", "false");
   document.body.classList.add("panel-open");

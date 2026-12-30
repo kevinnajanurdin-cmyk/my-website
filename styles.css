@@ -1938,12 +1938,11 @@ img.panel-scene.cover-fade {
 .founder-panel-body .panel-logo[hidden] { display: none; }
 
 .founder-panel-body {
-  padding: 36px 48px 40px;
-  /* Shrinkable (1 1 auto + min-height 0) so the drawer never overflows: the
-     thesis scrolls internally instead (see below), which keeps the PREV/NEXT
-     row pinned to the drawer bottom — level for every founder. */
-  flex: 1 1 auto;
-  min-height: 0;
+  padding: 36px 48px 0;
+  /* Grows to fill the drawer but never shrinks: when a bio doesn't fit, the
+     WHOLE drawer scrolls. The bio used to scroll inside its own box, which on
+     phones (hidden scrollbars) just looked like the text was cut off. */
+  flex: 1 0 auto;
   display: flex;
   flex-direction: column;
 }
@@ -1995,18 +1994,29 @@ img.panel-scene.cover-fade {
   line-height: 1.65;
   color: var(--ink-soft);
   margin: 0 0 36px;
-  /* The one shrinkable row in the drawer: long bios scroll inside this box
-     (floor of ~3 lines) rather than pushing the PREV/NEXT row off-level. */
-  flex: 0 1 auto;
-  min-height: 84px;
-  overflow-y: auto;
 }
 .founder-panel-nav {
   display: flex;
   justify-content: space-between;
   margin-top: auto;
-  padding-top: 24px;
+  padding: 24px 0 32px;
   border-top: 1px solid var(--line);
+  /* Pinned to the drawer's bottom edge, so PREV/NEXT stays level and in reach
+     for every founder while a long bio scrolls behind it. */
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  background: var(--bg);
+}
+/* Soft fade above the pinned row: signals there is more text to scroll to. */
+.founder-panel-nav::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 100%;
+  height: 24px;
+  margin-bottom: 1px;
+  background: linear-gradient(to top, var(--bg), transparent);
+  pointer-events: none;
 }
 .founder-panel-nav button {
   background: transparent;
@@ -2040,12 +2050,12 @@ img.panel-scene.cover-fade {
     aspect-ratio: auto;
     height: calc(min(560px, 100vw) * 0.4);
   }
-  .founder-panel-body { padding: 26px 48px 30px; }
+  .founder-panel-body { padding: 26px 48px 0; }
   .panel-logo-slot { height: 56px; margin-bottom: 14px; }
   .founder-panel-role { margin-bottom: 20px; }
   .founder-panel-stats { padding: 18px 0; margin-bottom: 20px; }
-  .founder-panel-thesis { margin-bottom: 24px; min-height: 56px; }
-  .founder-panel-nav { padding-top: 18px; }
+  .founder-panel-thesis { margin-bottom: 24px; }
+  .founder-panel-nav { padding: 14px 0 18px; }
 }
 
 body.panel-open { overflow: hidden; }
@@ -2148,7 +2158,9 @@ body.nav-open.over-hero .header-cta {
   .footer-bottom { margin-top: 0; }
   .footer-links { grid-template-columns: repeat(3, 1fr); margin-top: 0; }
   .founder-panel-inner { width: 100%; }
-  .founder-panel-body { padding: 32px 28px 48px; }
+  .founder-panel-body { padding: 26px 28px 0; }
+  /* Stays put while the drawer scrolls, on a disc so it reads over photo or text. */
+  .founder-panel-close { position: fixed; background: rgba(255,255,255,.88); }
   .odds-rail { position: static; margin-bottom: 24px; }
   .odds-stack { margin-top: 24px; }
 }
