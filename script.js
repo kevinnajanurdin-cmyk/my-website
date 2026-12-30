@@ -20,15 +20,15 @@ if (toggle) {
 // ─── Founders data ─────────────────────────────────────
 // Deck order: the carousel opens on the MIDDLE card so the fan is symmetric —
 // cards spread evenly left and right instead of trailing off to one side (see
-// `cfPos` in the coverflow block). The opening card (Jensen Huang; Alex Karp while Jensen was hidden, Nov 2026) is
+// `cfPos` in the coverflow block). The opening card (Alex Karp; Jensen Huang until Dec 2026) is
 // therefore placed at the centre index rather than first; everyone else keeps
 // their relative order. Move a founder here and the opening card moves with it.
 const founders = [
   {
-    first: "Rick", last: "Smith", company: "Axon",
-    role: "Co-founder & CEO", founded: "1993", sector: "Internet of Things",
-    geo: "United States", accent: "#fdb414",
-    thesis: "Rick transformed Axon from a single-product company into a connected public safety platform, combining hardware, software and AI to modernise how law enforcement agencies operate."
+    first: "Jensen", last: "Huang", company: "Nvidia",
+    role: "Co-founder & CEO", founded: "1993", sector: "AI Hardware",
+    geo: "United States", accent: "#76b900",
+    thesis: "Jensen recognised that GPUs could power far more than graphics, then spent three decades building the chips, software and developer ecosystem that underpins today’s AI revolution."
   },
   {
     first: "David", last: "Nyland", company: "Lumine",
@@ -74,16 +74,16 @@ const founders = [
   },
   {
     // ── Centre of the deck: the card the carousel opens on (18 founders → index 8) ──
-    first: "Jensen", last: "Huang", company: "Nvidia",
-    role: "Co-founder & CEO", founded: "1993", sector: "AI Hardware",
-    geo: "United States", accent: "#76b900",
-    thesis: "Jensen recognised that GPUs could power far more than graphics, then spent three decades building the chips, software and developer ecosystem that underpins today’s AI revolution."
-  },
-  {
     first: "Alex", last: "Karp", company: "Palantir",
     role: "Co-founder & CEO", founded: "2003", sector: "AI Platforms",
     geo: "United States", accent: "#0a1a2f",
     thesis: "Alex built Palantir to turn a company’s scattered data into a living model of its operations — one system where employees and agents can see what’s happening, decide what to do, and act."
+  },
+  {
+    first: "Rick", last: "Smith", company: "Axon",
+    role: "Co-founder & CEO", founded: "1993", sector: "Internet of Things",
+    geo: "United States", accent: "#fdb414",
+    thesis: "Rick transformed Axon from a single-product company into a connected public safety platform, combining hardware, software and AI to modernise how law enforcement agencies operate."
   },
   {
     first: "Brian", last: "Armstrong", company: "Coinbase",
